@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="클로드와 블렌더, Higgsfield를 결합해 일관된 AI 모션 그래픽을 제작하고 클라우드 렌더링으로 비용을 절감하는 워크플로우"><title>클로드와 블렌더 결합으로 일관된 AI 모션 그래픽 제작 워크플로우 구축</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="Claude + Blender Just Took AI Videos to Another Level..."><meta name="youtube-source-channel" content="Jack Roberts"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;클로드는 최고의 영화 감독, 블렌더는 세트로 비유되며, 이 조합은 일관된 디자인을 생성하고 비용을 절감하는 모션 그래픽 전문가 역할을 수행한다.&quot;, &quot;polyhaven.com에서 다양한 텍스처를 확보한 후, 클로드에게 블렌더에서 세계를 구축하도록 지시하는 워크플로우를 진행한다.&quot;, &quot;블렌더에서 성곽, 복도, 게이트, 다리, 점프, 슬로프, 드래곤 등 6개의 개별 샷을 구성하고 필요한 요소를 추가한다.&quot;, &quot;클로드는 창의적인 천재이지만 제약이 있으며, 렌더링 용량 확보를 위해 수천 달러를 들이지 않고 시간당 비용을 지불하는 클라우드 렌더링을 사용한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>Jack Roberts</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-01 · Jack Roberts</span><span class="chip">🎬 영상</span></div><h1>클로드와 블렌더 결합으로 일관된 AI 모션 그래픽 제작 워크플로우 구축</h1><p class="lead">클로드와 블렌더, Higgsfield를 결합해 일관된 AI 모션 그래픽을 제작하고 클라우드 렌더링으로 비용을 절감하는 워크플로우</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 24,586자 · 5개 구간. 원문 대조한 핵심 인용 27개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>클로드와 블렌더의 역할 정의 및 캐릭터 참조 설정</h2><ul>
+<li>클로드는 최고의 영화 감독, 블렌더는 세트로 비유되며, 이 조합은 일관된 디자인을 생성하고 비용을 절감하는 모션 그래픽 전문가 역할을 수행한다.</li>
+<li>블렌더는 100% 무료이며, 장면의 일관성을 유지하고 더 나은 참조 자료를 제공하여 새로운 기능을 해금한다.</li>
+<li>캐릭터 참조를 고정하기 위해 얼굴 사진, 미소 및 상호작용 사진, 전신 사진 등 5장의 현실적인 사진을 수집하는 단계가 중요하다.</li>
+</ul></section><section class="card s6" id="s2"><h2>폴리헤븐 텍스처 활용 및 Higgsfield 기반 세계 구축</h2><ul>
+<li>polyhaven.com에서 다양한 텍스처를 확보한 후, 클로드에게 블렌더에서 세계를 구축하도록 지시하는 워크플로우를 진행한다.</li>
+<li>AI는 창의성을 가속화하는 도구일 뿐이며, 인간이 창의성을 주도하고 AI가 이를 지원하는 방식이 강조된다.</li>
+<li>Higgsfield 서비스를 이용해 월드 팩을 선택하고, 개별 샷에 원하는 느낌을 미리 고정하여 비디오 생성 모델이 나중에 판단하도록 하지 않는다.</li>
+</ul></section><section class="card s6" id="s3"><h2>블렌더 씬 구성 및 Higgsfield 비디오 생성 통합</h2><ul>
+<li>블렌더에서 성곽, 복도, 게이트, 다리, 점프, 슬로프, 드래곤 등 6개의 개별 샷을 구성하고 필요한 요소를 추가한다.</li>
+<li>캐릭터 참조, 스토리보드, 블렌더 씬이라는 세 가지 요소를 결합하여 Higgsfield 내부의 비디오 생성 기능을 통해 전체 모션 그래픽을 제작한다.</li>
+<li>블렌더에서 생성된 에셋은 언제든 재사용 가능하며, 드래곤의 동작 변경 등은 블렌더나 클로드를 통해 직접 제어할 수 있다.</li>
+</ul></section><section class="card s6" id="s4"><h2>클라우드 렌더링 비용 절감 및 RTX 6000 활용</h2><ul>
+<li>클로드는 창의적인 천재이지만 제약이 있으며, 렌더링 용량 확보를 위해 수천 달러를 들이지 않고 시간당 비용을 지불하는 클라우드 렌더링을 사용한다.</li>
+<li>클라우드 환경에서는 42억 폴리곤, 52,000개의 나무와 바위 등 대규모 세계를 구축할 수 있으며, 개인 하드웨어보다 최대 20배 빠르게 코드를 실행하고 비디오를 렌더링할 수 있다.</li>
+<li>RTX 6000 기반 클라우드 렌더링은 시간당 71크레딧의 비용으로 제공되며, 이를 통해 게임 제작 등 복잡한 작업도 효율적으로 수행할 수 있다.</li>
+</ul></section><section class="card s6" id="s5"><h2>멀티 에이전트 전략 및 최종 렌더링 최적화</h2><ul>
+<li>1개의 리드 에이전트와 34개의 서브 에이전트를 활용해 2일 동안 약 80건의 딜리버리를 수행했으며, 이는 약 2,000개 에셋과 8,000크레딧 소모에 해당한다.</li>
+<li>최선의 전략은 첫 번째 에이전트가 파이썬으로 코드를 작성하고, 두 번째가 검토하며, 세 번째가 수정하는 3단계 프로세스를 적용하는 것이다.</li>
+<li>초기 저품질 플라이스루를 생성한 후 수정 과정을 거쳐 최종 렌더링을 완성하며, 이 과정을 통해 생성하는 모든 비디오에서 최대 82%의 비용을 절감할 수 있다.</li>
+</ul></section><section class="card s6" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>Blender</td><td>무료 3D 모델링 및 렌더링 소프트웨어로, 이 영상에서는 클로드와 결합해 일관된 모션 그래픽 씬을 구축하는 도구로 사용된다.</td></tr><tr><td>Higgsfield</td><td>블렌더 씬과 캐릭터 참조를 기반으로 비디오를 생성하는 데 사용되는 AI 비디오 생성 서비스 플랫폼이다.</td></tr><tr><td>Poly Haven</td><td>블렌더 씬 구축에 필요한 다양한 텍스처 자료를 무료로 제공하여 세계 구축의 현실감을 높이는 웹사이트이다.</td></tr><tr><td>Cloud Rendering</td><td>개인 하드웨어의 렌더링 시간과 비용 문제를 해결하기 위해 시간당 과금으로 고성능 GPU(예: RTX 6000)를 대여해 사용하는 방식이다.</td></tr><tr><td>Multi-agent Strategy</td><td>코드를 작성, 검토, 수정하는 역할을 분담한 여러 AI 에이전트를 순차적으로 활용해 오류를 줄이고 최종 렌더링 품질을 높이는 작업 방식이다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/aewSlfpG7ls" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>Jack Roberts · 2026-12-01</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
