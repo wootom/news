@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AI 개발 속도전에서 고객 이해와 인지·소통·운영 부채 관리가 중요해진다."><title>AI 개발이 빨라질수록 고객 이해와 조직의 운영 역량이 기업 경쟁력을 가른다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="내년에 상상도 못했던 서비스 등장한다 (박종천 지란지교소프트 CAIO)"><meta name="youtube-source-channel" content="티타임즈TV"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;인터뷰에서는 중국이 자국 모델의 해외 공개·수출에 허가를 요구하는 상황을 언급했다. 미국은 프런티어 모델을 유료로 판매하고 중국은 오픈소스 모델을 내놓던 구도에도 변화가 생길 수 있다고 봤다.&quot;, &quot;인터뷰에서 ‘제부’라고 부른 모델은 입력 토큰 비용은 낮고 출력 토큰이 거의 들지 않는 방식으로 소개됐다. 이를 적용하면 기존 LLM보다 비용이 크게 줄고 속도는 40배 빨라진다고 설명했다.&quot;, &quot;머신러닝은 쇼핑몰 판매 데이터처럼 새로 쌓인 정보를 다시 학습해 답을 내는 방식이라고 설명했다. 데이터가 바뀌면 재학습이 필요하지만, 학습 비용이 낮고 빠르게 모델을 만들 수 있다고 말했다.&quot;, &quot;바이너리만 보고 프로그램을 분석해 비슷한 결과물을 만드는 역공학이 기술적으로 가능해졌다고 설명했다. 다만 회사에서는 이를 쓰지 않으며, 기존 제품을 분석하지 않고도 고객 요구사항을 받아 개발할 수 있다고 말했다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>티타임즈TV</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-02 · 티타임즈TV</span><span class="chip">🎬 영상</span></div><h1>AI 개발이 빨라질수록 고객 이해와 조직의 운영 역량이 기업 경쟁력을 가른다</h1><p class="lead">AI 개발 속도전에서 고객 이해와 인지·소통·운영 부채 관리가 중요해진다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>중국 AI 모델의 해외 진출 제한과 오픈소스의 역할</h2><ul>
+<li>인터뷰에서는 중국이 자국 모델의 해외 공개·수출에 허가를 요구하는 상황을 언급했다. 미국은 프런티어 모델을 유료로 판매하고 중국은 오픈소스 모델을 내놓던 구도에도 변화가 생길 수 있다고 봤다.</li>
+<li>중국 모델의 강점으로 작은 크기와 업무별 최적화가 거론됐다. 문서 이미지 분석에서는 비전언어모델보다 빠를 수 있는 OCR을 쓰는 등, 용도에 따라 적합한 모델이 다르다고 설명했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>‘제부’ 모델이 보여준 저비용·고속 특화 모델의 가능성</h2><ul>
+<li>인터뷰에서 ‘제부’라고 부른 모델은 입력 토큰 비용은 낮고 출력 토큰이 거의 들지 않는 방식으로 소개됐다. 이를 적용하면 기존 LLM보다 비용이 크게 줄고 속도는 40배 빨라진다고 설명했다.</li>
+<li>오피스 채팅 서비스에서 중요한 일을 기억하도록 확인하는 기능에 이 모델을 적용한 사례를 들었다. 기존에는 토큰 비용이 부담이었지만, 적용 후에는 비용이 낮아졌다고 말했다.</li>
+<li>모델이 다양해지면 작업에 맞는 모델을 고르는 라우터의 역할도 커질 수 있다고 봤다. 하나의 범용 모델만 쓰기보다 가격과 성능을 함께 고려한 선택이 중요하다고 설명했다.</li>
+</ul></section><section class="card s6" id="s3"><h2>머신러닝과 LLM은 데이터를 학습하고 쓰는 방식이 다르다</h2><ul>
+<li>머신러닝은 쇼핑몰 판매 데이터처럼 새로 쌓인 정보를 다시 학습해 답을 내는 방식이라고 설명했다. 데이터가 바뀌면 재학습이 필요하지만, 학습 비용이 낮고 빠르게 모델을 만들 수 있다고 말했다.</li>
+<li>LLM은 학습에 오랜 시간이 들고 모델이 큰 대신, 만들어 둔 뒤에는 새로운 데이터를 넣어 활용할 수 있다고 구분했다. 광고 등 머신러닝이 적합한 분야에서는 계속 사용할 필요가 있다고 덧붙였다.</li>
+</ul></section><section class="card s6" id="s4"><h2>AI 개발 시대에도 고객과의 접점이 제품의 경쟁력이 된다</h2><ul>
+<li>바이너리만 보고 프로그램을 분석해 비슷한 결과물을 만드는 역공학이 기술적으로 가능해졌다고 설명했다. 다만 회사에서는 이를 쓰지 않으며, 기존 제품을 분석하지 않고도 고객 요구사항을 받아 개발할 수 있다고 말했다.</li>
+<li>기능을 빠르게 복제하는 것보다 고객의 요구를 듣고 대응하는 일이 중요하다고 강조했다. 고객이 회사를 신뢰하고, 제품을 계속 유지·보수할 수 있다는 점도 경쟁력으로 꼽았다.</li>
+<li>MCP로 서비스를 연결하면 조직이 필요한 AI 도구를 직접 만들거나 기존 반제품을 맞춤화할 수 있다고 설명했다. 개발 공수가 낮아지면서 이전에는 상상하지 못한 방식으로 일을 만들 수 있다고 말했다.</li>
+</ul></section><section class="card s6" id="s5"><h2>완벽한 사양서보다 고객 반응을 확인하는 개발 반복이 중요하다</h2><ul>
+<li>AI에게 사양을 길게 적어 개발을 맡기는 ‘스펙 드리븐’ 방식은 문서 작성에 시간이 지나치게 들 수 있다고 지적했다. 반대로 아무 설명 없이 맡기는 것도 답이 아니라며, 적절한 접근법은 아직 찾아가는 중이라고 했다.</li>
+<li>최소한의 사양으로 최소 기능을 만들고 고객 반응을 확인하는 반복이 필요하다고 제안했다. 고객이 원하는 바가 불분명하면 프로토타입을 함께 만들어 확인하는 방식도 언급했다.</li>
+<li>AI 도구로 개발 속도가 빨라지면서 스팀에 올라오는 게임 수가 크게 늘었지만, 품질이 낮은 게임도 쏟아져 이용자가 피로를 느끼는 현상이 있다고 말했다.</li>
+</ul></section><section class="card s6" id="s6"><h2>인력 구성은 바뀌고, 개인의 역할과 부담은 커진다</h2><ul>
+<li>회사는 기존에 10명이 하던 제품 개발을 7명, 이어 5명 규모로 줄이는 방향을 고민한다고 밝혔다. 기존 인력은 신제품 개발에 투입하고 고객 목소리를 더 잘 듣도록 역할을 바꾸고 있다고 설명했다.</li>
+<li>AI로 한 사람의 업무 범위와 중요성이 커지는 한편, 속도와 스트레스도 높아질 수 있다고 말했다. 앞으로 약 1년 반은 생존을 우선하며 계속 무언가를 만들어야 한다는 견해를 밝혔다.</li>
+</ul></section><section class="card s6" id="s7"><h2>AI 도입으로 생기는 인지·소통·운영 부채를 관리해야 한다</h2><ul>
+<li>AI가 만든 내용을 사람이 충분히 파악하지 못하는 문제를 ‘인지 부채’라고 설명했다. 무엇을 어떻게 만들었는지 이해하지 못하면, 만든 사람조차 결과물을 모르는 상황이 생길 수 있다고 말했다.</li>
+<li>사람 간 대화가 줄고 각자 비슷한 에이전트를 따로 만드는 문제는 ‘소통 부채’로 설명했다. 직원들이 정보를 공유해야 각자의 AI도 필요한 자료를 주고받으며 덜 헤맬 수 있다고 덧붙였다.</li>
+<li>AI가 결과물을 빠르게 만들어도 서버에 올리고 관리하지 못하면 ‘운영 부채’가 쌓인다고 했다. 투자할 회사를 볼 때 모델·도구뿐 아니라 직원들이 실제로 AI를 어떻게 쓰는지도 살펴볼 수 있다고 제안했다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>LM 라우터</td><td>요청한 작업에 어떤 언어 모델을 맡기는 것이 적절한지 고르는 방식으로 소개됐다.</td></tr><tr><td>MCP</td><td>모델이나 에이전트가 회사의 서비스와 도구에 연결될 때 쓰는 표준으로 언급됐다.</td></tr><tr><td>인지 부채</td><td>AI가 빠르게 만든 결과물을 사람이 충분히 이해하지 못해 무엇을 어떻게 만들었는지 파악하기 어려워지는 문제다.</td></tr><tr><td>소통 부채</td><td>AI 개발에 쫓겨 사람 간 대화와 정보 공유가 줄어드는 문제를 가리킨다.</td></tr><tr><td>운영 부채</td><td>AI가 만든 서비스를 서버에 올리고 유지·관리하는 일이 결과물의 생산 속도를 따라가지 못해 생기는 문제다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/t4NpFi3q_tQ" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>티타임즈TV · 2026-12-02</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
