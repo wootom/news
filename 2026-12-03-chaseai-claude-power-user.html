@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Claude의 프롬프트 작성부터 스킬·자동화, 결과 검증과 소프트웨어 제작까지 살펴본다."><title>Claude의 프롬프트·스킬·도구 연결부터 결과 검증과 앱 제작까지 실전 사용법을 안내한다.</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="I Will Make You a Top 1% Claude User in 10 Minutes (2027 Guide)"><meta name="youtube-source-channel" content="Chase AI"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;영상은 월 20달러·100달러·200달러 요금제를 제시하며, 가벼운 사용에는 20달러, 고급 사용에는 200달러가 맞을 수 있다고 설명한다. 진행자는 처음에는 월 100달러 플랜을 권한다.&quot;, &quot;좋은 프롬프트의 세 요소로 목표, 맥락, 질문을 든다. 웹사이트 제작에는 참고할 화면을, 제안서 평가에는 관련 문서를 제공하는 식으로 목표 달성에 필요한 정보를 Claude에 전달하라고 권한다.&quot;, &quot;진행자는 일상적으로 사용할 모델 설정으로 Opus 5.5의 Medium을 권한다. 더 깊이 생각하게 하고 싶을 때는 effort level을 올리라고 설명한다.&quot;, &quot;스킬은 Claude가 특정 결과를 특정 방식으로 내도록 지시하는 안내서로 소개된다. 매일 받은 편지함을 요약하고 답장 초안을 작성하는 절차를 스킬로 만들면, 프롬프트 창에 ‘/morning brief’를 입력해 실행할 수 있다고 설명한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>Chase AI</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-03 · Chase AI</span><span class="chip">🎬 영상</span></div><h1>Claude의 프롬프트·스킬·도구 연결부터 결과 검증과 앱 제작까지 실전 사용법을 안내한다.</h1><p class="lead">Claude의 프롬프트 작성부터 스킬·자동화, 결과 검증과 소프트웨어 제작까지 살펴본다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>요금제 선택과 Claude 데스크톱 설정</h2><ul>
+<li>영상은 월 20달러·100달러·200달러 요금제를 제시하며, 가벼운 사용에는 20달러, 고급 사용에는 200달러가 맞을 수 있다고 설명한다. 진행자는 처음에는 월 100달러 플랜을 권한다.</li>
+<li>claw.ai/downloads에서 데스크톱 앱 설치 파일을 내려받아 설정을 진행하라고 안내한다. 앱의 Chat과 Code 중 Code를 사용하지만, Code도 채팅 앱과 거의 같은 방식으로 프롬프트를 입력한다고 설명한다.</li>
+</ul></section><section class="card s6" id="s2"><h2>목표·맥락·질문으로 프롬프트 구성하기</h2><ul>
+<li>좋은 프롬프트의 세 요소로 목표, 맥락, 질문을 든다. 웹사이트 제작에는 참고할 화면을, 제안서 평가에는 관련 문서를 제공하는 식으로 목표 달성에 필요한 정보를 Claude에 전달하라고 권한다.</li>
+<li>질문이 바로 떠오르지 않더라도 실행 전에 필요한 질문이나 빠뜨린 점이 있는지 Claude가 확인하도록 요청하라고 제안한다. 진행자는 이 문구를 주요 프롬프트에 덧붙이는 방법을 소개한다.</li>
+<li>Anthropic 엔지니어 Felix Reisberg의 글에는 Claude가 더 깊이 작업하도록 돕는 네 가지 질문이 있다고 소개한다. GrokBot 엔지니어 Potato의 조언으로는 ‘100배 더 좋게 만들어’ 같은 간단한 요청도 언급한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>모델과 노력 수준 조절하기</h2><ul>
+<li>진행자는 일상적으로 사용할 모델 설정으로 Opus 5.5의 Medium을 권한다. 더 깊이 생각하게 하고 싶을 때는 effort level을 올리라고 설명한다.</li>
+<li>Opus가 아무리 오래 생각해도 작업 범위를 감당하기 어렵다고 판단될 때는 Fable 같은 모델을 고려할 수 있다고 말한다.</li>
+</ul></section><section class="card s6" id="s4"><h2>스킬을 만들고 반복 작업 자동화하기</h2><ul>
+<li>스킬은 Claude가 특정 결과를 특정 방식으로 내도록 지시하는 안내서로 소개된다. 매일 받은 편지함을 요약하고 답장 초안을 작성하는 절차를 스킬로 만들면, 프롬프트 창에 ‘/morning brief’를 입력해 실행할 수 있다고 설명한다.</li>
+<li>Claude의 웹 디자인 역량을 보완하려면 프런트엔드 디자인 스킬을 스킬 라이브러리에 추가해 작업에 사용할 수 있다고 안내한다. 진행자는 일상·주간 작업을 말로 설명하고 그중 만들 수 있는 스킬을 Claude에 물어보는 방법을 제안한다.</li>
+<li>만든 스킬은 자동화로 이어갈 수 있다. Claude에 자동화를 요청하거나 왼쪽 메뉴의 Schedule Task에서 직접 설정하는 방법을 소개하며, 매일 같은 시간에 실행하는 예로 오전 7시를 든다.</li>
+</ul></section><section class="card s6" id="s5"><h2>커넥터·MCP·CLI로 외부 도구 연결하기</h2><ul>
+<li>데스크톱 앱의 Customize 메뉴에서 Connectors로 이동해 Gmail, 캘린더, Google Drive 같은 서비스를 연결하면 Claude가 해당 도구에 접근하거나 이를 사용해 작업할 수 있다고 설명한다.</li>
+<li>MCP는 Claude에 외부 도구를 사용할 수 있는 능력을 더하는 방식으로 소개된다. 작업에 맞는 MCP가 있는지 찾아 설치해 달라고 Claude에 요청할 수 있다고 안내한다.</li>
+<li>커넥터와 CLI도 작업에 도움이 되는 것을 찾아 달라고 요청할 수 있다. 자주 쓰는 Google MCP나 커넥터를 스킬 및 자동화와 결합해 매일 보고서를 만들도록 하는 예를 든다.</li>
+</ul></section><section class="card s6" id="s6"><h2>다른 AI 모델로 결과 검증하기</h2><ul>
+<li>Claude가 만든 결과를 검토하는 방법으로 별도의 Claude 세션을 열어 평가하게 하는 방식을 소개한다. 새 세션은 기존 대화와 다른 맥락에서 결과물을 살펴볼 수 있다고 설명한다.</li>
+<li>ChatGPT나 Gemini 모델을 추가 검토자로 사용할 수도 있다고 말한다. 이를 위해 해당 서비스의 구독이 필요하며, 여러 차례 검증하거나 별도 Markdown 파일에서 모델끼리 의견을 주고받게 할 수도 있다고 덧붙인다.</li>
+</ul></section><section class="card s6" id="s7"><h2>Claude로 맞춤형 소프트웨어 만들기</h2><ul>
+<li>진행자는 CapCut Premium을 쓰는 대신 Claude 안에서 작동하는 AI 기반 영상 편집기를 만들어 편집에 활용한다고 말한다. Airtable 대시보드 대신 자신만의 Jarvis, 즉 Claude Agentic OS도 만들었다고 소개한다.</li>
+<li>소개한 Agentic OS에는 소셜 미디어 지표와 음성 시스템이 있으며, Claude Code와 Codex를 함께 사용한다고 설명한다. 원하는 소프트웨어를 만들 때도 목표·맥락·질문을 프롬프트에 담으라고 권한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>스킬</td><td>Claude가 특정 작업을 정해진 방식으로 수행해 특정 결과를 내도록 하는 지침이다.</td></tr><tr><td>자동화</td><td>스킬이나 작업을 일정한 시간에 실행하도록 설정하는 방식으로 소개된다.</td></tr><tr><td>MCP</td><td>Claude가 외부 도구를 사용할 수 있도록 연결해 주는 수단으로 설명된다.</td></tr><tr><td>커넥터</td><td>Gmail·캘린더·Google Drive 같은 서비스를 Claude에 연결하는 기능이다.</td></tr><tr><td>effort level</td><td>Claude가 작업에 들이는 생각과 노력을 조절하는 설정으로, 진행자는 Opus 5.5의 Medium을 일상 설정으로 권한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/-g_mz75HR7o" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>Chase AI · 2026-12-03</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
