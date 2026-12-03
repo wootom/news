@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="클로드 코드 결과물 승인 전 비판적 검증과 책임 소재를 점검하는 방법"><title>클로드 코드 결과 승인 전 비판적 검증과 책임 소재를 점검하는 방법</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="클로드 코드가 &quot;다 됐습니다&quot; 하면 그냥 승인하시는 분 (1,191만 뷰 글 해설)"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;클로드 코드가 작성한 결제 함수는 테스트 16개 모두 통과했으나, 50,000원 상품에 10% 쿠폰 적용 시 할인 후 금액 기준으로 무료배송 조건을 판단해 배송비가 추가되는 오류가 발생했다.&quot;, &quot;AI 작업 위임 방식은 결과 판단을 하는 Offloading, 결과를 재료로 쓰는 Deferral, AI 결론을 내 결론으로 받아들이는 Surrender의 3단계로 구분된다.&quot;, &quot;와튼 스쿨 연구에서 챗봇이 정답을 제시하면 정답률이 25%p 상승했으나, 오답을 자신 있게 제시하면 15%p 하락하며 참가자의 자신감은 오히려 상승했다.&quot;, &quot;결과 승인 전 내 예상 존재 여부, 생각 도움 요청 여부, 반증 조건, 반대 의견, 전문가 장담 가능성, 미수행 업무 등 6가지 질문을 던져야 한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-04 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>클로드 코드 결과 승인 전 비판적 검증과 책임 소재를 점검하는 방법</h1><p class="lead">클로드 코드 결과물 승인 전 비판적 검증과 책임 소재를 점검하는 방법</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>장바구니 결제 로직 오류와 비판적 사고의 필요성</h2><ul>
+<li>클로드 코드가 작성한 결제 함수는 테스트 16개 모두 통과했으나, 50,000원 상품에 10% 쿠폰 적용 시 할인 후 금액 기준으로 무료배송 조건을 판단해 배송비가 추가되는 오류가 발생했다.</li>
+<li>이 오류는 사용자가 명시하지 않은 규칙을 AI가 임의로 정해 발생한 것이며, 같은 오해가 테스트 코드에도 반영되어 초록불만 보고 승인할 위험을 보여준다.</li>
+<li>Addy Osmani의 글 &#x27;에이전트가 일할 때의 비판적 사고&#x27;는 1,191만 뷰를 기록하며, AI 결과물 승인 전 비판적 검증 시간을 확보해야 한다는 주장을 제기했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>AI 의존도 단계와 이해 부채 개념</h2><ul>
+<li>AI 작업 위임 방식은 결과 판단을 하는 Offloading, 결과를 재료로 쓰는 Deferral, AI 결론을 내 결론으로 받아들이는 Surrender의 3단계로 구분된다.</li>
+<li>코드는 늘어나지만 이해하는 사람은 줄어드는 &#x27;이해 부채&#x27; 상태가 발생하며, 이는 한 번에 넘어가지 않고 꼼꼼한 검토에서 구조만 보는 단계로 점진적으로 진행된다.</li>
+<li>모든 코드를 이해하는 것은 불가능하므로, 무엇을 모르는지 인지하고 틀려도 손해가 작은 업무와 남이 감당하는 결과물은 구분하여 위임 기준을 설정해야 한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>AI 활용에 따른 인지적 영향 연구 결과</h2><ul>
+<li>와튼 스쿨 연구에서 챗봇이 정답을 제시하면 정답률이 25%p <span class="up">상승</span>했으나, 오답을 자신 있게 제시하면 15%p <span class="dn">하락</span>하며 참가자의 자신감은 오히려 <span class="up">상승</span>했다.</li>
+<li>앤트로픽 실험에서 AI를 사용한 개발자의 퀴즈 점수는 50점으로 수동 코딩 그룹의 67점보다 낮았으며, 특히 디버깅 문제에서 점수 차이가 크게 벌어졌다.</li>
+<li>AI 사용 방식에 따라 결과가 갈리는데, 통째로 맡긴 그룹은 40점 이하인 반면 개념과 이유를 질문한 그룹은 65점 이상을 기록했다.</li>
+</ul></section><section class="card s6" id="s4"><h2>결과물 검증 방법론과 질문 프레임워크</h2><ul>
+<li>결과 승인 전 내 예상 존재 여부, 생각 도움 요청 여부, 반증 조건, 반대 의견, 전문가 장담 가능성, 미수행 업무 등 6가지 질문을 던져야 한다.</li>
+<li>검증 방법은 완료 기준 명시, 실행 명령과 출력 우선 확인, 새 컨텍스트 서브에이전트 리뷰, &#x27;빠뜨린 거 없어?&#x27; 질문을 통해 누락 사항을 발견하는 것이다.</li>
+<li>장바구니 사례에서 &#x27;빠뜨린 거 없어?&#x27; 질문으로 오류 8개가 추가 발견되었으며, 코드 4곳을 변경해도 기존 테스트는 통과하여 검사의 한계를 드러냈다.</li>
+</ul></section><section class="card s6" id="s5"><h2>오케스트레이션 세금과 책임 소재 관리</h2><ul>
+<li>에이전트 수를 늘려도 판단은 한 사람에게 집중되는 &#x27;오케스트레이션 세금&#x27;이 발생하며, 리뷰 가능한 범위인 한 자릿수 초반의 에이전트 수를 유지해야 한다.</li>
+<li>앤트로픽은 코드 변경 건수 증가에 따라 위험도별 승인 체계를 도입했으며, 문서 수정은 자동 검사, 일반 변경은 1명, 위험한 코드는 2명 승인으로 구분한다.</li>
+<li>AI가 생성한 코드에서 스스로 정한 가정을 목록화하고 퀴즈로 검증하는 방식을 통해, 사용자가 인지하지 못한 정책 오류를 발견할 수 있다.</li>
+</ul></section><section class="card s6" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>이해 부채</td><td>코드는 늘어나지만 그 내용을 이해하는 사람은 줄어드는 상태로, 자신이 모르는 부분을 인지하지 못하는 상태</td></tr><tr><td>오케스트레이션 세금</td><td>에이전트 수를 늘려도 최종 판단과 리뷰는 한 사람에게 집중되어 발생하는 인지적 부담</td></tr><tr><td>Blind Spot Pass</td><td>본인이 무엇을 모르는지 모르는 부분을 찾아서 AI에게 설명해달라고 요청하는 검증 과정</td></tr><tr><td>의도 부채</td><td>무엇을 왜 만드는지에 대한 맥락이 빠져 있어 다른 누구도 대신 채워줄 수 없는 상태</td></tr><tr><td>감독의 역설</td><td>AI를 감독하려면 코딩 실력이 필요하지만 AI를 과도하게 사용하면 그 실력이 줄어들 수 있는 현상</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/lyKkF1N8r4I" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-04</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
