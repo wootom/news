@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DAU 100만 명 추정치에서 AWS 월 1억3,200만 원, 클라우드플레어 3,770만 원"><title>DAU 100만 명 기준 AWS 서버비는 클라우드플레어보다 약 3.5배 높게 추산됐다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="바이브코딩 앱 서버비, 유저 100만 명이면 얼마 나올까? (AWS vs 클라우드플레어)"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;서버 청구서 6.12달러 가운데 5.48달러, 약 90%가 컨테이너 메모리 비용이었다. 4GB 컨테이너 2대가 하루 종일 켜져 있어 한 달 기준 52달러가 나오는 상태였다.&quot;, &quot;앱은 아기 사진을 받아 저장하고 AI 업체에 보내며, 생성된 영상에 노래를 입히고 용량을 줄인 뒤 사용자에게 전송한다. 영상 가공에는 FFmpeg을 컨테이너에서 실행하며, 영상 가공과 전송이 서버 작업 중 큰 비중을 차지한다고 설명했다.&quot;, &quot;DAU 10명일 때 한 달 영상은 90개로 추산됐다. 클라우드플레어는 유료 요금제 기본료 5달러로 저장·전송·DB가 무료 제공량 안에 들지만, AWS는 월 780달러로 계산됐다.&quot;, &quot;DAU 1만 명이면 하루 영상 3,000개, 한 달 9만 개로 추산되며 월 비용은 클라우드플레어 265달러, AWS 1,650달러다. 이때 영상 전송량은 6TB이고, AWS의 CloudFront 전송비만 600달러로 전체 청구액의 3분의 1을 넘는다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-05 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>DAU 100만 명 기준 AWS 서버비는 클라우드플레어보다 약 3.5배 높게 추산됐다</h1><p class="lead">DAU 100만 명 추정치에서 AWS 월 1억3,200만 원, 클라우드플레어 3,770만 원</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>컨테이너가 꺼지지 않아 발생한 서버 청구서</h2><ul>
+<li>서버 청구서 6.12달러 가운데 5.48달러, 약 90%가 컨테이너 메모리 비용이었다. 4GB 컨테이너 2대가 하루 종일 켜져 있어 한 달 기준 52달러가 나오는 상태였다.</li>
+<li>자동 종료 신호 SIGTERM은 전달됐지만, 컨테이너의 첫 번째 프로세스가 신호를 처리하는 코드가 없어 무시했다. 종료 신호를 받으면 프로세스를 끝내는 코드를 추가했으며, 자동 종료 설정만 믿지 말고 켜져 있는 컨테이너 수를 확인하라고 설명했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>앱에서 서버가 처리하는 작업과 비용 가정</h2><ul>
+<li>앱은 아기 사진을 받아 저장하고 AI 업체에 보내며, 생성된 영상에 노래를 입히고 용량을 줄인 뒤 사용자에게 전송한다. 영상 가공에는 FFmpeg을 컨테이너에서 실행하며, 영상 가공과 전송이 서버 작업 중 큰 비중을 차지한다고 설명했다.</li>
+<li>비용 계산은 하루 실제 방문자 수인 DAU 기준이다. 1인당 하루 영상 0.3개, 시청량 20MB, 요청 100회, 영상 가공 70초, 저장 용량 17MB를 가정하고 환율은 1달러당 1,450원으로 적용했다.</li>
+<li>AWS는 서울 리전의 Aurora r타입 2대, ECS Fargate 2대, 로드밸런서와 NAT 게이트웨이, CloudFront를 사용하는 이중화 구성이며, 공식 단가를 적용한 추정치다. 실제 100만 명을 수용한 결과가 아니고 할인 계약도 반영하지 않았다.</li>
+</ul></section><section class="card s6" id="s3"><h2>DAU 10명과 1,000명 단계의 월 비용</h2><ul>
+<li>DAU 10명일 때 한 달 영상은 90개로 추산됐다. 클라우드플레어는 유료 요금제 기본료 5달러로 저장·전송·DB가 무료 제공량 안에 들지만, AWS는 월 780달러로 계산됐다.</li>
+<li>AWS의 780달러에는 오로라 2대만 486달러가 포함된다. 장비를 24시간 켜 두는 구성이며, 같은 구성을 가장 작은 사양으로 줄이면 약 190달러라고 덧붙였다.</li>
+<li>DAU 1,000명일 때는 클라우드플레어 27달러, AWS 800달러로 추산됐다. 영상 전송량 600GB는 CloudFront 무료 제공량 1TB 안에 들며, 클라우드플레어 기본료는 사이드 프로젝트 5개를 올려도 한 번만 낸다고 설명했다.</li>
+</ul></section><section class="card s6" id="s4"><h2>DAU 1만 명에서 커지는 전송비와 작업 대기열</h2><ul>
+<li>DAU 1만 명이면 하루 영상 3,000개, 한 달 9만 개로 추산되며 월 비용은 클라우드플레어 265달러, AWS 1,650달러다. 이때 영상 전송량은 6TB이고, AWS의 CloudFront 전송비만 600달러로 전체 청구액의 3분의 1을 넘는다.</li>
+<li>클라우드플레어 R2는 데이터를 외부로 내보내는 요금이 없다고 설명했다. 원래는 컨테이너 하나가 영상을 순서대로 가공하고 사용자가 화면을 열어 둬야 다음 단계로 넘어갔지만, 작업이 밀리지 않도록 대기열을 도입했다.</li>
+<li>AI 업체에 보내는 작업, 생성 여부를 확인하는 작업, 영상 가공 작업을 세 줄로 나눴다. 가공 컨테이너는 최대 10대까지 동시에 실행하고 한가할 때는 1대만 쓰며, 서버가 중간에 죽어도 작업을 이어가고 끝내 실패하면 이용권을 돌려주도록 했다.</li>
+<li>시간당 600개를 넣은 시뮬레이션에서는 전부 완료됐고, 중복 결제되거나 사라진 작업은 없었다고 밝혔다.</li>
+</ul></section><section class="card s6" id="s5"><h2>DAU 10만 명과 100만 명의 비용 및 규모 제약</h2><ul>
+<li>DAU 10만 명은 한 달 영상 90만 개, 전송량 60TB로 계산했다. 월 비용은 클라우드플레어 2,600달러, AWS 10,400달러이며 AWS 비용 중 6,000달러가 전송비로 추산됐다.</li>
+<li>DAU 10만 명에서는 하루 영상 3만 개를 처리해야 하므로 AI 업체의 동시 작업 한도가 먼저 제약이 될 수 있다고 설명했다. 서버를 늘려도 업체별 동시 처리 한도에 걸릴 수 있다는 것이다.</li>
+<li>DAU 100만 명은 한 달 영상 900만 개, 전송량 600TB 기준으로 클라우드플레어 26,000달러, AWS 91,000달러로 추산됐다. 원화로는 각각 약 3,770만 원과 1억 3,200만 원이며, 월 차이는 약 9,400만 원이다.</li>
+<li>클라우드플레어 D1은 데이터베이스 하나당 10GB 한계가 있고 한 번에 쿼리 하나씩 처리하므로, 100만 명 규모에서는 DB를 여러 개로 나눠야 한다고 설명했다. 오로라는 서버를 키우고 읽기용 DB를 붙이는 방식이 더 편하다고 덧붙였다.</li>
+<li>계산된 비용은 첫 달 기준이며 데이터를 지우지 않으면 매달 153TB씩 늘어난다고 밝혔다. 이 규모에서는 어느 쪽이든 정가가 아닌 영업팀과의 협상을 고려할 수 있다고 말했다.</li>
+</ul></section><section class="card s6" id="s6"><h2>서버비보다 큰 AI 영상 생성 비용</h2><ul>
+<li>AI가 영상 하나를 만드는 비용은 약 319원으로 제시됐다. DAU 1만 명 기준 한 달 9만 개를 만들면 생성 비용은 약 2,870만 원으로, 추산 서버비 38만 원보다 훨씬 크다.</li>
+<li>영상에서는 AI 서비스의 가격을 정할 때 서버비뿐 아니라 생성 비용을 먼저 계산해야 한다고 설명했다. 서버비를 줄이는 것보다 무료 생성을 한 번 줄이는 편이 더 큰 절감이 될 수 있다고 언급했다.</li>
+</ul></section><section class="card s6" id="s7"><h2>서비스 특성에 따른 클라우드 선택</h2><ul>
+<li>DB가 매우 복잡하거나 AWS 인력이 있거나 대규모 할인 계약이 있다면 AWS가 어울릴 수 있다고 설명했다. 반면 혼자 만들고 사용자가 언제 늘지 모르며 이미지나 영상을 보여 주는 서비스라면 클라우드플레어를 선택하겠다고 밝혔다.</li>
+<li>클라우드플레어의 기본료는 5달러이고 R2의 외부 전송 요금은 없다는 점을 선택 근거로 들었다. 마지막으로 컨테이너가 꺼지지 않는 일이 없도록 청구서를 확인하라고 당부했다.</li>
+</ul></section><section class="card s12" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>DAU</td><td>하루에 실제로 서비스를 이용하러 들어오는 사람 수로, 영상에서는 사용자 규모와 비용 추정의 기준으로 썼다.</td></tr><tr><td>SIGTERM</td><td>프로그램에 종료를 요청하는 신호로, 영상에서는 컨테이너의 첫 프로세스가 이를 처리하지 않아 종료되지 않았다.</td></tr><tr><td>FFmpeg</td><td>영상에 노래를 입히고 용량을 줄이는 가공 작업에 사용한 프로그램이다.</td></tr><tr><td>CloudFront</td><td>AWS 구성에서 사용자에게 영상을 전송하는 서비스로, 영상 전송량이 늘면 비용 항목이 커졌다.</td></tr><tr><td>R2</td><td>클라우드플레어의 저장 서비스로, 영상 등 데이터를 외부로 내보내는 전송 요금이 없다고 설명됐다.</td></tr><tr><td>D1</td><td>클라우드플레어 데이터베이스로, 영상에서는 DB 하나당 10GB 한계와 한 번에 쿼리 하나씩 처리하는 특성을 언급했다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/02nCPnMtOi4" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-05</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

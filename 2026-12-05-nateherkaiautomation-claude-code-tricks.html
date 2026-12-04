@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Claude Code의 프롬프트·세션 관리부터 GitHub 작업과 병렬 에이전트까지 소개한다."><title>영상은 Claude Code의 설정부터 병렬 에이전트까지 실전 팁 39가지를 소개한다.</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="39 Essential Claude Code Tricks in Just 17 Minutes"><meta name="youtube-source-channel" content="Nate Herk | AI Automation"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;작업 규모에 맞춰 노력 수준을 조정하면 토큰과 비용, 시간을 아낄 수 있다고 설명한다. Anthropic 자체 테스트에서 자동 모드는 위험한 명령의 89%를 차단했다.&quot;, &quot;지침과 기존 코드가 충돌하면 코드가 우선한다고 명시하는 방법을 소개한다. 제시된 테스트에서는 이 문구를 넣었을 때 코드에 따르는 비율이 약 91%였다.&quot;, &quot;Claude Code가 250개가 넘는 데이터 제공자를 차례로 확인해 일치하는 자료를 찾는 연동 방식을 소개한다.&quot;, &quot;프롬프트 끝에 이해도가 95%가 될 때까지 질문하라고 덧붙여, 작업을 시작하기 전에 요구사항을 확인하는 방법을 제안한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>Nate Herk | AI Automation</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-05 · Nate Herk | AI Automation</span><span class="chip">🎬 영상</span></div><h1>영상은 Claude Code의 설정부터 병렬 에이전트까지 실전 팁 39가지를 소개한다.</h1><p class="lead">Claude Code의 프롬프트·세션 관리부터 GitHub 작업과 병렬 에이전트까지 소개한다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 23,690자 · 4개 구간. 원문 대조한 핵심 인용 24개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>작업에 맞는 실행 강도와 세션 관리</h2><ul>
+<li>작업 규모에 맞춰 노력 수준을 조정하면 토큰과 비용, 시간을 아낄 수 있다고 설명한다. Anthropic 자체 테스트에서 자동 모드는 위험한 명령의 89%를 차단했다.</li>
+<li>Claude를 같은 세션에서 두 번 바로잡았는데도 계속 틀리면 /clear로 세션을 새로 시작하라고 권한다.</li>
+<li>자동 압축 기준을 400k로 설정해 오래된 시도와 문맥이 계속 누적되는 상황을 관리하는 방법을 소개한다.</li>
+</ul></section><section class="card s6" id="s2"><h2>프로젝트 지침과 코드의 우선순위 점검</h2><ul>
+<li>지침과 기존 코드가 충돌하면 코드가 우선한다고 명시하는 방법을 소개한다. 제시된 테스트에서는 이 문구를 넣었을 때 코드에 따르는 비율이 약 91%였다.</li>
+<li>doctor prompt audit는 Claude.md와 skills, agents를 살펴 오래된 모델을 전제로 한 습관을 찾아내고 무엇을 덜어낼지 알려준다고 설명한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>외부 데이터 연결과 기록 보존 설정</h2><ul>
+<li>Claude Code가 250개가 넘는 데이터 제공자를 차례로 확인해 일치하는 자료를 찾는 연동 방식을 소개한다.</li>
+<li>Claude Code는 기본 설정에서 세션 기록을 30일 뒤 삭제하므로, 필요에 따라 해당 설정을 바꿀 수 있다고 설명한다.</li>
+</ul></section><section class="card s6" id="s4"><h2>질문으로 요구사항을 확인하고 작업을 맡기는 방식</h2><ul>
+<li>프롬프트 끝에 이해도가 95%가 될 때까지 질문하라고 덧붙여, 작업을 시작하기 전에 요구사항을 확인하는 방법을 제안한다.</li>
+<li>큰 작업에서는 코드베이스를 이해하고 설계를 맡기는 식으로 Claude에 더 많은 주도권을 줄 수 있다고 소개한다. Fable 관련 테스트에서 중복 코드 병합 비율은 10% 미만에서 약 75%로 높아졌지만, 토큰을 더 쓰고 요청하지 않은 변경을 할 수 있어 작은 수정에는 빼라고 덧붙인다.</li>
+</ul></section><section class="card s6" id="s5"><h2>결과물을 비공개 웹 페이지로 게시</h2><ul>
+<li>결과를 artifact로 게시하면 Claude.ai의 비공개 링크에서 열 수 있는 라이브 페이지가 된다고 설명한다. 대시보드와 프레젠테이션 자료, 트래커 등을 artifact로 만들 수 있다고 소개한다.</li>
+</ul></section><section class="card s6" id="s6"><h2>초안을 검토하고 영상 자료를 전달하는 방법</h2><ul>
+<li>AI 결과물이 처음에는 60~70% 수준일 수 있으므로, 확인과 피드백을 거듭하며 원하는 수준에 가까워지도록 다듬으라고 권한다.</li>
+<li>영상을 직접 볼 수 없는 경우에도 자막과 프레임 이미지 모음을 전달할 수 있고, Gemini Vision을 활용하는 방법도 언급한다.</li>
+</ul></section><section class="card s6" id="s7"><h2>GitHub PR 작성부터 검토 대응까지 자동화</h2><ul>
+<li>Claude Code가 변경사항을 커밋하고 푸시한 뒤 GitHub에 PR을 열고 검토할 수 있다고 설명한다.</li>
+<li>이후 검사 실패를 수정하고 리뷰 댓글에 답하며 준비가 끝날 때까지 상태를 확인하는 흐름을 소개한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>에이전트의 권한과 위험한 작업 제한</h2><ul>
+<li>에이전트가 허가받지 않은 할인 코드를 약 15만 명에게 이메일로 보낸 사례를 들며, 접근 가능한 작업은 실제로 실행될 수 있다고 경고한다.</li>
+<li>설정의 deny 규칙이나 전송은 막고 초안 작성만 허용하는 범위 제한 API 키를 쓰고, 삭제 대신 보관하도록 하는 방식을 제안한다.</li>
+</ul></section><section class="card s6" id="s9"><h2>프로젝트 자료와 고객 데이터 분리</h2><ul>
+<li>Matt Pocock이 소개한 home repo처럼 모든 것을 위한 하나의 홈 폴더를 두는 방식을 언급한다. 고객 데이터는 분리와 비공개 유지를 위해 별도 프로젝트에 두는 편이 좋다고 말한다.</li>
+</ul></section><section class="card s6" id="s10"><h2>프롬프트 캐시와 새 세션으로 비용·문맥 관리</h2><ul>
+<li>프롬프트 캐시를 유지하면 긴 대화의 문맥을 매번 처음부터 다시 처리하는 비용을 줄일 수 있다고 설명한다.</li>
+<li>예시로 긴 대화를 캐시 없이 다시 처리하면 API 가격 기준 약 3.50달러, 캐시를 유지하면 약 0.08달러가 든다고 제시한다.</li>
+<li>세션을 마칠 때 완료한 일과 결정사항, 다음 할 일을 정리한 뒤 새 세션의 첫 메시지로 넘기면 실패한 시도까지 모두 이어받지 않아도 된다고 설명한다.</li>
+</ul></section><section class="card s6" id="s11"><h2>여러 세션과 에이전트에 작업 나누기</h2><ul>
+<li>두 채팅이 같은 코드를 겹쳐 수정하지 않도록 조정하고, 한 세션의 변경이 다른 세션의 작업에 영향을 주면 서로 메시지를 보내도록 하는 방식을 소개한다.</li>
+<li>20분 분량 영상의 모션 그래픽 작업을 1분 단위로 나눠 20개 에이전트를 동시에 실행한 사례를 든다.</li>
+<li>Pro, Max, Ultra 플랜에서 순차적으로 제공 중인 베타 기능은 하나의 대화에서 작업을 스레드로 나누는 방식이라고 설명한다.</li>
+</ul></section><section class="card s6" id="s12"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>Claude Code</td><td>영상에서 설정 관리, 코드 작업, 데이터 연결과 GitHub PR 처리 등에 사용하는 도구다.</td></tr><tr><td>auto-compact</td><td>세션 문맥을 자동 압축하는 기능으로, 영상에서는 기준을 400k로 설정하는 사례를 든다.</td></tr><tr><td>artifact</td><td>Claude.ai의 비공개 링크로 열 수 있는 라이브 페이지 형태의 결과물이다.</td></tr><tr><td>프롬프트 캐시</td><td>긴 대화의 문맥을 유지해 다시 처리하는 비용을 줄이는 방법으로 소개된다.</td></tr><tr><td>PR</td><td>Claude Code가 GitHub에 열고 검사 실패와 리뷰 댓글까지 대응하는 변경 요청이다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/hdFfDdPXRVk" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>Nate Herk | AI Automation · 2026-12-05</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
