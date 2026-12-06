@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="게슈탈트 디자인 AI 공개, 비트코인 29% 급락과 양자 암호학 위기, Qwen4·MiniMax M4 등 오픈웨이트 신모델 총정리"><title>게슈탈트 디자인 AI 공개, 비트코인 29% 급락과 양자 암호학 위기, Qwen4·MiniMax M4 등 오픈웨이트 신모델 총정리</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="IT뉴스 - 디자이너 AI, 코인 급락 암호학 위기, Qwen4-35B-A3B, Gemini 4 Live, MiniMax M4, Groktimus 등"><meta name="youtube-source-channel" content="조코딩 JoCoding"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;코딩이 아닌 창의성을 중심으로 설계된 새로운 디자인 모델 게슈탈트가 공개되었으며, 벤치마크에서 오퍼스·베이블·아스트라·제미나이 4 등을 모두 뛰어넘는 성능을 보인다고 소개됨.&quot;, &quot;비트코인이 3일 만에 29% 급락하며 공포감이 확산되었고, NSA·미국 정부·빅테크 아홉 개 기업이 양자 내성 암호 전환을 서두르라는 공동 성명을 발표해 공포가 더 커짐.&quot;, &quot;새 모델 학습을 마친 뒤 첫 14일 동안은 후속 모델 성능 향상에 투입하지 않자는 제안이 나왔고, 업계 대기 기간을 기존 60~90일로 법제화하자는 논의도 제기됨.&quot;, &quot;구글 딥마인드가 \&quot;수세기 동안 수학 증명이 참인 이유는 심사위원 세 명이 PDF를 읽고 고개를 끄덕였기 때문\&quot;이라는 논문을 공개했으며, 피어 리뷰 구조의 본질을 짚음.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>조코딩 JoCoding</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-07 · 조코딩 JoCoding</span><span class="chip">🎬 영상</span></div><h1>게슈탈트 디자인 AI 공개, 비트코인 29% 급락과 양자 암호학 위기, Qwen4·MiniMax M4 등 오픈웨이트 신모델 총정리</h1><div style="max-width:1100px;margin:32px auto;padding:0 16px"><img src="assets/ig/2026-12-07-jocoding-gestalt-ai-qwen4-minimax.jpg" alt="인포그래픽 요약" style="display:block;width:100%;height:auto;border-radius:8px"></div><p class="lead">게슈탈트 디자인 AI 공개, 비트코인 29% 급락과 양자 암호학 <span class="dn">위기</span>, Qwen4·MiniMax M4 등 오픈웨이트 신모델 총정리</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 57,655자 · 10개 구간. 원문 대조한 핵심 인용 25개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>게슈탈트(Gestalt) 디자인 특화 AI 공개</h2><ul>
+<li>코딩이 아닌 창의성을 중심으로 설계된 새로운 디자인 모델 게슈탈트가 공개되었으며, 벤치마크에서 오퍼스·베이블·아스트라·제미나이 4 등을 모두 뛰어넘는 성능을 보인다고 소개됨.</li>
+<li>미감 능력 90% 가까이 높은 성능을 자랑하며, 주스 5.5·GPT 6.2·아스트라 카본 뮤즈 스파크 등이 한참 밑에 있는 것으로 평가됨.</li>
+<li>게슈탈트와 주스의 결과물을 비교한 시연에서 게슈탈트가 더 감각적으로 만든다는 평가가 나왔고, 12시간 동안 댓글로 피드백 받겠다며 자신감을 드러냄.</li>
+<li>디자인 언어를 캔버스에 제안해 주는 스킬도 함께 공개되어, 타이포그래피·컴포넌트 레이아웃·모션 등 미감을 학습해 사용자 사이트에 적용하는 방식을 지원한다고 함.</li>
+</ul></section><section class="card s6" id="s2"><h2>비트코인 29% 급락과 양자 암호학 위기</h2><ul>
+<li>비트코인이 3일 만에 29% 급락하며 공포감이 확산되었고, NSA·미국 정부·빅테크 아홉 개 기업이 양자 내성 암호 전환을 서두르라는 공동 성명을 발표해 공포가 더 커짐.</li>
+<li>17년간 잠들어 있던 2009년 초창기 채굴 비트코인이 50 BTC 단위로 움직이기 시작했고, 5분 만에 6%가 <span class="dn">하락</span>하는 급락이 발생함.</li>
+<li>사토시 나카모토의 지갑이 움직인 것이 아니냐는 추정이 나왔으나 공식 정정이 내려져 급락 요인이 추가 해석됨.</li>
+</ul></section><section class="card s6" id="s3"><h2>AI 모델 학습 후 유예기간 논의 및 Gemini 지출 역전</h2><ul>
+<li>새 모델 학습을 마친 뒤 첫 14일 동안은 후속 모델 성능 향상에 투입하지 않자는 제안이 나왔고, 업계 대기 기간을 기존 60~90일로 법제화하자는 논의도 제기됨.</li>
+<li>오픈 라우터 통계에 따르면 2026년에 처음으로 엔트로픽(Claude API)보다 구글 Gemini 모델에 더 많은 지출이 발생한 것으로 나타남.</li>
+</ul></section><section class="card s6" id="s4"><h2>구글 딥마인드 수학 증명 피어 리뷰 논문</h2><ul>
+<li>구글 딥마인드가 &quot;수세기 동안 수학 증명이 참인 이유는 심사위원 세 명이 PDF를 읽고 고개를 끄덕였기 때문&quot;이라는 논문을 공개했으며, 피어 리뷰 구조의 본질을 짚음.</li>
+</ul></section><section class="card s6" id="s5"><h2>AI 암 검진·사업 실험 결과</h2><ul>
+<li>AI가 신장암 검진 시험에서 사례 하나도 빠뜨리지 않고 찾아냈으며, 특이도 93.4%로 확진된 암 13건을 모두 발견하고 기존 판독에서 놓친 2.3cm 종양까지 찾아냄.</li>
+<li>AI 에이전트에게 실제 돈 15,000달러를 주고 3일 동안 사업 아이디어를 구상·회사 설립·집행하게 한 실험에서, 매출 1등은 클로드이나 종합 우승은 제미나이가 차지함.</li>
+</ul></section><section class="card s6" id="s6"><h2>Qwen4-35B-A3B·MiniMax M4 등 오픈웨이트 신모델</h2><ul>
+<li>Qwen4-35B-A3B가 3빌리언 파라미터 오픈웨이트로 공개되어 소비자용 GPU에서 실용적 크기로 상업적 사용이 자유로우며, 종합 점수 25점으로 GPT6 루나(23점) 이상 성능을 보인다고 평가됨.</li>
+<li>MiniMax M4는 총 2.74조 파라미터·활성 660억 파라미터의 MOE 방식으로 소비자 GPU로는 어려우나 데이터센터 환경에서 사용 가능할 정도로 좋은 성능을 보임.</li>
+<li>Seed TTS 3.0이 Qudo 3.1 TTS Plus를 제치고 보이스 아레나 TTS 1위에 올랐고, 상업적 사용이 가능한 오픈웨이트로 122빌리언(활성 10빌리언) 모델이 공개됨.</li>
+<li>이미지 편집 모델이 이미지당 4초 만에 처리해 GPT 이미지(100초 이상 소요) 대비 압도적으로 빠른 속도를 보이는 것으로 소개됨.</li>
+</ul></section><section class="card s6" id="s7"><h2>테슬라 옵티머스 손 공개와 AI 인기가요 1위</h2><ul>
+<li>테슬라가 차기 옵티머스 로봇의 손을 공개했으며, 손 움직임이 훨씬 자연스러워진 것으로 평가됨.</li>
+<li>11월 마지막 주 인기가요에서 AI 노래 &quot;꿈꾸던 어른이 되었나요&quot;가 SNS 반응은 낮았음에도 온라인 스트리밍 점수로 총점 1위를 기록함.</li>
+</ul></section><section class="card s6" id="s8"><h2>AI 에이전트 쇼핑 증가와 중국 숏폼 드라마 규제</h2><ul>
+<li>스트라이브 데이터에 따르면 전주 대비 AI 에이전트를 통한 지출이 95%, 구매가 71%, 쇼핑액이 49% 각각 증가하는 등 AI 에이전트 쇼핑 시대가 확산되고 있음.</li>
+<li>중국이 중독성 강한 AI 숏폼 드라마 50만 편을 삭제하는 등 &#x27;뇌 썩는 콘텐츠&#x27; 규정에 나섰다는 트렌드가 소개됨.</li>
+<li>AI 에이전트 실험에서 추가 지시 없이 AI에게 전부 맡기는 조건이 평균 성능을 크게 웃돌아, 복잡한 지시가 오히려 성능을 낮출 수 있다는 결과가 나옴.</li>
+</ul></section><section class="card s6" id="s9"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>게슈탈트(Gestalt)</td><td>코딩이 아닌 창의성을 중심으로 설계된 디자인 특화 AI 모델로, 미감 벤치마크에서 기존 대형 모델들을 상회하는 성능을 보임</td></tr><tr><td>Qwen4-35B-A3B</td><td>3빌리언 파라미터의 오픈웨이트 모델로 소비자용 GPU에서 구동 가능하고 GPT6 루나급 이상 성능을 기록</td></tr><tr><td>MiniMax M4</td><td>총 2.74조 파라미터·활성 660억 파라미터의 MOE 구조 오픈웨이트 모델로 데이터센터급 환경에서 사용 가능</td></tr><tr><td>Seed TTS 3.0</td><td>보이스 아레나 TTS 부문에서 Qudo 3.1 TTS Plus를 제치고 1위에 오른 상용 가능 TTS 모델</td></tr><tr><td>양자 내성 암호</td><td>양자컴퓨터의 위협에 대응하기 위해 NSA·미국 정부·빅테크가 공동 성명으로 서두르고 있는 암호 전환 논의</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe src="https://www.youtube.com/embed/quVcVuLR42I" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>조코딩 JoCoding · 2026-12-07</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
