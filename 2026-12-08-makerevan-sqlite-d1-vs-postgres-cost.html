@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SQLite(D1)와 포스트그레스의 비용·속도·샤딩 전략을 계산하고 하루 유저 1만 명 규모에서 D1 하나로 충분한 근거를 제시"><title>SQLite(D1)와 포스트그레스의 비용·속도·한계를 계산하고 하루 유저 1만 명 규모에서 D1 하나로 충분한 근거를 제시</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="왜 다들 비싼 DB부터 붙일까? SQLite로 하루 유저 1만 명까지 계산했습니다"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;동일한 게시판 쿼리(151번)를 SQLite와 포스트그레스로 실행한 결과, SQLite는 0.6ms, 포스트그레스는 11.6초가 소요됐다. 서울-싱가포르 왕복 지연을 포함한 수치다.&quot;, &quot;AWS 서울에서 포스트그레스 이중화(r.large) 시 월 424달러(약 61만 원), MySQL도 동일하다. 유저가 0명이어도 켜져 있는 시간만큼 청구된다.&quot;, &quot;SQLite는 한 번에 하나씩만 쓰기를 처리하지만, 흔히 쓰는 설정으로 초당 67,000건, 가장 보수적인 설정(매번 디스크 동기화)으로도 초당 273건을 처리한다.&quot;, &quot;D1은 공식 문서에서 작은 DB 여러 개로 수평 확장하라고 안내하며, 2024년 10월 말 기준 기본료 5달러에 DB 10만 개가 포함된다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-08 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>SQLite(D1)와 포스트그레스의 비용·속도·한계를 계산하고 하루 유저 1만 명 규모에서 D1 하나로 충분한 근거를 제시</h1><p class="lead">SQLite(D1)와 포스트그레스의 비용·속도·샤딩 전략을 계산하고 하루 유저 1만 명 규모에서 D1 하나로 충분한 근거를 제시</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>동일 쿼리 벤치마크: SQLite 0.6ms 대 포스트그레스 11.6초</h2><ul>
+<li>동일한 게시판 쿼리(151번)를 SQLite와 포스트그레스로 실행한 결과, SQLite는 0.6ms, 포스트그레스는 11.6초가 소요됐다. 서울-싱가포르 왕복 지연을 포함한 수치다.</li>
+<li>포스트그레스가 느린 것은 쿼리 자체가 아니라 앱 외부 서버와의 네트워크 왕복 때문이다. SQLite는 앱 안에서 함수처럼 실행되어 왕복이 없다.</li>
+<li>로컬 맥북에서 포스트그레스를 띄워도 SQLite 대비 17배 느렸으며, 서버-DB 간 왕복 1ms만 넣어도 191ms로 차이가 벌어진다.</li>
+</ul></section><section class="card s6" id="s2"><h2>비용 비교: AWS RDS 424달러 대 D1 5달러</h2><ul>
+<li>AWS 서울에서 포스트그레스 이중화(r.large) 시 월 424달러(약 61만 원), MySQL도 동일하다. 유저가 0명이어도 켜져 있는 시간만큼 청구된다.</li>
+<li>D1은 Cloudflare Workers 유료 요금제 기본료 5달러에 포함되며, 월 읽기 250억 행·쓰기 5,000만 행·저장 5기가가 포함된다. 쿼리가 없으면 컴퓨트 요금도 없다.</li>
+<li>서비스 5개 기준이면 RDS 최소 사양 104달러, 수파베이스 65달러, D1은 그대로 5달러다. RDS 포스트그레스 14는 2027년 2월 표준 지원 종료 후 연장 지원 요금이 별도 부과된다.</li>
+</ul></section><section class="card s6" id="s3"><h2>SQLite 쓰기 성능과 실서비스 부하 계산</h2><ul>
+<li>SQLite는 한 번에 하나씩만 쓰기를 처리하지만, 흔히 쓰는 설정으로 초당 67,000건, 가장 보수적인 설정(매번 디스크 동기화)으로도 초당 273건을 처리한다.</li>
+<li>하루 유저 1만 명이 읽기 300회·쓰기 30회 기준이면 평균 쓰기 3.5건/초, 몰림 5배로 잡아도 17건/초로 SQLite 처리량 한참 아래다.</li>
+<li>D1은 읽기 1ms·쓰기 5ms 기준으로 하루 만 명이면 한 개를 26%만 사용한다. 10만 명이면 260%로 샤딩(유저번호 % 10으로 DB 10개 분산)이 필요하다.</li>
+</ul></section><section class="card s6" id="s4"><h2>D1 샤딩·수평 확장과 고객사별 DB 분리 전략</h2><ul>
+<li>D1은 공식 문서에서 작은 DB 여러 개로 수평 확장하라고 안내하며, 2024년 10월 말 기준 기본료 5달러에 DB 10만 개가 포함된다.</li>
+<li>고객사마다 DB를 따로 주면 한 곳의 무거운 쿼리가 다른 곳에 영향을 주지 않고, 30일 내 시점 복구가 고객사 단위로 가능하다.</li>
+<li>읽기 복제본은 세 개 여섯 지역에 추가 요금 없이 배치된다. 아직 베타 단계다.</li>
+</ul></section><section class="card s6" id="s5"><h2>규모별 비용 추이: D1이 작을 때 훨씬 저렴</h2><ul>
+<li>하루 만 명 기준 D1 9달러 대 포스트그레스 424달러, 10만 명 기준 D1 206달러 대 포스트그레스 445달러다.</li>
+<li>100만 명이면 D1 2,600달러 대 포스트그레스 3,600달러로 차이는 줄지만, 쓰기 요금 구조 때문에 커져도 더 비싸지지 않는다는 것이 핵심이다.</li>
+</ul></section><section class="card s6" id="s6"><h2>AI 시대 제품 제작 방식과 DB 선택의 변화</h2><ul>
+<li>예전에는 한 제품을 수년씩 키우며 중간에 DB를 바꾸기 어려웠지만, 지금은 AI로 한 달에 여러 제품을 만들고 성공할 것만 고르는 방식이 보편화됐다.</li>
+<li>SQLite는 파일 하나라 에이전트가 도커·접속 정보 없이 바로 띄우고 테스트할 수 있다. 저자는 파이썬 서버와 포스트그레스를 D1으로 옮기는 걸 커밋 하나로 끝냈다(파일 47개 변경).</li>
+<li>Rails 8은 작업 큐·캐시·웹소켓까지 SQLite만으로 동작하며, Neon은 미사용 시 꺼지고 무료 프로젝트 100개를 제공한다. 특정 DB를 고집할 이유가 줄었다.</li>
+</ul></section><section class="card s6" id="s7"><h2>포스트그레스가 여전히 적합한 경우와 D1의 한계</h2><ul>
+<li>쪼갠 DB끼리는 조인·트랜잭션이 안 되므로 정산·재고·전체 통계 중심 서비스는 포스트그레스가 편하다. 쓰기 초당 수백 건이 지속되거나 위치·벡터 검색 등 확장 기능이 많이 필요할 때도 그렇다.</li>
+<li>D1은 DB 하나당 10GB 초과 불가, 스키마 변경 시 샤드 전부에 적용해야 하며, 워커 하나에 연결 가능한 DB는 약 5,000개다. 무료 요금제는 하루 읽기 500만 행 초과 시 쿼리가 차단된다.</li>
+<li>D1도 앱 안에 있는 것이 아니라 워커에서 네트워크를 한 번 거치므로, 쿼리 18번을 따로 보내면 2~5초가 걸릴 수 있어 배치 묶음으로 왕복을 줄여야 한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>D1</td><td>Cloudflare가 대신 운영해 주는 SQLite 기반 관리형 DB로, Workers 유료 요금제 기본료 5달러에 포함된다.</td></tr><tr><td>샤딩</td><td>유저번호를 나머지로 나눠 여러 DB에 데이터를 분산 저장하는 수평 확장 기법이다.</td></tr><tr><td>포스트그레스</td><td>앱 외부 서버에 설치되는 관계형 DB로, 쿼리마다 네트워크 왕복이 발생해 지연이 커진다.</td></tr><tr><td>RDS</td><td>AWS가 운영하는 관리형 관계형 DB 서비스로, 이중화 시 월 424달러 이상의 비용이 발생한다.</td></tr><tr><td>수파베이스</td><td>포스트그레스 기반의 관리형 DB 서비스로, 프로 요금제 월 25달러부터 시작한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cmslmXekmcU" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-08</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

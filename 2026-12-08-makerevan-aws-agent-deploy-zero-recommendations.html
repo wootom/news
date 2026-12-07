@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Amplifying 리서치에서 AWS가 에이전트 배포 추천 0건인 이유와 에이전트 퍼스트 클라우드 부상"><title>Amplifying 리서치에서 AWS가 에이전트 배포 추천 0건인 이유와 Cloudflare·Railway 등 에이전트 퍼스트 클라우드 부상</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="AWS 권한 설정하다 하루 날려보신 분"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;Amplifying 리서치 팀이 올해 2월에 공개한 결과에서, Claude Code에게 JavaScript 앱 배포 위치를 112번 물어봤을 때 AWS·Google Cloud·Azure 모두 첫 번째 추천으로 0번 나왔다.&quot;, &quot;AWS에서 모든 작업은 IAM 권한 시스템을 거치며, 기본값은 전부 거부다. AWS가 공개한 서비스 472개에 딸린 동작은 23,704개이고, EC2 하나에만 834개, IAM 자체에도 225개의 권한이 있다.&quot;, &quot;AWS CLI는 ECS 공식 튜토리얼에서 클러스터 생성, 태스크 정의 등록, 서비스 생성 명령을 순서대로 조립해야 하고, VPC·보안 그룹·ECS 전체 권한부터 준비해야 한다. 롤 ARN, 서브넷 ID, 보안 그룹 ID, 리전까지 앞 명령 결과를 계속 넘겨줘야 해서 하나만 틀려도 멈춘다.&quot;, &quot;Railway CLI 도움말 맨 위에 &#x27;AI 코딩 에이전트를 쓰고 있나요?&#x27;라는 안내가 먼저 뜨고, 에이전트용 스킬과 MCP 서버 설치를 안내한다. 에이전트 뒤에 Postgres를 붙이고 접속 주소를 API 서비스에 넣어달라고 하면 그대로 실행한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-08 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>Amplifying 리서치에서 AWS가 에이전트 배포 추천 0건인 이유와 Cloudflare·Railway 등 에이전트 퍼스트 클라우드 부상</h1><p class="lead">Amplifying 리서치에서 AWS가 에이전트 배포 추천 0건인 이유와 에이전트 퍼스트 클라우드 부상</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>에이전트 배포 플랫폼 추천 결과 — AWS 0건</h2><ul>
+<li>Amplifying 리서치 팀이 올해 2월에 공개한 결과에서, Claude Code에게 JavaScript 앱 배포 위치를 112번 물어봤을 때 AWS·Google Cloud·Azure 모두 첫 번째 추천으로 0번 나왔다.</li>
+<li>대신 JavaScript 앱은 86번 모두 Vercel이 나왔고, Python 앱은 10번 중 8번꼴로 Railway가 추천됐다.</li>
+<li>같은 리서치 팀의 7월 조사에서는 Vercel의 배포 추천 비율이 절반까지 내려왔고, Python 앱에서 S3가 69%로 파일 저장소 최우선 선택지를 유지했다. 추천 순위는 모델이 바뀌면 달라질 수 있다.</li>
+</ul></section><section class="card s6" id="s2"><h2>AWS IAM 권한 구조의 복잡성</h2><ul>
+<li>AWS에서 모든 작업은 IAM 권한 시스템을 거치며, 기본값은 전부 거부다. AWS가 공개한 서비스 472개에 딸린 동작은 23,704개이고, EC2 하나에만 834개, IAM 자체에도 225개의 권한이 있다.</li>
+<li>조건으로 쓸 수 있는 키만 2,755개이며, 요청 하나가 들어오면 조직 정책·리소스 정책·롤 정책·권한 경계·세션 정책을 차례로 검사한다. 한 군데라도 거부면 나머지가 허용해도 막힌다.</li>
+<li>ECS Express Mode처럼 배포를 쉽게 해주는 기능을 만들어도, 공식 문서 첫 단계가 &#x27;IAM 롤 만들기&#x27;다. 롤 2개를 만들고 JSON으로 신뢰 관계를 적고 정책을 붙이는 등, 문서 명령 5번 중 4번이 권한 작업이다.</li>
+<li>롤이 바로 안 먹힐 수 있어 실패하면 1분쯤 기다리라는 안내가 문서 안에 있지만, 에이전트 눈에 보이는 건 에러 한 줄뿐이라 권한을 잘못 적었는지 시간이 덜 지나서인지 구분하지 못한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>AWS CLI와 에이전트 툴킷의 한계</h2><ul>
+<li>AWS CLI는 ECS 공식 튜토리얼에서 클러스터 생성, 태스크 정의 등록, 서비스 생성 명령을 순서대로 조립해야 하고, VPC·보안 그룹·ECS 전체 권한부터 준비해야 한다. 롤 ARN, 서브넷 ID, 보안 그룹 ID, 리전까지 앞 명령 결과를 계속 넘겨줘야 해서 하나만 틀려도 멈춘다.</li>
+<li>AWS가 올해 5월에 에이전트 툴킷을 내면서 블로그에 직접 인정했다. 코딩 에이전트가 여러 서비스를 엮는 작업을 어려워하고, 오래된 지식에 기대어 시간과 토큰을 낭비한다고.</li>
+</ul></section><section class="card s6" id="s4"><h2>Railway·Vercel·Cloudflare·Render의 에이전트 퍼스트 설계</h2><ul>
+<li>Railway CLI 도움말 맨 위에 &#x27;AI 코딩 에이전트를 쓰고 있나요?&#x27;라는 안내가 먼저 뜨고, 에이전트용 스킬과 MCP 서버 설치를 안내한다. 에이전트 뒤에 Postgres를 붙이고 접속 주소를 API 서비스에 넣어달라고 하면 그대로 실행한다.</li>
+<li>Vercel 도움말에는 질문 없이 실행하는 옵션이 에이전트가 감지되면 기본값이 된다고 적혀 있어, CLI가 사람인지 에이전트인지 알아서 구분한다. Render도 스킬 설치 명령, MCP 서버, Claude Code 플러그인을 갖췄다.</li>
+<li>Cloudflare는 에이전트 설정 페이지에 에이전트 12개를 올리고 전부 스킬과 MCP로 연결했으며, 올해 4월에 100개가 넘는 제품·3,000개쯤 되는 API를 명령 하나로 묶는 새 CLI를 공개했다. 값을 가져오는 명령은 무조건 get, 출력 옵션은 무조건 JSON으로 통일했다.</li>
+<li>Cloudflare는 올해 6월에 wrangler deploy 뒤에 --temporary를 붙이면 계정이 없어도 1시간짜리 임시 계정으로 배포가 되는 옵션을 추가했다. 로그인 없이 시도하면 실행 결과에 --temporary를 붙여 다시 실행하라는 문장이 나와서 에이전트가 바로 재시도한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>시크릿 관리 비교</h2><ul>
+<li>AWS ECS에서는 시크릿 매니저에 값을 넣고 ARN을 태스크 정의에 적고 실행 롤에 읽기 권한을 붙여야 하며, 값 변경 시 새 배포를 강제로 한 번 더 해야 한다. 비공개 서브넷이면 VPC 엔드포인트도 만들어야 한다.</li>
+<li>Cloudflare는 wrangler secret put 명령 하나로 값이 암호화 저장되고 코드에서 이름으로 꺼내 쓴다. Railway와 Vercel도 환경변수 넣는 명령이 있어 키 넣고 다시 배포해줘 하면 그대로 실행된다.</li>
+<li>키를 채팅창에 붙여 넣지 말고 파일에서 바로 읽어서 넣되 값은 출력하지 말라고 시키면 안전한데, Vercel·Cloudflare·Railway 모두 가능하다.</li>
+</ul></section><section class="card s6" id="s6"><h2>경쟁 플랫폼의 성장 지표와 에이전트 퍼스트 클라우드 흐름</h2><ul>
+<li>Vercel에서 코딩 에이전트가 올린 배포는 올해 초 3%에서 9월에 50%를 넘었고, 10월 대표 인터뷰에서 60%라고 밝혔다. Vercel은 배포 10억 번에 10년이 걸렸지만 그다음 15억 번은 10개월 만에 나왔다.</li>
+<li>Cloudflare는 3분기 활성 개발자 1,000만 명(올해 초의 2배 이상), 매출 39% 증가를 발표했고 대표가 &#x27;최초의 에이전틱 클라우드&#x27;라고 불렀다. Render는 개발자 450만 명에 매달 25만 명 이상이 신규 유입, Railway는 올해 1월 1억 달러 투자받았고 개발자 200만 명이라고 밝혔다.</li>
+<li>OpenAI의 에이전트 Dots 실험에서 같은 대시보드를 8번 만들게 한 결과 8번 모두 Cloudflare Workers 위에 올라갔다. 4월 Unkey Deploy, 6월 Neon·Prisma 컴퓨트, 9월 DigitalOcean 매니지드 에이전트 등 새 플랫폼도 계속 나온다.</li>
+</ul></section><section class="card s6" id="s7"><h2>AWS의 강점과 반론, 그리고 플랫폼 선택 기준</h2><ul>
+<li>AWS 3분기 매출은 460억 달러로 전년 대비 39% 증가, 거의 5년 만에 가장 빠른 성장이다. Cloudflare 매출의 약 59배 규모이며, Vercel 서버리스 함수도 AWS 위에서 돈다.</li>
+<li>권한이 느슨하면 사고가 나는데, 올해 4월 Cursor로 돌리던 에이전트가 Railway에서 한 회사의 운영 데이터와 백업을 9초 만에 지웠다. 도메인 추가용 토큰인데 계정 전체 권한이 들어 있었고, 이틀 뒤에 Railway가 복구해줬다. 지금은 API로 지워도 48시간 되돌릴 수 있다.</li>
+<li>AWS도 5월에 MCP 서버와 스킬 40개가 넘는 툴킷을 냈고, 이번 주 re:Invent에서 에이전트별 신원 부여와 기록 남기는 프리뷰 기능을 발표했다.</li>
+<li>새로 만드는 서비스는 에이전트가 끝까지 갈 수 있는 플랫폼에서 시작하되, 규제나 규모 때문에 AWS가 꼭 필요해졌을 때 옮기는 것이 적절하다. 플랫폼 선택 시 에이전트가 로그인부터 배포까지 사람 없이 갈 수 있는지, 실패 시 다음 할 일이 실행 결과에 나오는지, 토큰을 프로젝트 하나로 좁힐 수 있는지를 확인해야 한다.</li>
+</ul></section><section class="card s12" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>IAM</td><td>AWS의 권한 시스템으로, 기본값이 전부 거부이며 허용할 동작·자원·조건을 명시해야 작업이 가능해진다.</td></tr><tr><td>Amplifying 리서치</td><td>Claude Code에게 배포 플랫폼을 반복 질문한 결과를 공개한 리서치 팀으로, AWS가 JavaScript·Python 앱 모두 첫 추천 0건을 기록했다.</td></tr><tr><td>ECS Express Mode</td><td>AWS가 컨테이너 이미지 하나만으로 로드밸런서·오토스케일링·접속 주소까지 만들어주는 배포 기능이지만, 첫 단계가 IAM 롤 만들기다.</td></tr><tr><td>wrangler deploy --temporary</td><td>Cloudflare CLI 옵션으로, 계정이 없어도 1시간짜리 임시 계정이 생성되어 에이전트가 로그인 없이 바로 배포할 수 있게 한다.</td></tr><tr><td>MCP 서버</td><td>에이전트가 플랫폼의 스킬·API와 연결할 때 사용하는 프로토콜 서버로, Railway·Vercel·Render·Cloudflare·AWS 모두 지원한다.</td></tr><tr><td>에이전틱 클라우드</td><td>Cloudflare 대표가 3분기 실적 발표에서 Cloudflare를 부른 이름으로, 에이전트를 API의 주 고객으로 보는 클라우드 방향을 의미한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6EClczOVLTU" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-08</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

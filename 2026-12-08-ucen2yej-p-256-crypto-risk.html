@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="P-256 인증서 위험과 과거 통신 해독 위험은 별도로 점검해야 한다."><title>P-256 약점은 인증서 신뢰와 통신 내용 보호에 서로 다른 위험을 만든다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="AI가 가져온 암호 위기... P-256 암호 사태의 진짜 위험 | 지금 당장 해야할 일 정리"><meta name="youtube-source-channel" content="안될공학 - IT 테크 신기술"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;브라우저는 사이트 주소와 공개키가 담긴 인증서의 유효 기간과 서명을 확인하고, 서명이 신뢰하는 루트 인증 기관까지 이어지는지 검사한다. 이 연결을 인증서 체인이라고 한다.&quot;, &quot;Google Trust Services(GTS)의 ECDSA 루트 인증 기관은 P-384를 사용하지만, 사이트 인증서를 발급하던 중간 인증 기관에는 P-256 키가 남아 있었다. 따라서 은행 사이트 자체가 P-384를 써도 인증서 체인에 P-256 기관이 있으면 영향을 받을 수 있다.&quot;, &quot;보안 연결에서는 은행의 신원을 증명하는 서명용 키와 통신을 암호화하는 키를 따로 쓴다. 브라우저와 은행은 이번 접속을 위한 비밀 값을 바탕으로 세션 키를 만든다.&quot;, &quot;12월 7일 현재 공개 자료만으로는 P-256을 실제로 푸는 데 필요한 비용을 알 수 없다. OpenAI와 Anthropic은 발견한 약점이 당장 일반 대중에게 위협이 되는 것은 아니라고 밝혔지만, 구체적인 공격 알고리즘과 계산 비용은 공개되지 않았다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>안될공학 - IT 테크 신기술</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-08 · 안될공학 - IT 테크 신기술</span><span class="chip">🎬 영상</span></div><h1>P-256 약점은 인증서 신뢰와 통신 내용 보호에 서로 다른 위험을 만든다</h1><p class="lead">P-256 인증서 위험과 과거 통신 해독 위험은 별도로 점검해야 한다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>P-256 키가 인증서 신뢰에 미칠 수 있는 위험</h2><ul>
+<li>브라우저는 사이트 주소와 공개키가 담긴 인증서의 유효 기간과 서명을 확인하고, 서명이 신뢰하는 루트 인증 기관까지 이어지는지 검사한다. 이 연결을 인증서 체인이라고 한다.</li>
+<li>은행 서버는 인증서의 공개키와 짝을 이루는 개인 키로 서명해 자신이 해당 키를 보유했음을 증명한다. P-256 키를 알아내면 은행 서명을 흉내 내거나, 중간 인증 기관 키로 가짜 인증서에 서명할 위험이 생긴다.</li>
+<li>가짜 인증서만으로 곧바로 인터넷 뱅킹을 가로챌 수 있는 것은 아니다. 브라우저 검사를 통과하고 접속을 가짜 서버로 돌리는 등 조건이 필요하며, 인증서 투명성(CT)은 인증서가 공개 기록에 남는지 확인하는 장치다.</li>
+</ul></section><section class="card s6" id="s2"><h2>Google Trust Services의 P-256 중간 인증 기관 교체</h2><ul>
+<li>Google Trust Services(GTS)의 ECDSA 루트 인증 기관은 P-384를 사용하지만, 사이트 인증서를 발급하던 중간 인증 기관에는 P-256 키가 남아 있었다. 따라서 은행 사이트 자체가 P-384를 써도 인증서 체인에 P-256 기관이 있으면 영향을 받을 수 있다.</li>
+<li>구글은 12월 3일 P-384 이상의 키를 쓰는 새 중간 인증 기관을 준비하는 동안 ECDSA 인증서 발급을 잠시 중단하고, 기존 P-256 중간 인증 기관의 인증서를 90일 안에 폐기하겠다고 했다.</li>
+<li>자막은 2027년 3월 15일부터 ECDSA P-256 키를 쓰는 인증 기관을 기본적으로 신뢰하지 않겠다는 계획도 언급한다. P-384로의 교체는 당장 위험을 줄이려는 조치이며, 양자 내성 암호로의 전환을 뜻하지는 않는다.</li>
+</ul></section><section class="card s6" id="s3"><h2>세션 키와 과거 통신을 보호하는 하이브리드 방식</h2><ul>
+<li>보안 연결에서는 은행의 신원을 증명하는 서명용 키와 통신을 암호화하는 키를 따로 쓴다. 브라우저와 은행은 이번 접속을 위한 비밀 값을 바탕으로 세션 키를 만든다.</li>
+<li>안전하게 구현된 포워드 시크릿은 서명용 개인 키가 나중에 유출돼도 그 키만으로 과거 통신을 풀 수 없게 하는 성질이다. 하지만 키 교환 방식 자체가 약해지면, 저장된 암호화 데이터를 나중에 해독할 위험이 생긴다.</li>
+<li>크롬은 2024년부터 X25519와 양자 내성 암호 ML-KEM을 함께 쓰는 방식도 지원하지만, 실제 연결에 적용되려면 서버도 지원해야 한다. X25519만 사용하는 것은 양자 내성 암호 적용이 아니다.</li>
+</ul></section><section class="card s6" id="s4"><h2>P-256 공격의 실제 가능성은 아직 공개 자료로 판단하기 어렵다</h2><ul>
+<li>12월 7일 현재 공개 자료만으로는 P-256을 실제로 푸는 데 필요한 비용을 알 수 없다. OpenAI와 Anthropic은 발견한 약점이 당장 일반 대중에게 위협이 되는 것은 아니라고 밝혔지만, 구체적인 공격 알고리즘과 계산 비용은 공개되지 않았다.</li>
+<li>Mozilla는 자원이 풍부한 국가 수준 조직이 널리 쓰이는 공개키 암호 중 적어도 하나를 공격할 가능성을 전제로 대응한다고 했다. 자막은 이를 실제 공격이 확인됐다는 뜻이 아니라 대비를 위한 판단으로 설명한다.</li>
+<li>위험을 가늠하려면 실제 서비스에서 쓰는 크기의 P-256 키를 풀었는지, 키 하나를 푸는 데 전체적으로 얼마나 많은 자원이 드는지 확인해야 한다. 준비 작업을 매번 반복해야 하는지, 한 번 설정한 뒤 여러 키에 활용할 수 있는지도 중요하다고 설명한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>개인 사용자와 서비스 운영자가 확인할 사항</h2><ul>
+<li>개인 사용자는 브라우저와 운영체제를 최신 상태로 유지하고, 은행 사이트에서 인증서 경고가 뜨면 무시한 채 비밀번호나 인증번호를 입력하지 말아야 한다. 평소 쓰던 은행 앱이나 카드·통장에 적힌 번호로 은행에 확인할 수 있다.</li>
+<li>인증서 경고만으로 암호가 풀렸다고 단정할 수는 없고, 이번 소식만으로 모든 비밀번호를 바꿀 근거도 현재로서는 없다고 설명한다. 브라우저 업데이트만으로 은행 서버 인증서가 바뀌거나 저장된 과거 통신이 다시 보호되는 것도 아니다.</li>
+<li>웹사이트·회사 운영자는 고객에게 제공되는 인증서 체인에 P-256 인증 기관 키가 있는지, 실제 접속에서 ML-KEM 하이브리드 방식이 적용되는지 확인해야 한다. 교체 인증서의 브라우저·앱 호환성과 VPN 등 다른 시스템의 암호 사용 현황도 살펴보고, 한국인터넷진흥원의 양자 내성 암호 전환 교육을 참고할 수 있다.</li>
+</ul></section><section class="card s6" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>인증서 체인</td><td>사이트 인증서의 서명을 중간 인증 기관을 거쳐 브라우저가 신뢰하는 루트 인증 기관까지 확인하는 연결이다.</td></tr><tr><td>인증서 투명성(CT)</td><td>인증서가 공개 기록에 남는지 확인하는 장치로, 가짜 인증서 위험을 살필 때 언급된다.</td></tr><tr><td>세션 키</td><td>브라우저와 서버가 한 번의 연결에서 통신 내용을 암호화하기 위해 함께 만드는 키다.</td></tr><tr><td>포워드 시크릿</td><td>서명용 개인 키가 나중에 유출돼도 그 키만으로 과거 통신을 해독할 수 없게 하는 성질이다.</td></tr><tr><td>ML-KEM</td><td>자막에서 X25519와 함께 쓰는 양자 내성 암호로 소개되며, 서버 지원이 있어야 실제 연결에 적용된다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/QbEvsKrrE_Y" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>안될공학 - IT 테크 신기술 · 2026-12-08</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

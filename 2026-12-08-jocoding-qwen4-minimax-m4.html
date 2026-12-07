@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="디자인 AI부터 양자 암호 우려, 오픈 모델과 AI 실험까지 살펴본다."><title>디자인 AI와 암호화 우려부터 오픈 모델·AI 실험까지 주요 흐름을 정리한다.</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="AI뉴스 - 디자이너 뛰어넘은 AI, 코인 급락 암호학 위기, Qwen4-35B-A3B, Gemini 4 Live, MiniMax M4, Groktimus 등"><meta name="youtube-source-channel" content="조코딩 JoCoding"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;영상은 디자인 특화 모델이 제미나이 포 등을 앞섰고 미감 평가에서 90% 가까운 높은 성능을 보였다고 소개한다.&quot;, &quot;기존 암호 체계에 원래부터 존재한 취약점이 언급됐지만 구체적인 내용은 공개되지 않았다고 한다. 양자 내성 암호에는 영향이 없고 즉각적인 위험도 아니라고 설명한다.&quot;, &quot;최근 공개 키 대신 해시만 기록되는 지갑으로 바뀌었다고 설명한다. 이는 일부 양자 공격에 대한 노출을 줄이는 방향이라고 한다.&quot;, &quot;최첨단 모델 학습을 마친 뒤 첫 14일 동안 후속 모델 성능을 높이는 연구에 투입하지 않는 방안이 소개된다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>조코딩 JoCoding</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-08 · 조코딩 JoCoding</span><span class="chip">🎬 영상</span></div><h1>디자인 AI와 암호화 우려부터 오픈 모델·AI 실험까지 주요 흐름을 정리한다.</h1><p class="lead">디자인 AI부터 양자 암호 우려, 오픈 모델과 AI 실험까지 살펴본다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 17,379자 · 3개 구간. 원문 대조한 핵심 인용 18개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>디자인 모델 비교에서 Gestalt가 감각적인 결과를 보였다</h2><ul>
+<li>영상은 디자인 특화 모델이 제미나이 포 등을 앞섰고 미감 평가에서 90% 가까운 높은 성능을 보였다고 소개한다.</li>
+<li>TryJuice.ai에서 사용할 수 있다고 설명하며 Gestalt와 Juice의 결과물을 비교한다. 진행자는 Gestalt가 더 감각적으로 보인다고 평가한다.</li>
+</ul></section><section class="card s6" id="s2"><h2>양자 암호 취약성 우려와 비트코인 급락</h2><ul>
+<li>기존 암호 체계에 원래부터 존재한 취약점이 언급됐지만 구체적인 내용은 공개되지 않았다고 한다. 양자 내성 암호에는 영향이 없고 즉각적인 위험도 아니라고 설명한다.</li>
+<li>비트코인이 3일 만에 29% 급락했다고 소개한다. 사토시의 움직임이 화제가 된 점도 급락을 불러온 요인으로 언급한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>비트코인 지갑의 공개 키와 해시 기록</h2><ul>
+<li>최근 공개 키 대신 해시만 기록되는 지갑으로 바뀌었다고 설명한다. 이는 일부 양자 공격에 대한 노출을 줄이는 방향이라고 한다.</li>
+<li>지갑 변화가 비트코인 소멸을 앞두고 처분을 서두른다는 증거는 아니라고 선을 긋는다.</li>
+</ul></section><section class="card s6" id="s4"><h2>최첨단 모델 후속 연구의 대기 기간 제안</h2><ul>
+<li>최첨단 모델 학습을 마친 뒤 첫 14일 동안 후속 모델 성능을 높이는 연구에 투입하지 않는 방안이 소개된다.</li>
+<li>업계에 같은 용도의 대기 기간을 60일에서 90일로 법제화하자는 제안도 언급되며, 진행자는 이를 사다리 걷어차기로 볼 수 있는지 질문한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>폐쇄형 AI 도구에 입력한 데이터의 클라우드 전송</h2><ul>
+<li>폐쇄형 소스 도구를 쓰면 데이터가 클라우드로 올라간다고 설명하며, 기업이 데이터를 볼 수 있다고 생각하고 사용해야 한다고 경고한다. 영상에서는 OpenAI와 Anthropic도 데이터를 볼 수 있는 기업 사례로 언급한다.</li>
+</ul></section><section class="card s6" id="s6"><h2>지식 베이스 위키로 답변 비용을 줄이는 방식</h2><ul>
+<li>변하지 않는 매뉴얼을 지식 베이스 위키로 정리해 에이전트가 찾아보게 하면 작은 모델도 여러 지식 베이스를 탐색할 수 있다고 설명한다. 이 방식의 답변당 비용은 기존의 1/15 수준으로 줄었다고 소개한다.</li>
+</ul></section><section class="card s6" id="s7"><h2>Lean으로 논문 증명 오류를 찾는 AI</h2><ul>
+<li>논문을 Lean으로 다시 작성해 발표된 증명에 오류가 있으면 AI가 증명이 성립하지 않는 구체적인 반례를 만든다고 한다. AI가 반례를 바탕으로 정리를 수정하며 인간의 증명 오류를 잡는 사례로 소개한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>저선량 CT 판독에서 확인된 AI 성능과 절감 가능성</h2><ul>
+<li>저선량 CT 영상 판독에서 비교 대상인 영상의학 전문의 대부분보다 AI가 뛰어난 성능을 보였다고 소개한다.</li>
+<li>AI를 판독 과정에 포함하면 검진 비용은 44%, 방사선 피폭은 29% 줄어들 수 있다고 한다.</li>
+</ul></section><section class="card s6" id="s9"><h2>AI 에이전트의 3일 사업 운영 벤치마크</h2><ul>
+<li>‘Make Me a Million’ 벤치마크에서 AI 에이전트에게 1만 5천 달러를 주고 3일 동안 사업 아이디어를 구상해 회사를 설립하고 운영하게 했다.</li>
+<li>Claude와 Gemini는 판매 성과를 냈고 GPT는 판매가 없었다고 한다. 다만 매출이 아니라 이익을 기준으로 한 결과에서는 GPT가 1위였다고 소개한다.</li>
+</ul></section><section class="card s6" id="s10"><h2>Qwen4-35B-A3B의 오픈 웨이트 공개</h2><ul>
+<li>알리바바의 Qwen4-35B-A3B가 오픈 웨이트로 공개됐으며, 전체 파라미터는 350억 개, 활성 파라미터는 30억 개라고 설명한다.</li>
+<li>Apache 2.0 라이선스로 상업적 사용도 가능하다고 소개하고, 진행자는 소비자용 GPU에서 쓰기 좋은 규모라고 평가한다.</li>
+</ul></section><section class="card s6" id="s11"><h2>MiniMax M4의 대규모 파라미터와 성능</h2><ul>
+<li>MiniMax M4는 오픈 웨이트로 공개됐으며 전체 파라미터 2조 7,400억 개, 활성 파라미터 660억 개라고 소개한다.</li>
+<li>컨텍스트 길이는 100만 토큰이며, 성능 비교에서 Kimi K3.1과 DeepSeek 4.1을 넘어섰다고 설명한다.</li>
+</ul></section><section class="card s6" id="s12"><h2>상호작용 가능한 360도 3D 세계 생성</h2><ul>
+<li>영상은 360도 전방의 세계를 3D로 생성하고 상호작용할 수 있다는 기능을 소개한다. 진행자는 실제로 구현하려면 상당한 컴퓨팅 자원이 필요할 수 있다고 언급한다.</li>
+</ul></section><section class="card s6" id="s13"><h2>취약한 워드프레스 사이트를 이용한 가짜 정보 실험</h2><ul>
+<li>한 실험자가 취약성이 높은 워드프레스 사이트를 설치하고 가짜 개인정보 6억 건을 서버에 올렸다고 소개한다.</li>
+<li>정보가 퍼져 나가는 과정을 시각화했으며, 취약한 웹사이트의 정보가 수집돼 판매되는 흐름을 확인했다고 한다.</li>
+</ul></section><section class="card s6" id="s14"><h2>3시간 동안 디아블로를 플레이한 AI</h2><ul>
+<li>화면을 입력받아 마우스와 키보드의 원시 동작으로 출력하는 모델이 소개된다. 이 모델이 3시간 동안 디아블로를 플레이하는 라이브 스트리밍 영상이 공개됐으며, 진행자는 이동과 입력이 능숙했다고 평가한다.</li>
+</ul></section><section class="card s6" id="s15"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>양자 내성 암호</td><td>영상에서 기존 암호 취약성과 구분해, 해당 취약점의 영향을 받지 않는다고 설명한 암호 체계다.</td></tr><tr><td>오픈 웨이트</td><td>Qwen4-35B-A3B와 MiniMax M4가 공개한 모델 가중치를 가리키는 표현이다.</td></tr><tr><td>활성 파라미터</td><td>Qwen4-35B-A3B는 30억 개, MiniMax M4는 660억 개로 소개된 모델 규모 지표다.</td></tr><tr><td>Lean</td><td>논문 증명을 다시 작성하고 증명 오류의 반례를 찾는 데 사용된 형식 증명 언어다.</td></tr><tr><td>지식 베이스 위키</td><td>고정된 매뉴얼을 정리해 에이전트가 찾아보도록 하는 방식으로, 답변당 비용 절감 사례에 등장한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/xwLdWewSymg" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>조코딩 JoCoding · 2026-12-08</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
