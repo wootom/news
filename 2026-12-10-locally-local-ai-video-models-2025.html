@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="로컬 AI 영상 모델 18개를 성능·약관·VRAM 기준으로 분석한 총정리 리포트"><title>로컬 AI 영상 생성모델 18개를 성능·인기·상업 약관·VRAM 기준으로 걸러보고 상황별 추천 정리</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="로컬 AI 영상 생성모델 총정리, 8GB부터 상업 약관까지"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;시덴스 2.5 공식 API 기준 480p 15초에 약 2,000원, 1080p는 11,000원이 넘고 해외 대행 플랫폼에선 두 배 가까이 뛴다.&quot;, &quot;T2V(텍스트→영상), I2V(이미지→영상), FLF(시작·끝 사진 연결), R2V(얼굴·목소리 고정), V2V(영상 편집), AV(영상+소리 동시 생성) 여섯 방식이 있으며 요즘은 R2V 쪽으로 모이는 추세다.&quot;, &quot;9세대 6개(애니메이트 디프, SVD, 코그디오 X, 모치원, 스텝 비디오, 마귀 원)는 화질이 많이 밀리거나 다운로드 206건·연건 수준이라 탈락했다.&quot;, &quot;미니맥스 H3는 원래 한국이 빠져 있으나 영상판 전용 페이지에서 개인 상업 허가를 신청할 수 있다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-10 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>로컬 AI 영상 생성모델 18개를 성능·인기·상업 약관·VRAM 기준으로 걸러보고 상황별 추천 정리</h1><p class="lead">로컬 AI 영상 모델 18개를 성능·약관·VRAM 기준으로 분석한 총정리 리포트</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>AI 영상 생성 API 비용과 로컬 모델 필요성</h2><ul>
+<li>시덴스 2.5 공식 API 기준 480p 15초에 약 2,000원, 1080p는 11,000원이 넘고 해외 대행 플랫폼에선 두 배 가까이 뛴다.</li>
+<li>로컬 모델로도 시간과 공을 들이면 꽤 그럴듯한 AI 영상을 만들 수 있으며, 후보 18개를 성능·인기·상업 약관·VRAM 기준으로 걸러 본다.</li>
+</ul></section><section class="card s6" id="s2"><h2>영상 생성 방식 6가지와 로컬 영상 모델 3년 발전사</h2><ul>
+<li>T2V(텍스트→영상), I2V(이미지→영상), FLF(시작·끝 사진 연결), R2V(얼굴·목소리 고정), V2V(영상 편집), AV(영상+소리 동시 생성) 여섯 방식이 있으며 요즘은 R2V 쪽으로 모이는 추세다.</li>
+<li>2023년 애니메이트 디프·SVD에서 시작해 2024년 5초 무음 모델, 2025년 완 2.2·훈이한 비디오 1.5로 화질이 올라갔고, 하반기에 미니맥스 H3·LTX 2.5·마귀까지 쏟아졌다.</li>
+<li>18개 중 미니맥스 H3·LTX 2.5·완 2.2·훈이한 비디오 1.5가 주력 4개이며, 오디오·긴 영상 특화 8개, 9세대 모델 6개로 구성된다.</li>
+</ul></section><section class="card s6" id="s3"><h2>성능·인기 기준 18개 중 10개 탈락</h2><ul>
+<li>9세대 6개(애니메이트 디프, SVD, 코그디오 X, 모치원, 스텝 비디오, 마귀 원)는 화질이 많이 밀리거나 다운로드 206건·연건 수준이라 탈락했다.</li>
+<li>생태계가 약한 4개(비, 헬리오스, 론켓 비디오, 스카이릴즈 V1~V3)는 한 달 다운로드 127건 이하이거나 데이터센터 위주라 제외됐고, 완 2.5~3.0·스카이릴즈 V4는 API 전용이라 처음부터 후보가 아니었다.</li>
+<li>남은 8개 중 미니맥스 H3는 컴피 UI 공식 배포처에서 3,297만 건 다운로드, 오픈 T2V 벤치마크 1164점으로 1위다. 완 2.2가 1187만 건, LTX 2.5가 311만 건으로 뒤따른다.</li>
+</ul></section><section class="card s6" id="s4"><h2>모델별 상업 약관 비교</h2><ul>
+<li>미니맥스 H3는 원래 한국이 빠져 있으나 영상판 전용 페이지에서 개인 상업 허가를 신청할 수 있다.</li>
+<li>훈이한 비디오 1.5와 프레임팩은 한국이 제외돼 상업용에서 빠졌고, 하이퍼플로우·프리비디오 등 H3 파생 도구도 H3 약관을 그대로 따른다.</li>
+<li>칸딘스키 6.0은 MIT 라이선스지만 기본 설정이 훈이한 VA를 써서 기본 상태 그대로는 상업용 불가다.</li>
+<li>LTX 2.5, 완 2.2, 마귀 2 프리뷰는 아파치 2.0으로 약관 걱정 없이 바로 상업용 사용이 가능하다.</li>
+</ul></section><section class="card s6" id="s5"><h2>RTX 3090 24GB 실측 테스트 조건과 미니맥스 H3 성능</h2><ul>
+<li>RTX 3090 24GB·64GB 램 환경에서 한글 간판, 원거리 인물 얼굴, 유리컵 물 따르기, 한국어 대사 립싱크 장면을 5·10·15초로 총 118클릿 뽑아 비교했다.</li>
+<li>8GB·12GB에서는 프리비디오 전용 실행기로 가능하지만 8GB 15초에 23~27분, 12GB 10~15초에 26~49분 걸려 야간 배치용에 가깝다. 16GB(5060 Ti)부터 10초 약 8분으로 실사용 가능해진다.</li>
+<li>RTX 3090에서 OPP 저의 상도로 먼저 만들고 LBH2D 업스케일러로 화질을 키우면 5초 3분대, 15초 12분대로 통과한다. 768P 바로 뽑으면 15초에 19분으로 1.6배 느리다.</li>
+<li>32GB 5090에서는 프리비디오 768P 10초가 2분대까지 줄어든다.</li>
+</ul></section><section class="card s6" id="s6"><h2>미니맥스 H3 보조 도구 3종 (LBH2D·페이스리파이·안티번 로라)</h2><ul>
+<li>LBH2D는 13비 레이어를 덜어 66GB 원본을 21GB로 줄여 24GB 카드에서도 돌게 하지만 컴피 키친과 호환되지 않는다. 15초 끊김과 작은 글씨 뭉개짐을 잡아주며 파일 용량도 364M로 절반으로 줄인다.</li>
+<li>페이스리파이는 원거리 인물 얼굴 일그러짐을 <span class="up">개선</span>하되 후처리 시간이 추가되며(5초 약 2분, 15초 5분 이상), 사이즈 페이드를 함께 쓰면 클로즈업 얼굴의 부작용을 막는다. 15초 기준 램을 57GB 이상 써서 64GB 램이 사실상 필수다.</li>
+<li>안티번 로라는 컷 이어붙일 때 색이 진해지고 피부가 거칠러지는 것을 막는다. 310M으로 부담이 거의 없으나 두 번째 컷부터 적용하고 강도 0.5~0.55로 맞추는 것이 좋다.</li>
+</ul></section><section class="card s6" id="s7"><h2>하이퍼플로우 H3 플래시와 LTX 2.5 비교</h2><ul>
+<li>하이퍼플로우 H3 플래시는 5090에서 5초 92초, 3090에서 5초 3분대로 빠르지만 15초는 20분 이상 걸리고 한글이 깨져 5초 이내 짧은 영상에 추천한다.</li>
+<li>LTX 2.5는 5090에서 1080p 10초가 2분 34초로 H3(17분대)보다 6.8배 빠르고 한국 약관 제한이 없다. 다만 오픈 T2V 점수 939점으로 H3보다 낮고, 10초 넘기면 카메라 줌 버릇·격한 동작·2D 애니메이션에 약하다.</li>
+<li>H3 4스텝으로 저해상도 초안을 잡고 LTX 2.5 3스텝으로 화질을 다듬는 2단 조합은 구도가 15초까지 안정적으로 유지되며, 3090 15초 합산 시간이 12분대에서 5분대로 절반 이상 줄어든다.</li>
+</ul></section><section class="card s6" id="s8"><h2>완 2.2와 나머지 모델 간략 정리</h2><ul>
+<li>완 2.2는 T2V와 상위판 A14B 두 가지가 있으며 모두 무음 모델이다. T2V는 8GB에서도 돌고 글자 유지가 안정적이나 3090 704p 15초가 22분 걸리고, A14B는 5초 3분대로 빠르지만 가속 로라·프롬프트 강도 동시 적용 시 대비 과해지고 색이 거칠러진다.</li>
+<li>완 2.1을 계속 쓰는 이유는 로컬 자유도와 가장 큰 커스텀 로라 생태계(시비타이·허깅페이스) 때문이다.</li>
+<li>칸딘스키 6.0은 16GB에서 5초 소리 포함 영상 가능하나 훈이한 VA 기본 설정으로 상업용 불가다. 모바는 12GB VRAM에서 돌지만 램을 76.7GB 차지한다. 훈이한 비디오 1.5는 3090에서 720p 5초만 22분이 넘고 10초 이상은 35분을 넘어 실사용이 어렵다.</li>
+</ul></section><section class="card s6" id="s9"><h2>마귀 2 프리뷰와 480B 플래그십 전망</h2><ul>
+<li>마귀 2 프리뷰는 114비 중 6비만 쓰는 MOE 구조로 아파치 2.0 라이선스다. 4비트 압축판은 GP MMGP 스트리밍 방식으로 71.8GB를 램 96GB에 나눠 올려 테스트 가능하나, 고속 버전이 없어 100단계를 다 돌려야 하고 RTX 프로 6000(96GB)에서도 540p 10초가 32분 넘게 걸린다.</li>
+<li>정식 480B 플래그십은 480비 중 28비만 쓰는 MOE 구조로 아직 미공개다. 4비트 양자화 시 본체만 240~270GB, 전체 300GB가 넘으며 VRAM을 48GB로 낮춰도 시스템 램 256GB 이상이 필요하다.</li>
+</ul></section><section class="card s6" id="s10"><h2>4가지 비교 영상 결과와 상황별 최종 추천</h2><ul>
+<li>한글 간판·스마트폰 글자 유지력에서 LTX 2.5 단독은 10초 뒤 줌이 쏠리지만 H3+2단 조합은 메뉴판까지 또렷하게 유지한다. 원거리 얼굴은 H3+페이스리파인이 이목구비를 자연스럽게 유지한다.</li>
+<li>15초 한국어 립싱크에서 H3와 2단 조합은 5초 뒤 없는 외계를 지어내고, LTX 2.5는 말이 느리게 늘어지다 후반부가 빙한다. 긴 대사는 별도 음성을 붙이는 쪽이 안전하다.</li>
+<li>취미는 성능 좋은 모델 편하게 사용, 수익 작업은 약관과 허가 먼저 챙기는 것이 안전하다. 안정성은 허가 후 미니맥스 H3+LBH2D, 16~24GB 고해상도는 이전 드라마 3편 디노님 워크플로우, 약관 걱정 없는 1080p는 LTX 2.5+2단 조합, 무음·커스텀 로라는 완 2.2가 강하다.</li>
+<li>최신 유료 서비스(시덴스 2.5, 블랙 8콘, 해피 왕)와는 아직 품질 격차가 크지만, 내 PC에서 API 비용 걱정 없이 연습할 수 있고 과격한 액션신이 아니라면 미니맥스 H3도 실전에서 쓸 만하다.</li>
+</ul></section><section class="card s12" id="s11"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>T2V</td><td>텍스트 프롬프트만으로 영상을 생성하는 방식으로, 로컬 영상 모델에서 가장 기본적인 생성 방식이다.</td></tr><tr><td>R2V</td><td>얼굴과 목소리를 고정해 임무(역할)를 유지하면서 영상을 생성하는 방식으로, 요즘 추세는 얼굴·사물·목소리까지 한꺼번에 참조하는 방향이다.</td></tr><tr><td>LBH2D</td><td>미니맥스 H3 출력에 적용하는 업스케일러로, 13비 레이어를 덜어 모델 용량을 줄이고 15초 끊김과 작은 글씨 뭉개짐을 잡아준다.</td></tr><tr><td>오픈 T2V 벤치마크</td><td>로컬 T2V 모델의 성능을 비교하는 벤치마크로, 미니맥스 H3가 1164점으로 1위이며 LTX 2.5는 939점이다.</td></tr><tr><td>프리비디오</td><td>메모리를 잘게 쪼개 쓰는 전용 실행기로, VRAM이 8~12GB처럼 작은 환경에서 미니맥스 H3를 돌릴 때 사용한다.</td></tr><tr><td>아파치 2.0</td><td>LTX 2.5, 완 2.2, 마귀 2 프리뷰가 채택한 라이선스로, 상업용 사용에 별도 허가나 약관 제한이 없는 자유로운 라이선스다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/pskXAcpjUH0" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-10</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
