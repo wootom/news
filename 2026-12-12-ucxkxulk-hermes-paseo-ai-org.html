@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="헤르메스 봇으로 팀장을 구성하고 파세오 에이전트에게 실무 위임하는 AI 조직 운영 구조 시연"><title>헤르메스 봇 시스템으로 팀장급 AI를 구성하고 파세오 에이전트에게 실무 위임하는 구조를 시연한다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="헤르메스 봇이 파세오에게 지시한다｜AI 조직으로 일하는 법"><meta name="youtube-source-channel" content="단테랩스"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;AI 활용이 늘어나면서 오히려 삶이 더 바빠지고 힘들어지는 악순환을 겪었다는 문제의식이 제시된다. Capa가 주는 도파민이 일을 더 많이 하게 만들고, 표면적이 늘어나면서 관리 포인트가 폭증하는 구조다.&quot;, &quot;레벨 2는 목표를 세우지 않고 &#x27;이거 해 줘&#x27;, &#x27;이렇게 고쳐 줘&#x27; 식으로 릴레이하는 단계다. 분기 보고서를 양식에 맞춰 써 달라고 하는 것은 니즈이지 목표가 아니며, 측정할 기준이 없기 때문이다.&quot;, &quot;헤르메스는 봇 시스템의 초기 진입자로, 다른 회사들이 나중에 따라왔으며 헤르메스 에이전트가 초반부터 봇 시스템을 구축해 왔다. 오픈AI는 봇이 하나뿐인 것과 비교된다.&quot;, &quot;헤르메스에서는 봇 프로필을 관리하고 팀장급 과업을 나누어 맡기고, 파세오는 실제 실무를 뛰는 워커를 공급하는 인력사무소 개념으로 쓴다. 파세오만으로도 일할 수 있지만 봇을 앞단에 두는 구조다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>단테랩스</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-12 · 단테랩스</span><span class="chip">🎬 영상</span></div><h1>헤르메스 봇 시스템으로 팀장급 AI를 구성하고 파세오 에이전트에게 실무 위임하는 구조를 시연한다</h1><p class="lead">헤르메스 봇으로 팀장을 구성하고 파세오 에이전트에게 실무 위임하는 AI 조직 운영 구조 시연</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 26,004자 · 5개 구간. 원문 대조한 핵심 인용 30개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>AI 활용 과잉과 운영체제 개념의 필요성</h2><ul>
+<li>AI 활용이 늘어나면서 오히려 삶이 더 바빠지고 힘들어지는 악순환을 겪었다는 문제의식이 제시된다. Capa가 주는 도파민이 일을 더 많이 하게 만들고, 표면적이 늘어나면서 관리 포인트가 폭증하는 구조다.</li>
+<li>각 회사들이 봇을 출시하는 배경은 비서 봇이 아니라 에이전트 환경이 터프해지고 광범위해지면서 운영체제 개념이 필요해졌기 때문이다. 운영체제란 그 위에서 돌아가는 프로세스들을 효과적으로 관리해 주는 레이어다.</li>
+</ul></section><section class="card s6" id="s2"><h2>AI 활용 레벨 체계와 조직 설계 단계</h2><ul>
+<li>레벨 2는 목표를 세우지 않고 &#x27;이거 해 줘&#x27;, &#x27;이렇게 고쳐 줘&#x27; 식으로 릴레이하는 단계다. 분기 보고서를 양식에 맞춰 써 달라고 하는 것은 니즈이지 목표가 아니며, 측정할 기준이 없기 때문이다.</li>
+<li>레벨 4는 조직을 설계하는 단계로, 목표를 맡기고 AI가 AI를 돌리도록 조직을 짜는 것이다. 조직이 되려면 각자 이름과 역할·책임이 있어야 하며, 이때 봇 개념이 레벨 3에서 만든 계약 위에 이름과 역할을 얹는 방식으로 들어온다.</li>
+</ul></section><section class="card s6" id="s3"><h2>헤르메스 봇 시스템과 멀티 모델 라우팅</h2><ul>
+<li>헤르메스는 봇 시스템의 초기 진입자로, 다른 회사들이 나중에 따라왔으며 헤르메스 에이전트가 초반부터 봇 시스템을 구축해 왔다. 오픈AI는 봇이 하나뿐인 것과 비교된다.</li>
+<li>작업 성격에 따라 프로바이더와 모델을 다르게 라우팅한다. 클로드에는 복잡한 구현이나 기획, 제미나이 네온은 글쓰기, 코덱스는 다른 용도에 각각 배정하는 식이다.</li>
+</ul></section><section class="card s6" id="s4"><h2>헤르메스-파세오 이원 구조와 팀장제 운영</h2><ul>
+<li>헤르메스에서는 봇 프로필을 관리하고 팀장급 과업을 나누어 맡기고, 파세오는 실제 실무를 뛰는 워커를 공급하는 인력사무소 개념으로 쓴다. 파세오만으로도 일할 수 있지만 봇을 앞단에 두는 구조다.</li>
+<li>세션이 수평으로 늘어나면 관리가 안 되므로 중간 관리자가 필요하다. 팀장들은 MECE하게 R&amp;R이 나뉘어 있어야 하며, 개발팀장 3명 등 실제 현실에서 리드로 일할 때 5명이 넘어가면 행정 처리에 가깝다는 경험을 근거로 적절한 팀장 수를 강조한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>조직 규칙과 휴먼 인 더 루프 구현</h2><ul>
+<li>공통 폴더에 조직 규칙을 마크다운 문서로 정리해 두고, 마일로가 요청을 듣고 누구에게 넘겨야 할지 판단해 디자이너 미라에게 핸드오프하는 식으로 동작한다.</li>
+<li>일상적인 항목은 팀장이 알아서 컨펌하고 중요한 결정만 에스컬레이션하도록 정해 두는 휴먼 인 더 루프를 구현한다. 머지와 배포는 반드시 사용자의 승인을 받도록 HITL을 걸어둔다.</li>
+</ul></section><section class="card s6" id="s6"><h2>파세오 세션 레이블과 CLI 자기 제어</h2><ul>
+<li>헤르메스 봇이 파세오의 에이전트 세션을 만들 때 담당자와 작업 주제를 세션 레이블로 반드시 붙이도록 조직 규칙에 넣어두었다. 카드가 많아져도 누가 담당인지 한눈에 볼 수 있다.</li>
+<li>파세오의 CLI 명령어는 사람이 외우라고 만든 것이 아니라 에이전트를 위한 것이다. 파세오 스스로 자기 CLI를 통해 세션을 제어한다. 클로드·코덱스·제미나이 같은 에이전트 프로그램은 외부 공식 API를 열어두지 않기 때문에 이런 방식이 필요하다.</li>
+</ul></section><section class="card s6" id="s7"><h2>회의실 예약 앱 데모와 버그 수정 과정</h2><ul>
+<li>더미 프로젝트인 회의실 예약 앱에 일부러 버그를 심어 팀에 맡기는 시연이 진행된다. Better Paseo 플러그인을 설치하면 Tasks 탭에 칸반 보드가 열리고, 돌아가는 세션들이 카드 형태로 제공된다.</li>
+<li>처음에는 같은 시간에 같은 공간에서 회의 예약이 중복 허용되는 버그가 있었다. 팀장이 이든에게 개발 세션 위임, 코드 수정, PR 생성을 지시하고, 모아 QA 팀장이 독립 세션으로 리뷰를 수행하는까지의 흐름이 조직 규칙에 따라 작동한다.</li>
+<li>수정 후 10시 반 예약 시 기존 예약과 시간 겹침을 감지해 거절하고, 11시로 바꾸면 정상 등록되는 것을 확인했다. 팀장이 리뷰를 대신하지 않고 멈춘 뒤 사용자가 &#x27;리뷰 진행해 줘&#x27;라고 요청하면 모아에게 전달되는 식으로 규칙이 동작한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>좋은 봇에 대한 기준</h2><ul>
+<li>좋은 봇은 일을 많이 벌리는 봇이 아니라, 필요할 때 이름을 불러서 하고자 하는 일을 계속 이어갈 수 있는 봇이다. 역할이 있고, 지난 일들이 남아 있고, 자기 일의 범위를 벗어나면 다른 동료를 부를 수 있는 구조가 바람직하다고 제시한다.</li>
+<li>팀장에게 러프하게 전달하더라도 구조적으로 전달하기 때문에 빠짐없이 관리하기 좋고 요청이 디테일하게 들어가지만, 에이전트가 간혹 오버해서 범위를 넓히는 경향이 있다는 주의점이 언급된다.</li>
+</ul></section><section class="card s12" id="s9"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>헤르메스</td><td>봇 시스템의 초기 진입자로서 봇 프로필 관리와 팀장급 과업 배당을 담당하는 상위 관리 레이어</td></tr><tr><td>파세오</td><td>실무 에이전트를 공급하는 워커 역할로, 헤르메스 아래에서 실제 과업을 수행하는 인력사무소 개념</td></tr><tr><td>휴먼 인 더 루프</td><td>일상 항목은 팀장이 자동 컨펌하고 중요한 결정만 사용자에게 에스컬레이션하는 운영 방식</td></tr><tr><td>세션 레이블</td><td>파세오 에이전트 세션에 담당자와 작업 주제를 붙여 한눈에 식별할 수 있게 하는 태그</td></tr><tr><td>MECE R&amp;R</td><td>서로 겹치지 않고 빠짐없이 역할과 책임이 나뉘어야 한다는 팀장 배치 원칙</td></tr><tr><td>Better Paseo</td><td>파세오 세션 진행 상황을 칸반 보드 대시보드로 제공하는 플러그인</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/giHJNHGjFGs" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>단테랩스 · 2026-12-12</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
