@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Claude 채팅으로 Nano Banana 3 이미지와 HappyWan 영상을 엮어 30초 숏드라마를 제작합니다."><title>클로드 채팅만으로 Nano Banana 3와 HappyWan을 연결해 숏드라마를 제작합니다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="Nano Banana 3로 숏드라마 한 편, 채팅만으로 끝났습니다"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;영상은 열 살 하린이 소원을 빌고 다음 날 열 살이 된 아빠를 만나는 이야기로 시작한다. 배우·세트·촬영 없이 이미지와 영상, 대사, 음악을 만들었다고 설명한다.&quot;, &quot;구글의 이미지 모델 Nano Banana 3는 글꼴 이름과 색상 코드를 반영하고, 이미지의 특정 부분을 고칠 때 나머지는 유지하는 기능으로 소개된다. 참고 이미지는 최대 14장까지 넣을 수 있다고 설명한다.&quot;, &quot;Higgsfield 가입 때 입력하는 할인 코드는 HIGGSGIFT_75이며, 신규 가입자는 최대 75% 할인으로 시작할 수 있다고 안내한다. 코드는 선착순 1,000명까지만 사용할 수 있다고 말한다.&quot;, &quot;첫 메시지에는 이야기와 인물, 전체 이미지·영상 프롬프트에 붙일 스타일 라인을 함께 넣었다. 스타일은 ‘1990년대 35밀리 필름으로 찍은 한국 가족 영화, 서울의 섣달그믐 밤’으로 설정했다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-14 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>클로드 채팅만으로 Nano Banana 3와 HappyWan을 연결해 숏드라마를 제작합니다</h1><p class="lead">Claude 채팅으로 Nano Banana 3 이미지와 HappyWan 영상을 엮어 30초 숏드라마를 제작합니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>숏드라마 계정 사례로 제작 형식을 선택하다</h2><ul>
+<li>영상은 열 살 하린이 소원을 빌고 다음 날 열 살이 된 아빠를 만나는 이야기로 시작한다. 배우·세트·촬영 없이 이미지와 영상, 대사, 음악을 만들었다고 설명한다.</li>
+<li>11월 28일부터 12월 10일까지 Higgsfield 숏드라마 계정 두 곳이 합쳐 약 4천만 재생을 기록했다고 소개한다. @ninarosefilms는 팔로워 20만 명에 대표 릴스 1,700만 재생, @tetiana.noir는 팔로워 16만 8천 명에 대표 릴스 960만 재생이라고 말한다.</li>
+<li>두 계정은 이야기를 1부와 2부로 나눠 올린다. 영상은 장면마다 인물의 얼굴이 바뀌는 문제를 제작 과제로 제시한다.</li>
+</ul></section><section class="card s6" id="s2"><h2>Nano Banana 3와 HappyWan의 역할</h2><ul>
+<li>구글의 이미지 모델 Nano Banana 3는 글꼴 이름과 색상 코드를 반영하고, 이미지의 특정 부분을 고칠 때 나머지는 유지하는 기능으로 소개된다. 참고 이미지는 최대 14장까지 넣을 수 있다고 설명한다.</li>
+<li>Nano Banana 3는 1K부터 8K 해상도와 정사각형부터 8대 1 가로 배너까지 지원하며, 한 번에 네 장을 생성할 수 있다고 말한다.</li>
+<li>영상 생성에는 HappyWan을 사용한다. 한 번에 2초부터 45초까지 1080p와 소리를 함께 만들고, 참고 이미지를 최대 50장까지 받을 수 있다고 설명한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>Higgsfield 요금제와 Claude 연결</h2><ul>
+<li>Higgsfield 가입 때 입력하는 할인 코드는 HIGGSGIFT_75이며, 신규 가입자는 최대 75% 할인으로 시작할 수 있다고 안내한다. 코드는 선착순 1,000명까지만 사용할 수 있다고 말한다.</li>
+<li>연간 결제 기준 요금은 스타터 월 19달러·270크레딧, 플러스 월 35달러·1,200크레딧, 울트라 월 59달러·3,000크레딧으로 제시된다.</li>
+<li>Higgsfield의 MCP 페이지에서 Claude 연결 방법을 확인하고, Claude 설정의 커넥터에 Higgsfield와 MCP 주소를 추가한 뒤 로그인·허용한다. 이어 모델로 Fable 5.2를 고르고 입력창에서 Higgsfield 커넥터를 켠다.</li>
+</ul></section><section class="card s6" id="s4"><h2>캐릭터 초상화와 시트·장소 이미지 생성</h2><ul>
+<li>첫 메시지에는 이야기와 인물, 전체 이미지·영상 프롬프트에 붙일 스타일 라인을 함께 넣었다. 스타일은 ‘1990년대 35밀리 필름으로 찍은 한국 가족 영화, 서울의 섣달그믐 밤’으로 설정했다.</li>
+<li>열 살 하린, 마흔두 살 준호, 일흔네 살 순자의 초상화를 Higgsfield Soul 2.0으로 3대 4 비율·2K로 요청했다. 약 1분 반 뒤 세 초상화가 나왔으며 한 장에 0.12크레딧이 들었다.</li>
+<li>Nano Banana 3로 인물별 얼굴 클로즈업과 정면·측면·뒷모습·표정을 담은 캐릭터 시트 네 장을 만들었다. 준호 초상화를 참고해 얼굴과 안경은 유지하고 나이만 열 살로 바꾼 시트도 요청했다.</li>
+<li>보신각 앞 광장, 떡국 상이 놓인 1990년대 거실, 하린의 방 등 사람이 없는 장소 이미지 세 장을 생성했다. 시트와 장소 이미지는 16대 9·4K였고, 일곱 장 생성에 14크레딧이 들었다.</li>
+</ul></section><section class="card s6" id="s5"><h2>거실 이미지 수정과 30초 영상 생성</h2><ul>
+<li>거실 이미지에서 알아보기 어려운 달력 글씨와 한겨울에 놓인 선풍기를 발견해 두 부분만 수정하도록 요청했다. 약 1분 뒤 달력에 ‘1999년 12월’이 표시되고 선풍기가 사라졌으며, 다른 요소는 그대로 남았다고 설명한다.</li>
+<li>세 번째 메시지에서는 시트 네 장과 장소 세 장을 참고 이미지로 넣고, HappyWan에 9대 16·1080p·소리 포함 30초 에피소드를 요청했다. 타임코드와 하드컷을 포함한 아홉 컷 샷 리스트에 카메라·동작·대사를 적고, 하린은 왼쪽·준호는 오른쪽에 두도록 했다.</li>
+<li>영상을 만들기 전에 프롬프트와 가격을 확인했고, 30초·1080p 한 편의 견적은 120크레딧이었다. 결과가 테이크마다 달라 같은 설정으로 두 번 생성한 뒤 더 나은 결과를 골랐다.</li>
+</ul></section><section class="card s6" id="s6"><h2>생성 결과의 한계와 사람의 검수</h2><ul>
+<li>큰 글씨는 잘 나왔지만 처음 생성한 달력 같은 작은 배경 글씨는 깨졌고, 요청하지 않은 선풍기도 이미지에 들어왔다. 영상은 크게 확대해 확인하고 필요한 부분을 수정했다고 말한다.</li>
+<li>30초에 아홉 컷을 넣으면 뒤쪽 컷에서 발음이나 표정이 흐트러질 수 있어 두 테이크를 생성했다. 모델과 에이전트가 생성·실행하더라도 결과를 고르는 것은 사람이라고 강조한다.</li>
+</ul></section><section class="card s6" id="s7"><h2>크레딧 합계와 월간 제작량 계산</h2><ul>
+<li>Soul 2.0 초상화 세 장은 0.36크레딧, Nano Banana 3 4K 이미지 여덟 장은 16크레딧, HappyWan 30초 영상 두 테이크는 240크레딧으로 계산했다. 총합은 256.36크레딧이라고 공개한다.</li>
+<li>울트라 요금제의 월 3,000크레딧 중 이번 사용량은 9% 미만이라고 설명한다. 영상 테이크를 한 번만 생성했다면 136크레딧이며, 같은 기준으로 한 달에 22편을 만들 수 있다고 계산한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>MCP</td><td>Claude 같은 에이전트가 Higgsfield 등 바깥 서비스를 직접 사용할 수 있게 연결하는 방식으로 설명된다.</td></tr><tr><td>스타일 라인</td><td>영상 전체 분<span class="dn">위기</span>를 정하는 한 문장으로, 생성하는 이미지와 영상 프롬프트 앞에 반복해 붙였다.</td></tr><tr><td>캐릭터 시트</td><td>한 인물의 얼굴 클로즈업과 정면·측면·뒷모습, 여러 표정을 한 장에 모은 설계도다.</td></tr><tr><td>테이크</td><td>같은 설정으로 생성한 영상 결과물 한 편을 가리키며, 영상에서는 두 결과 중 하나를 골랐다.</td></tr><tr><td>크레딧</td><td>Higgsfield에서 이미지·영상 생성에 사용하는 단위로, 모델과 생성 작업별 사용량을 합산했다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/mRlygErfy6A" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-14</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
