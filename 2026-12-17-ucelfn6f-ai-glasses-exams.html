@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AI 글래스의 촬영 한계와 시험 부정행위, 접근성·업무 활용을 살핀다"><title>상용 AI 글래스의 컨닝 가능성과 사생활·접근성·업무 활용 쟁점을 짚는다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="상용 AI글래스로 컨닝하면 걸릴 수밖에 없는 이유 (전진수 볼드스텝 대표)"><meta name="youtube-source-channel" content="티타임즈TV"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;사진이나 영상을 찍을 때 먼저 양해를 구하는 사례가 소개된다. 일상에서 사용하며 겪은 상황을 바탕으로 착용·촬영 문화가 조금씩 형성된다는 견해다.&quot;, &quot;촬영 시간은 보통 30초·1분·3분 등으로 설정되며, 제품에 따라 최대 3분까지만 촬영할 수 있다고 설명한다. 촬영을 길게 하면 배터리가 빨리 닳는다.&quot;, &quot;스마트폰 화면이 작아 보기 어렵고 노안 인구가 늘어나는 상황에서, 글래스가 모니터나 화면의 내용을 읽어주는 용도로 쓰일 수 있다는 의견이 나온다.&quot;, &quot;화면을 보고 문제를 풀어 답을 알려주는 방식은 배터리 문제와 발열, 소리 때문에 오프라인에서 실행하기 쉽지 않아 보인다고 말한다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>티타임즈TV</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-17 · 티타임즈TV</span><span class="chip">🎬 영상</span></div><h1>상용 AI 글래스의 컨닝 가능성과 사생활·접근성·업무 활용 쟁점을 짚는다</h1><p class="lead">AI 글래스의 촬영 한계와 시험 부정행위, 접근성·업무 활용을 살핀다</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 15,456자 · 3개 구간. 원문 대조한 핵심 인용 18개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>촬영 허락과 LED 표시가 만들어가는 글래스 착용 문화</h2><ul>
+<li>사진이나 영상을 찍을 때 먼저 양해를 구하는 사례가 소개된다. 일상에서 사용하며 겪은 상황을 바탕으로 착용·촬영 문화가 조금씩 형성된다는 견해다.</li>
+<li>2012년 구글 글래스가 발표됐을 때는 식당에 착용자 출입 금지 안내가 있었지만, 이후 사회적 수용이 커졌다고 설명한다. 촬영 중 LED가 켜지도록 해 달라는 요구도 중요해졌다고 말한다.</li>
+<li>AI 글래스 보급은 일반 안경 착용자에게도 신경 쓰이는 일이 될 수 있으며, 목욕탕 같은 공간에서 뿔테 안경을 쓴 사람까지 의심받을 수 있다는 우려가 나온다.</li>
+</ul></section><section class="card s6" id="s2"><h2>배터리가 제한하는 촬영 시간과 카메라 없는 안경</h2><ul>
+<li>촬영 시간은 보통 30초·1분·3분 등으로 설정되며, 제품에 따라 최대 3분까지만 촬영할 수 있다고 설명한다. 촬영을 길게 하면 배터리가 빨리 닳는다.</li>
+<li>이브이 리얼리티 제품은 카메라가 없고 스피커도 없어 음성 대신 디스플레이로 정보를 보여주는 형태라고 소개한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>노안·시각 지원과 실시간 번역 활용</h2><ul>
+<li>스마트폰 화면이 작아 보기 어렵고 노안 인구가 늘어나는 상황에서, 글래스가 모니터나 화면의 내용을 읽어주는 용도로 쓰일 수 있다는 의견이 나온다.</li>
+<li>안내에 따라 택시가 오면 손을 들고 타는 사례처럼 글래스가 상황별 안내를 제공할 수 있다고 설명한다. 실시간 번역은 인터넷이 끊긴 상태에서도 작동하는 것을 직접 시험해 봤지만, 수능 만점 수준의 활용은 어렵지 않겠느냐고 덧붙인다.</li>
+</ul></section><section class="card s6" id="s4"><h2>오프라인 컨닝의 제약과 시험 방식 논의</h2><ul>
+<li>화면을 보고 문제를 풀어 답을 알려주는 방식은 배터리 문제와 발열, 소리 때문에 오프라인에서 실행하기 쉽지 않아 보인다고 말한다.</li>
+<li>온라인에서는 글래스가 없어도 다른 화면을 보고 답할 수 있다는 지적과 함께, 단순 지식을 묻고 답하는 형태의 시험 자체를 바꿔야 하지 않느냐는 의견을 제시한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>물류·교육 현장에서의 글래스 활용</h2><ul>
+<li>특수한 상황에서는 스마트폰 대신 글래스를 통해 안내를 받으며 일할 수 있고, 물류센터 업무에 활용될 수 있다고 설명한다.</li>
+<li>아마존 배송 사례로 집과 목적지 안내, 배송 경로 안내, 물건이 제대로 배송됐는지 알려주는 기능을 든다. 교육 현장에서도 글래스를 사용할 수 있다고 언급한다.</li>
+</ul></section><section class="card s6" id="s6"><h2>상용 AI 모델의 안전 제한과 글래스 적용</h2><ul>
+<li>큐엔이나 딥시크에 자극적이거나 허용되지 않는 질문을 하면 답하지 않는 것처럼, 글래스도 상용 모델 중심으로 적용할 수 있다는 대화가 나온다.</li>
+</ul></section><section class="card s6" id="s7"><h2>VR·XR 데이터 팩토리와 로봇 훈련</h2><ul>
+<li>중국의 데이터 팩토리 사례로, 한 공간에 로봇을 약 100대씩 두고 사람들이 VR·XR 기기를 착용해 동작을 수행하며 로봇을 훈련하는 방식을 소개한다.</li>
+<li>사람의 동작을 바탕으로 로봇을 훈련하고, 유리잔을 세게 잡았을 때 깨질지처럼 행동에 따른 결과를 미리 예측하도록 돕는다고 설명한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>월드 모델과 생성형 AI의 공간 제작</h2><ul>
+<li>월드 모델과 생성형 AI가 발전하면 3D 모델이나 공간을 글로 입력해 바꾸는 작업에 활용될 수 있다고 말한다.</li>
+<li>공간이나 콘텐츠를 만들다 비용을 다 써 완성하지 못하는 어려움을 언급하며, 생성형 AI 발전이 이런 제작 과정과 연결될 수 있다고 설명한다.</li>
+</ul></section><section class="card s6" id="s9"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>AI 글래스</td><td>카메라 촬영, 디스플레이 안내, AI 기능 등을 일상과 업무에 활용하는 스마트 안경을 가리킨다.</td></tr><tr><td>LED 점등</td><td>글래스로 촬영할 때 표시등이 켜지도록 해 촬영 사실을 알리는 방식으로 언급된다.</td></tr><tr><td>오프라인 부정행위</td><td>글래스로 문제를 보고 답을 얻는 행위로, 배터리·발열·소리 문제 때문에 실행이 쉽지 않다는 논의가 나온다.</td></tr><tr><td>데이터 팩토리</td><td>VR·XR 기기를 쓴 사람이 동작을 수행하고 그 데이터를 활용해 로봇을 훈련하는 공간으로 소개된다.</td></tr><tr><td>월드 모델</td><td>동작에 따른 환경 변화를 예측하고 3D 모델이나 공간을 다루는 기술 맥락에서 언급된다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/KSNVLhYRkSc" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>티타임즈TV · 2026-12-17</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

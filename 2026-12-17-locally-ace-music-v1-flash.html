@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ACE Music V1 Flash는 연주곡·긴곡과 음량 여유가 강점이지만 세밀한 보컬과 부분 편집은 아쉽다."><title>ACE Music V1 Flash는 로컬 음악 생성의 강점을 보였지만 보컬 세밀함과 부분 편집에는 한계를 드러냈다.</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="로컬 음악 AI 끝판왕? ACE Music v1 Flash 실측"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;RTX 3090으로 보컬 7개 장르와 연주곡 4곡, 3분 30초짜리 긴곡을 포함해 총 12곡을 만들어 비교했다.&quot;, &quot;블라인드 비교에서 ACE Step 1.5 XL과 Flash를 각각 A와 B로 들려줬으며, 진행자는 Flash의 피아노·현악기 표현이 풍성하고 보컬이 더 자연스럽다고 평가했다.&quot;, &quot;ACE Step 1.5 XL은 비교한 12곡 중 10곡에서 최대 볼륨을 넘는 클리핑이 생겨 소리가 찢어졌지만, Flash는 음량을 과하게 누르지 않아 여유가 넉넉했다고 설명했다.&quot;, &quot;Flash에는 건반 화면에서 음표의 높낮이와 박자를 마우스로 조절하는 피아노 롤이 기본 제공된다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-17 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>ACE Music V1 Flash는 로컬 음악 생성의 강점을 보였지만 보컬 세밀함과 부분 편집에는 한계를 드러냈다.</h1><p class="lead">ACE Music V1 Flash는 연주곡·긴곡과 음량 여유가 강점이지만 세밀한 보컬과 부분 편집은 아쉽다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>RTX 3090에서 12곡으로 로컬 음악 모델 비교</h2><ul>
+<li>RTX 3090으로 보컬 7개 장르와 연주곡 4곡, 3분 30초짜리 긴곡을 포함해 총 12곡을 만들어 비교했다.</li>
+<li>비교 대상은 Udio, ACE Step 1.5 XL, ACE Music V1 Flash와 유료 음악 AI Suno V6다. Udio는 한국어 보컬이 어색하고 중간에 끊겨 일부 비교에서 제외했다.</li>
+<li>ACE Step 1.5 XL은 상업 활용이 자유로운 MIT 모델로, LoRA 학습과 중간 부분 수정, 12트랙 스템 분리를 지원한다고 소개했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>보컬·연주곡·긴곡에서 확인한 생성 결과</h2><ul>
+<li>블라인드 비교에서 ACE Step 1.5 XL과 Flash를 각각 A와 B로 들려줬으며, 진행자는 Flash의 피아노·현악기 표현이 풍성하고 보컬이 더 자연스럽다고 평가했다.</li>
+<li>로우파이, 카페 재즈, 어쿠스틱, 오케스트라 OST 연주곡에서는 Flash 생성물에 사람 목소리 잡음이 없었다. 오케스트라 곡은 하프와 첼로부터 호른과 팀파니까지 표현했다고 설명했다.</li>
+<li>Udio는 연주곡 두 곡에 웅얼거리는 소리가 섞이고 록·포크 곡의 후반부를 생략했지만, Flash는 록·포크·R&amp;B 곡을 끝까지 생성했다.</li>
+<li>3분 30초 곡의 마지막 부분에서 Udio는 단어 중간에 끊겼고 ACE Step 1.5 XL은 가짜 관중 환호로 끝났다. Flash는 가사만 입력해 도입부부터 엔딩까지 자연스럽게 이어졌다고 평가했다.</li>
+</ul></section><section class="card s6" id="s3"><h2>음량 여유와 고주파 표현 등 음질 비교</h2><ul>
+<li>ACE Step 1.5 XL은 비교한 12곡 중 10곡에서 최대 볼륨을 넘는 클리핑이 생겨 소리가 찢어졌지만, Flash는 음량을 과하게 누르지 않아 여유가 넉넉했다고 설명했다.</li>
+<li>Flash 출력은 48kHz·24비트 무손실이며, 전체 소리에서 중저역 비중은 약 32%에서 25%로 줄었다. 어쿠스틱 곡의 좌우 스피커가 어긋나 소리가 비는 문제도 사라졌다고 밝혔다.</li>
+<li>보컬 감정선은 <span class="up">개선</span>됐지만 고음부가 거칠고 날카롭게 들릴 때가 있었다. 개발자는 웹 원본 V1보다 보컬과 고주파 디테일이 약한 이유를 8GB용 소형 모델의 체급 차이라고 설명했다.</li>
+<li>악기 트랙을 따로 추출하거나 악기별 음량을 조절하는 믹싱은 어렵고, 악기 하나만 요청해도 풀밴드로 생성되는 경우가 있다고 전했다.</li>
+</ul></section><section class="card s6" id="s4"><h2>피아노 롤 편집과 기존 모델 기능 차이</h2><ul>
+<li>Flash에는 건반 화면에서 음표의 높낮이와 박자를 마우스로 조절하는 피아노 롤이 기본 제공된다.</li>
+<li>곡 중간의 몇 초만 골라 수정하는 기능은 없으며, 지정한 시점 뒤를 통째로 다시 생성해야 한다. 30초 뒤를 다시 생성한 예시에서는 흐름이 이어지고 후반 분<span class="dn">위기</span>가 달라졌지만, 앞뒤를 유지한 채 중간만 바꾸지는 못했다.</li>
+<li>중간 부분 교체, 12트랙 스템 분리, LoRA 기능은 ACE Step 1.5에만 있다고 소개했다. Flash 곡의 악기 분리에는 무료 외부 프로그램 Demucs나 유료 웹 플랜이 필요하다고 설명했다.</li>
+<li>흥얼거림이나 기존 곡으로 새 반주를 입히는 커버 작업은 별도 도구가 필요하며, 해당 도구는 비상업 전용이고 원곡 보컬의 음색도 유지하지 않는다고 말했다.</li>
+</ul></section><section class="card s6" id="s5"><h2>구동 환경과 상업 이용 조건</h2><ul>
+<li>Flash는 그래픽카드 메모리 8GB에서 작동하도록 줄인 모델이며, 맥의 AMD 환경에서도 구동할 수 있다고 소개했다.</li>
+<li>2026년 12월 기준 ComfyUI 공식 연결 흐름에서는 곡과 악보를 만들 수 있지만 피아노 롤 편집과 뒷부분 재생성은 빠져 있어, 진행자는 공식 앱 사용을 권했다.</li>
+<li>연 매출 50만 달러 미만이면 상업적으로 무료이며 곡별 출처 표기도 면제된다고 설명했다. 음악 대행 서비스와 외부 API 사업은 금지되고, 앱에 넣어 배포할 때는 화면에 ACE Music AI 링크를 표시해야 한다.</li>
+</ul></section><section class="card s6" id="s6"><h2>Suno V6·웹 원본 V1과의 비교</h2><ul>
+<li>Artificial Analysis의 블라인드 투표에서는 웹 원본 V1과 Suno V6가 보컬 부문에서 박빙이었고, 연주곡 순위에는 ACE Music이 없으며 Suno V6가 단독 1위라고 소개했다.</li>
+<li>Suno V6는 고음이 먹먹하다는 평가와 좁은 음량 여유, 다운로드 제한이 단점으로 언급됐다. Flash는 보컬과 고음 선명도에서 웹 원본보다 약하지만 무료 무제한 생성, 48kHz 무손실, 넉넉한 음량 여유가 강점이라고 비교했다.</li>
+</ul></section><section class="card s6" id="s7"><h2>용도별 모델 선택</h2><ul>
+<li>유튜브 배경음악, 인디 게임 연주곡, 3분이 넘는 긴곡 초안에는 ACE Music V1 Flash를 로컬 모델 중 우선 선택지로 제안했다. 건반 화면에서 멜로디나 코드를 직접 고치려는 경우에도 피아노 롤이 장점이라고 설명했다.</li>
+<li>중간 부분 교체, 12트랙 스템 분리, LoRA가 필요하면 MIT 무료인 ACE Step 1.5를 함께 쓰는 편이 맞다고 안내했다.</li>
+<li>바로 유통할 상업용 보컬 곡은 로컬 경량판보다 유료 Suno V6나 웹 원본 V1이 적합하다고 정리했다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>피아노 롤</td><td>건반 화면에서 음표의 높낮이와 박자를 마우스로 조절하는 Flash의 편집 기능이다.</td></tr><tr><td>스템 분리</td><td>보컬과 악기 등을 각각 분리하는 기능으로, ACE Step 1.5는 12트랙 분리를 지원한다고 소개됐다.</td></tr><tr><td>LoRA</td><td>ACE Step 1.5에서 사용자의 스타일을 학습시키는 기능으로 언급됐다.</td></tr><tr><td>클리핑</td><td>음량이 최대치를 넘으며 소리가 찢어지는 현상으로, ACE Step 1.5의 12곡 중 10곡에서 발생했다고 설명했다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/q1nDOIGYkIc" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-17</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
