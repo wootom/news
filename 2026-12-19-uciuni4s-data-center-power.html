@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="데이터센터 전력난과 부채 구조의 위험, AI 인프라·반도체 투자 관점을 짚는다."><title>AI 데이터센터 전력난과 레버리지 구조가 금융 부실 위험을 키우고 투자 전략을 바꾼다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="AI 수요는 폭발하는데 금융위기가 온다? 전력 부족이 부를 데이터센터 부실과 2027년 투자 전략 (한동대 AI융합학부 김학주 교수)"><meta name="youtube-source-channel" content="언더스탠딩"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;자막에서는 향후 3년간 데이터센터가 추가로 필요로 하는 전력을 356테라와트시로 제시한다. 미국 에너지정보청(EIA)이 예상한 같은 기간 발전 증가량은 220테라와트시이며, 그중 절반가량만 데이터센터에 할당할 수 있다고 설명한다.&quot;, &quot;2024년 이후 데이터센터 착공이 매년 두 배씩 늘었다고 언급하며, 전력 공급이 뒤따르지 않으면 건설된 시설의 가동과 수익에 문제가 생길 수 있다고 지적한다.&quot;, &quot;늘어나는 부채를 누가 갚을 것인지에 관해 로봇을 언급하며, AI 경쟁에서 뒤처지지 않으려는 국가들이 피지컬 AI 개발을 서두를 것이라는 견해를 내놓는다.&quot;, &quot;CIM에서는 빠른 계산을 원하는 연산기와 데이터를 오래 저장하려는 메모리의 서로 다른 요구를 절충해야 하지만, 아직 해결하지 못한 문제가 있다고 설명한다.&quot;]"></head><body class="cat-econ"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>언더스탠딩</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-19 · 언더스탠딩</span><span class="chip">🎬 영상</span></div><h1>AI 데이터센터 전력난과 레버리지 구조가 금융 부실 위험을 키우고 투자 전략을 바꾼다</h1><p class="lead">데이터센터 전력난과 부채 구조의 위험, AI 인프라·반도체 투자 관점을 짚는다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 39,711자 · 7개 구간. 원문 대조한 핵심 인용 42개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>미국 데이터센터 전력 수요가 공급 증가량을 앞선다</h2><ul>
+<li>자막에서는 향후 3년간 데이터센터가 추가로 필요로 하는 전력을 356테라와트시로 제시한다. 미국 에너지정보청(EIA)이 예상한 같은 기간 발전 증가량은 220테라와트시이며, 그중 절반가량만 데이터센터에 할당할 수 있다고 설명한다.</li>
+<li>가스 터빈으로 메울 수 있는 전력을 60테라와트시로 잡아도 3년 안에 충당 가능한 전력은 170테라와트시, 부족분은 186테라와트시라고 말한다. 이에 따라 새로 지어질 데이터센터 가운데 약 52%가 전기를 공급받지 못해 가동하지 못할 수 있다고 전망한다.</li>
+</ul></section><section class="card s6" id="s2"><h2>데이터센터 투자 확대와 대출 위험이 연결되는 구조</h2><ul>
+<li>2024년 이후 데이터센터 착공이 매년 두 배씩 늘었다고 언급하며, 전력 공급이 뒤따르지 않으면 건설된 시설의 가동과 수익에 문제가 생길 수 있다고 지적한다.</li>
+<li>은행 대출을 특수목적회사로 옮겨 위험도에 따라 트렌치로 나누는 구조를 설명한다. 헤지펀드가 여러 은행과 거래하면 AI 주가 <span class="dn">하락</span> 때 금융기관들이 함께 부실화될 가능성이 있다는 우려를 제기한다.</li>
+<li>레버리지 없이 투자하면 손실이 투자자에게 그칠 수 있지만, 빚을 동원한 투자에서는 거품 붕괴가 은행에도 타격을 줄 수 있다고 설명한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>AI 연산 수요와 칩의 전력 부담</h2><ul>
+<li>늘어나는 부채를 누가 갚을 것인지에 관해 로봇을 언급하며, AI 경쟁에서 뒤처지지 않으려는 국가들이 피지컬 AI 개발을 서두를 것이라는 견해를 내놓는다.</li>
+<li>베라 루빈이 호퍼보다 세 배 많은 전력을 쓰며, 그만큼 계산을 15배 더 하려는 것이라는 대화를 나눈다. 데이터센터 연산 성능 확대가 전력 수요와 맞물리는 사례로 제시된다.</li>
+<li>2025년 피지컬 AI의 등장으로 로봇이 여러 정보를 처리해야 하면서 HBM 수요가 크게 늘었다고 설명한다.</li>
+</ul></section><section class="card s6" id="s4"><h2>연산·메모리 결합과 송전 방식의 미해결 과제</h2><ul>
+<li>CIM에서는 빠른 계산을 원하는 연산기와 데이터를 오래 저장하려는 메모리의 서로 다른 요구를 절충해야 하지만, 아직 해결하지 못한 문제가 있다고 설명한다.</li>
+<li>데이터를 디지털로 바꾸는 과정에서 오류가 많이 발생하는 점도 남은 과제로 든다. 발전량이 부족한 상황에서 송전량을 늘리는 방안도 함께 언급한다.</li>
+<li>직류 송전은 전선에 더 많은 전기를 보낼 수 있지만 변압이 어렵고, 교류를 만들려면 인버터가 필요하다고 설명한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>데이터센터용 전력 대안의 규모와 비용 문제</h2><ul>
+<li>천연가스 발전기는 기본 규모가 500메가와트인 반면 데이터센터 하나의 전력 수요는 보통 10~50메가와트, 커도 100메가와트 정도라고 비교한다.</li>
+<li>대형 발전기가 고장 났을 때를 대비해 같은 규모의 예비 발전기를 두면 사용하지 않는 설비에 큰 비용이 들어갈 수 있다고 지적한다. 소형 원자로를 여러 대 두는 방안도 언급한다.</li>
+<li>데이터센터 승인 단계에서 전력 문제를 규제하지 못한 결과, 실제 가동에 필요한 전력이 부족해졌다는 견해를 밝힌다.</li>
+</ul></section><section class="card s6" id="s6"><h2>전력·부채 불일치가 금융 부실과 고용으로 번질 가능성</h2><ul>
+<li>데이터센터 투자와 실제 전력 공급 사이의 불일치 때문에 한 차례 부실 정리가 필요할 수 있다고 말한다. AI 주가가 <span class="dn">하락</span>하면 자기자본이 훼손되고 로스컷이 연쇄적으로 이어질 수 있다고 설명한다.</li>
+<li>AI 스타트업이 고용을 상당 부분 설명한다며, 이들 기업이 타격을 입으면 대량 해고로 이어져 거시경제 문제로 번질 수 있다는 우려를 제기한다.</li>
+<li><span class="dn">위기</span>가 발생하더라도 금융 시스템이 유동성을 공급해 정상화하는 데 익숙하므로 오래가지는 않을 것이라는 전망과, 이후 AI 인프라 투자가 빨라질 수 있다는 견해를 제시한다.</li>
+</ul></section><section class="card s6" id="s7"><h2>AI 인프라 투자 후보와 메모리·국채 관점</h2><ul>
+<li>전력과 발열을 낮추는 해법, 미세화와 관련한 차세대 EUV 장비를 거론하며 마벨 테크놀로지와 ASML을 언급한다.</li>
+<li>메모리 반도체는 가치주보다 실적 기대를 바탕으로 움직이는 모멘텀 투자 대상이라고 설명한다. 이익이 시장 기대를 웃도는 흐름이 이어지는 동안 매수한다는 관점을 덧붙인다.</li>
+<li>미국 장기 국채는 실질 금리에 준하는 쿠폰을 주며 듀레이션으로 실질 수익을 얻을 수 있다고 말하고, 당시에는 매수해볼 만하다는 의견을 제시한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>원전 재가동과 우라늄 공급 의존</h2><ul>
+<li>미국에 원전 97기가 있다고 언급하며, 콘스텔레이션 에너지가 폐쇄된 원전 세 곳을 재가동하는 사례를 든다.</li>
+<li>우라늄을 러시아에 의존하고 있다고 말하며, 관련 공급을 정제해 들여오거나 자립하는 방안이 필요하다는 대화를 나눈다.</li>
+</ul></section><section class="card s6" id="s9"><h2>엔비디아의 GPU 운영과 소프트웨어 역할</h2><ul>
+<li>데이터센터에 GPU를 모아 서버로 돌리려면 엔비디아의 운영체제가 필요하다고 설명한다. AI를 쉽게 적용하는 소프트웨어도 인프라 구성의 일부로 언급한다.</li>
+<li>엔비디아의 강점으로 불필요한 계산을 줄이는 능력과 하드웨어·소프트웨어를 연결하는 역량을 든다. 회사가 1990년대 게임기 업체로 출발한 하드웨어 중심 기업이었다는 점도 언급한다.</li>
+</ul></section><section class="card s6" id="s10"><h2>siRNA 전달에서 보호와 표적화가 남긴 과제</h2><ul>
+<li>siRNA는 혈액 속에서 분해될 수 있어 화학적 변형으로 보호한다고 설명한다. 다만 이런 전달체가 표적 부위를 찾아가는 문제도 함께 언급한다.</li>
+<li>LNP는 많은 siRNA를 담을 수 있지만 표적을 찾도록 리간드를 붙이는 방식이 거론된다. 전달체가 염증을 일으킬 수 있어 전달 역할을 한 뒤 빠르게 사라져야 한다는 설명도 나온다.</li>
+</ul></section><section class="card s6" id="s11"><h2>아이온큐 양자 네트워크의 성과와 상용화 속도</h2><ul>
+<li>아이온큐가 10월 9일 1kHz 양자 네트워크에 성공했다고 발표한 일을 중요 사건으로 소개한다. 양쪽에서 얽힘이 동시에 맞아야 연결되는 점을 그동안의 어려움으로 설명한다.</li>
+<li>상용화에는 반응 속도가 1MHz 정도로 현재보다 1,000배 빨라져야 한다고 말한다. 빛을 더 모으는 광학 거울, 광섬유당 전송량 확대, 양자 칩 미세화가 필요한 과제로 제시된다.</li>
+<li>기존 시스템과 연결하는 과정에서 컴퓨터가 느려지거나 시스템이 셧다운될 수 있어, 어떻게 통합할지가 남은 문제라고 설명한다.</li>
+</ul></section><section class="card s6" id="s12"><h2>AI 확산의 제약으로 꼽힌 사이버 보안</h2><ul>
+<li>전력 부족과 사이버 보안을 AI 보급의 주요 제약 조건으로 꼽는다. 보안 문제를 다루는 기존 업체로 팔로알토 네트웍스와 크라우드스트라이크를 언급한다.</li>
+<li>해당 업체들이 관련 보안 수요에서 돈을 벌 수 있을 것이라는 견해를 제시한다.</li>
+</ul></section><section class="card s6" id="s13"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>레버리지</td><td>자금을 빌려 투자 규모를 키우는 방식으로, 영상에서는 부실이 은행으로 번질 수 있는 위험과 연결된다.</td></tr><tr><td>트렌치</td><td>대출을 위험도에 따라 나누는 방식으로, 자막에서는 안전성이 높은 대출을 시니어 트렌치라고 설명한다.</td></tr><tr><td>CIM</td><td>연산과 메모리를 결합하는 맥락에서 언급되며, 계산 속도와 저장 요구를 절충하는 문제가 남아 있다고 설명된다.</td></tr><tr><td>siRNA</td><td>혈액에서 분해될 수 있어 화학적 변형으로 보호하고, 전달체를 이용해 전달하는 대상으로 다뤄진다.</td></tr><tr><td>LNP</td><td>많은 siRNA를 담을 수 있는 전달체로 소개되며, 표적 부위를 찾도록 리간드를 붙이는 방식이 언급된다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/GrShJzxW2dc" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>언더스탠딩 · 2026-12-19</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
