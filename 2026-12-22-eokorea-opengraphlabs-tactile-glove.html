@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="오픈그래프랩스 김주호, 촉각 글러브로 프론티어 AI 데이터 인프라 구축 및 창업 전략 공유"><title>오픈그래프랩스 김주호, 촉각 글러브로 프론티어 AI 데이터 수집 인프라를 구축한 창업 전략</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="[BOLD 2026] 무료 공개 | 세계 최고의 AI 연구소 5곳 중 4곳과 일하게 된 한국 창업가의 전략 | 오픈그래프랩스 김주호"><meta name="youtube-source-channel" content="EO Korea"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;김주호는 한국에서 고등학교를 자퇴하고 19살에 중국으로 건너가 금융공학을 공부한 뒤, 미국에서 로보틱 스타트업 오픈그래프랩스를 창업했다.&quot;, &quot;디지털 데이터는 금세 복제되어 트레이닝셋이 되므로, 프론티어 AI를 달성하기 위해 남은 것은 현실 세계의 데이터라고 판단했다.&quot;, &quot;에고센트릭 비디오 수집에 촉각 정보를 싱크로나이즈로 곁들이는 방법을 찾다가, 기존 하드웨어로는 불가능함을 깨닫고 직접 글러브를 설계·양산하기 시작했으며, 올해 1월에 착수해 4월에 양산을 완료했다.&quot;, &quot;창업 3개월 만에 첫 프론티어 랩 고객사를 확보했고, 현재 세계 최고 AI 연구소 5곳 중 4곳과 협력 중이다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>EO Korea</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-22 · EO Korea</span><span class="chip">🎬 영상</span></div><h1>오픈그래프랩스 김주호, 촉각 글러브로 프론티어 AI 데이터 수집 인프라를 구축한 창업 전략</h1><p class="lead">오픈그래프랩스 김주호, 촉각 글러브로 프론티어 AI 데이터 인프라 구축 및 창업 전략 공유</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>한국 고등학교 자퇴부터 미국 로보틱 스타트업 창업까지</h2><ul>
+<li>김주호는 한국에서 고등학교를 자퇴하고 19살에 중국으로 건너가 금융공학을 공부한 뒤, 미국에서 로보틱 스타트업 오픈그래프랩스를 창업했다.</li>
+<li>그의 창업 동기는 혼자만 할 수 없는 일을 팀으로 해내는 것, 즉 &#x27;성공적인 시스템&#x27;을 만드는 데 있으며, 큰 꿈으로 사람을 모으고 그 사람이 시스템을 만드는 구조를 창업의 본질로 규정했다.</li>
+<li>공동창업자 셋 모두 학연·지연 없이 만났으며, 구체적 프로덕트 없이 비전과 꿈에 대한 공감이 비슷해 깎아나가는 과정을 거쳤다고 밝혔다.</li>
+</ul></section><section class="card s6" id="s2"><h2>프론티어 AI에서 촉각 데이터의 필요성 발견</h2><ul>
+<li>디지털 데이터는 금세 복제되어 트레이닝셋이 되므로, 프론티어 AI를 달성하기 위해 남은 것은 현실 세계의 데이터라고 판단했다.</li>
+<li>여섯·일곱 편 논문의 데이터 수집 방법을 3D 프린터로 따라해 보았지만, 기존 방식이 시각 정보에 편중되어 있고 사람이 명시적으로 설명하는 동작에 의존한다는 한계를 느꼈다.</li>
+<li>아기가 만지고 느끼고 입에 넣는 것처럼 촉각·텍스처 등 다양한 감각 경험이 AI의 다음 프론티어로 가는 데 포함되어야 한다고 판단, 촉각에 집중하기 시작했다.</li>
+</ul></section><section class="card s6" id="s3"><h2>시각-촉각 동시 수집 글러브 하드웨어 개발</h2><ul>
+<li>에고센트릭 비디오 수집에 촉각 정보를 싱크로나이즈로 곁들이는 방법을 찾다가, 기존 하드웨어로는 불가능함을 깨닫고 직접 글러브를 설계·양산하기 시작했으며, 올해 1월에 착수해 4월에 양산을 완료했다.</li>
+<li>첫 양산 글러브는 엔비디아 팀의 오랜 검증 끝에 선택되어 유일한 촉각 글러브로 등재되었다.</li>
+<li>데이터 인프라 규모는 스테레오 비디오 MP4에 250Hz 촉각 데이터가 더해져 큐트(Cute) 시점 기준 누적 약 10페타바이트가 예상되며, 무거운 스토리지·전처리·모델 추론 리소스를 감당하고 있다.</li>
+<li>현장 배포 시 작업자가 글러브 착용을 꺼리는 엣지 케이스를 발견하고, 이를 해결하기 위해 툴링 최적화를 반복하며 소프트웨어를 <span class="up">개선</span>하고 있다.</li>
+</ul></section><section class="card s6" id="s4"><h2>프론티어 랩 고객사 확보와 실리콘밸리 피드백 루프</h2><ul>
+<li>창업 3개월 만에 첫 프론티어 랩 고객사를 확보했고, 현재 세계 최고 AI 연구소 5곳 중 4곳과 협력 중이다.</li>
+<li>UC버클리·스탠포드 등 미국 연구자들이 촉각 데이터의 니즈를 공유하며, VLA·VTLA·WAM 모델 학습에 촉각을 다양한 모달리티로 확장想用하고 있다.</li>
+<li>스탠포드 로보틱스센터(SRC)에서 해피 아워를 열어 교수·PhD·딥마인드·엔비디아 입사 예정 리서처들에게 촉각 연구를 발표하고, 팔로알토에서 한 달간 매일 리서처를 만나며 피드백 루프를 구축했다.</li>
+<li>GTC 시기에 X에 올린 촉각 데이터 수집 데모 영상이 엔젤 투자자 확보, 엔비디아 협력, 빅테크 리서처 연결의 계기가 되었다.</li>
+</ul></section><section class="card s6" id="s5"><h2>1만 시간 촉각 데이터 생산과 스탠다드화 비전</h2><ul>
+<li>올해 첫 1만 시간의 촉각 데이터를 생산해 전 세계에서 처음으로 촉각 1만 시간을 모은 회사가 되는 것을 목표로 하고 있다.</li>
+<li>이 데이터가 AI 학습에서 유즈풀한 체크포인트를 만들어내면 검증된 데이터 포맷이 되고, 그 포맷이 스탠다드로 자리 잡아 스케일업의 기반이 된다고 전망했다.</li>
+<li>스탠다드가 된 뒤 더 많은 데이터를 스케일하면 다음 프론티어에 도달할 수 있는 가장 중요한 재료가 된다는 논리다.</li>
+</ul></section><section class="card s6" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>오픈그래프랩스</td><td>김주호가 미국에서 창업한 스타트업으로, AI가 물리 세계를 이해할 수 있도록 촉각 데이터 수집 인프라를 구축한다.</td></tr><tr><td>프론티어 AI</td><td>GPT·클로드 등 최전선 AI 모델의 다음 세대 모델을 만들어내는 근본적 해결을 추구하는 AI 분야.</td></tr><tr><td>촉각 글러브</td><td>에고센트릭 비디오와 250Hz 촉각 데이터를 동시에 수집하는 하드웨어로, 엔비디아 팀에 유일한 촉각 글러브로 등재되었다.</td></tr><tr><td>에고센트릭 비디오</td><td>작업자 시점에서 자신의 행동을 녹화하는 방식으로, 기존 촉각 글러브와 결합해 시각+촉각 데이터를 수집한다.</td></tr><tr><td>SRC(스탠포드 로보틱스 센터)</td><td>스탠포드 대학 내 로봇 연구 센터로, 김주호가 해피 아워 발표와 리서처 네트워킹을 진행한 곳.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/GEPOs0OQ0iQ" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>EO Korea · 2026-12-22</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
