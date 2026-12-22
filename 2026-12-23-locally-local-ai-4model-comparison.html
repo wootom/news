@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="로컬 AI 4모델(나노·글리머·QN4·QN3.8)을 48문제+실전 6과제로 비교한 종합 결과와 용도별 추천"><title>미스트랄 파이브 나노·뮤즈 글리머 1.5·QN4·QN3.8 로컬 AI 4모델을 48문제 시험과 실전 6과제로 비교한 결과 정리</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="로컬 AI 4파전, 진짜 1등은 누구?"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;미스트랄 파이브 나노는 12월 17일 공개된 95B 전체·토큰당 6.7B만 계산하는 MOE 구조로, AA 벤치마크 V5.1에서 33점을 기록했다. 파일 크기가 53~63GB로 24GB·32GB 그래픽카드 한 장에 들어가지 않아 오프로딩이 필요하다.&quot;, &quot;수학·코딩·과학·지시 이행 각 12문항, 코딩은 실제 테스트 케이스 실행 채점, 과학은 MMLU 프로를 사용했다. 12,000 토큰 상한에서 미스트랄 파이브 나노 45점, 뮤즈 글리머 1.5는 37점에 그쳤으나 이는 사고가 끝나지 않아 답이 잘린 것이 원인이었다.&quot;, &quot;듀얼 GPU 3D 캐드에서 나노가 88점으로 1위, 20.36mm 간섭 경고를 정확히 잡아냈다. 을지로 디오라마에서도 나노가 88점으로 골목 구도와 한글 간판 완성도 최고였으나 셰이더 버그가 관찰됐고, QN3.8은 화면이 거의 검게 나와 22점이었다.&quot;, &quot;48문제 최종 답안에서는 네 모델 모두 외국어 혼입이 0건이었으나, 긴 실전 과제에서는 나노에 영어·페르시아어가, QN4에 깨진 영문 조각이 나타났다. 최종 답안 기준 외국어 혼입이 없었던 건 글리머 1.5와 QN3.8 27B뿐이었다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-23 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>미스트랄 파이브 나노·뮤즈 글리머 1.5·QN4·QN3.8 로컬 AI 4모델을 48문제 시험과 실전 6과제로 비교한 결과 정리</h1><p class="lead">로컬 AI 4모델(나노·글리머·QN4·QN3.8)을 48문제+실전 6과제로 비교한 종합 결과와 용도별 추천</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>비교 대상 4개 모델의 구조와 사양</h2><ul>
+<li>미스트랄 파이브 나노는 12월 17일 공개된 95B 전체·토큰당 6.7B만 계산하는 MOE 구조로, AA 벤치마크 V5.1에서 33점을 기록했다. 파일 크기가 53~63GB로 24GB·32GB 그래픽카드 한 장에 들어가지 않아 오프로딩이 필요하다.</li>
+<li>뮤즈 글리머 1.5는 30B 전체를 계산하는 밀집 모델로 15.7GB, V5.1 31점, 아파치 2.0 라이선스이며 24GB 카드 한 장에 적합하다.</li>
+<li>QN4 35B A3B는 35B MOE로 V5.1 24점이고, QN3.8 27B는 이전 세대로 V5 기준 20점이다. V4 기준 52점으로 기억하기 쉬우나 채점 버전이 다르다.</li>
+</ul></section><section class="card s6" id="s2"><h2>48문제 정량 시험: 수학·코딩·과학·지시 이행</h2><ul>
+<li>수학·코딩·과학·지시 이행 각 12문항, 코딩은 실제 테스트 케이스 실행 채점, 과학은 MMLU 프로를 사용했다. 12,000 토큰 상한에서 미스트랄 파이브 나노 45점, 뮤즈 글리머 1.5는 37점에 그쳤으나 이는 사고가 끝나지 않아 답이 잘린 것이 원인이었다.</li>
+<li>4만 토큰으로 상한을 풀어 재실행하자 글리머 1.5도 45점까지 올라 네 영역 모두 나노와 동점이 됐다. 다만 같은 점수를 내는 데 나노는 약 44분·17만 6천 토큰, 글리머는 92분 초과·37만 1천 토큰으로 시간과 토큰이 2.1배 더 들었다.</li>
+<li>QN3.8 27B는 수학에서 38~40점까지 올랐지만 코딩 5문항이 4만 토큰 안에서도 잘렸고, QN4 35B A3B는 36점·정답률 75.0%로 외부 커뮤니티 200문항 검증 결과와 유사하며 잘린 문항 없이 11.3분 만에 종료됐다.</li>
+</ul></section><section class="card s6" id="s3"><h2>실전 6과제: 3D 캐드·디오라마·웹·엑셀·한국어 교정·GPU 최적화</h2><ul>
+<li>듀얼 GPU 3D 캐드에서 나노가 88점으로 1위, 20.36mm 간섭 경고를 정확히 잡아냈다. 을지로 디오라마에서도 나노가 88점으로 골목 구도와 한글 간판 완성도 최고였으나 셰이더 버그가 관찰됐고, QN3.8은 화면이 거의 검게 나와 22점이었다.</li>
+<li>로스터리 웹은 QN4가 페이지 구성과 기능 완성도에서 84점으로 1위, 엑셀 대시보드도 QN4가 92점으로 깔끔해 1위였다. 한국어 교정·야관 판정에서는 글리머 1.5가 88점으로, 원문 범위를 벗어나지 않은 숫자를 하나도 지어내지 않은 유일한 모델이었다.</li>
+<li>GPU 열 작업 비용 최적화에서는 QN3.8 27비가 98점으로 최고, 나노가 같은 정답(1만 640원)을 86점으로 얻었으나 최종 답안에 영어·페르시아어가 섞이고 33분이 걸렸다. 글리머는 비용 오기로 50점, QN4는 조건 오독으로 15점이었다.</li>
+<li>실전 6과제 평균은 미스트랄 파이브 나노 83.2점으로 1위, QN4 65.8점으로 2위였다. 다만 QN4는 12분 미만, 나노는 75분 초과로 시간 차이가 컸다.</li>
+</ul></section><section class="card s6" id="s4"><h2>외국어 혼입과 QN3.8→QN4 세대 차이</h2><ul>
+<li>48문제 최종 답안에서는 네 모델 모두 외국어 혼입이 0건이었으나, 긴 실전 과제에서는 나노에 영어·페르시아어가, QN4에 깨진 영문 조각이 나타났다. 최종 답안 기준 외국어 혼입이 없었던 건 글리머 1.5와 QN3.8 27B뿐이었다.</li>
+<li>QN4는 QN3.8 대비 48문제에서 속도 6~11배 향상, 실전 과제에서 4배 이상 빨라졌고 엑셀 45→92점, 을지로 22→56점으로 화면 완성도가 크게 <span class="up">개선</span>됐다. 반면 48문제 정답률, 장시간 최적화 정확도, 외국어 혼입 측면에서는 QN3.8이 여전히 우세했다.</li>
+</ul></section><section class="card s6" id="s5"><h2>실제 GPU 환경에서의 실행 속도와 사용 전 체크포인트</h2><ul>
+<li>24GB 그래픽카드+64GB 램에서 총크.cpp로 구동 시 최대 76.6 토큰/초로 순정 라마.cpp 대비 약 2배 빠르다. 32GB 라데온에서는 레디언스 엔진으로 63GB 무손실 원본을 11.8초 만에 올리고 한국어 생성 50~66.8 토큰/초를 기록했다.</li>
+<li>95B 전체지만 토큰당 실제 계산량이 6.7B뿐이라 30B 전체를 매번 계산하는 글리머 1.5보다 한국어 속도가 오히려 더 빠른 것으로 확인됐다.</li>
+<li>사용 전 체크: 53~63GB 파일이므로 64GB 이상 램 필요, 추론 끄기 옵션이 없어 추론 토큰 상한을 4,096으로 제한 권장, 안전 필터 차단율 97.7~100%로 보수적, 개인·일반 제품은 무료이나 API 재판매·연 매출 10억 달러 초과 기업은 별도 계약이 필요한 수정 MIT 약관.</li>
+</ul></section><section class="card s6" id="s6"><h2>최종 순위와 용도별 추천</h2><ul>
+<li>순수 실력 종합 1위는 미스트랄 파이브 나노(48문제 공동 1위, 실전 평균 83.2점)이나 64GB 이상 램·32GB 라데온이 필요하고 시간이 오래 걸린다.</li>
+<li>24GB 이하 그래픽카드 한 장으로 쓰는 일반 집 PC 기준 원픽은 뮤즈 글리머 1.5: 실전 평균은 QN4보다 낮았지만 없는 숫자를 지어내지 않았고 외국어 혼입이 없으며 아파치 2.0 약관이다.</li>
+<li>3위 QN4 35B A3B는 가장 빠른 속도와 엑셀·웹 화면 완성도가 필요할 때 유용하나 수치와 긴 최적화는 재확인 권장. 4위 QN3.8 27B는 장시간 최적화에서 98점으로 여전히 강하지만 새로 받기보다 기존 사용자 유지 용도로 권한다.</li>
+</ul></section><section class="card s6" id="s7"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>미스트랄 파이브 나노</td><td>95B 전체·토큰당 6.7B만 계산하는 MOE 구조의 로컬 모델로, AA 벤치마크 V5.1 33점, 파일 53~63GB, 오프로딩 필요</td></tr><tr><td>뮤즈 글리머 1.5</td><td>30B 전체를 계산하는 밀집 모델로 15.7GB, V5.1 31점, 아파치 2.0 라이선스, 24GB 카드 호환</td></tr><tr><td>QN4 35B A3B</td><td>35B MOE 구조 모델로 V5.1 24점, 가장 빠른 속도와 높은 화면 완성도가 강점</td></tr><tr><td>총크.cpp</td><td>모이용 실행기로, 24GB GPU+64GB 램에서 나노를 최대 76.6 토큰/초로 구동할 수 있게 함</td></tr><tr><td>레디언스</td><td>라데온 전용 추론 엔진으로 32GB 라데온에서 63GB 무손실 원본을 11.8초 만에 로드</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/JLg7TbGsTMQ" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-23</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

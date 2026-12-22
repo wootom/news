@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GPU 혼용 5대 유형별 벤치마크로 확인한 VRAM 합산 한계와 독립 분업의优越性"><title>GPU 혼용 5대 유형별 실제 벤치마크로 확인한 VRAM 합산의 한계와 독립 분업의优越性</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="GPU 혼용 5대 유형, 실제로 써도 될까?"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;두 장의 GPU를 묶으면 VRAM이 합산되지만, AI 모델은 물처럼 두 컵에 반씩 못 나누고 크기 다른 상자를 계수만 맞춰 반으로 나누는 방식으로 분할된다.&quot;, &quot;LM 스튜디오나 라마 CPP에서 벌칸을 켜면 다른 회사 카드도 묶을 수 있다. 작은 모델은 4070 Ti 슈퍼 + RX 9060 XT에서 오히려 36% 느려졌다.&quot;, &quot;5070 Ti + 5060 Ti, 5080 + 5060 Ti처럼 16GB 두 장 조합이 대표적이다. 가볍게 압축한 잼마포 31B는 5070 Ti 한 장에서 초당 44토큰이지만 5060 Ti를 붙이면 33토큰대로 23% 떨어진다.&quot;, &quot;3090 + 12GB 3060 조합은 한 장에 들어가던 모델이 34% 느려진다. 5090 + 5070 Ti, 3090 + 3080처럼 메모리 차이가 크면 서버용 VLM에서 바로 멈춘다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-23 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>GPU 혼용 5대 유형별 실제 벤치마크로 확인한 VRAM 합산의 한계와 독립 분업의优越性</h1><p class="lead">GPU 혼용 5대 유형별 벤치마크로 확인한 VRAM 합산 한계와 독립 분업의优越性</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>GPU 혼용 기본 전제와 VRAM 합산의 물리적 한계</h2><ul>
+<li>두 장의 GPU를 묶으면 VRAM이 합산되지만, AI 모델은 물처럼 두 컵에 반씩 못 나누고 크기 다른 상자를 계수만 맞춰 반으로 나누는 방식으로 분할된다.</li>
+<li>메인 카드는 윈도우 화면 출력으로 1~2GB를 쓰고 무거운 작업이 한쪽에 쏠리면서 반대쪽 VRAM이 남는 불균형이 생긴다.</li>
+<li>라데온 16GB + 인텔 16GB로 32GB를 만들어도 23.8GB 모델만 44토큰으로 구동되고 28GB 모델은 적재에 실패했다. 16GB 두 장 조합은 25GB 이하 모델만 안전한 것이 현실이다.</li>
+</ul></section><section class="card s6" id="s2"><h2>유형 1: 다른 회사 카드 혼용 (엔비디아 + 라데온/인텔)</h2><ul>
+<li>LM 스튜디오나 라마 CPP에서 벌칸을 켜면 다른 회사 카드도 묶을 수 있다. 작은 모델은 4070 Ti 슈퍼 + RX 9060 XT에서 오히려 36% 느려졌다.</li>
+<li>한 장 VRAM을 넘겨야 하는 22GB짜리 Z마포4 26비 모델은 초당 18토큰에서 68토큰으로 3.7배 빨라졌다. 라데온 + 인텔 세장으로 70비급 초과대 모델 속도를 75% 끌어올린 사례도 있다.</li>
+<li>합산 끝자락 모델은 멈추거나 긴 입력·리바 설정 제약이 따르며, 새로 사서 합치는 건 비추천이다. 남는 카드가 있다면 25GB 이하 큰 텍스트 AI에만 조건부로 쓰고, 가장 좋은 방법은 따로 쓰는 분업이다.</li>
+</ul></section><section class="card s6" id="s3"><h2>유형 2: 같은 세대·같은 VRAM·다른 등급 혼용</h2><ul>
+<li>5070 Ti + 5060 Ti, 5080 + 5060 Ti처럼 16GB 두 장 조합이 대표적이다. 가볍게 압축한 잼마포 31B는 5070 Ti 한 장에서 초당 44토큰이지만 5060 Ti를 붙이면 33토큰대로 23% 떨어진다.</li>
+<li>반면 압축을 덜 한 17GB짜리 잼마포 31B를 올려 16GB를 넘기면 초당 7.7토큰까지 주저앉는데, 5060 Ti를 더하면 25토큰으로 세 배 넘게 살아난다.</li>
+<li>RTX 5080 + 5060 Ti로 24GB급 모델이나 초장문을 돌려도 속도가 두 배 가까이 오른다. 이 유형은 다섯 가지 중 호환성과 효율이 가장 좋다.</li>
+</ul></section><section class="card s6" id="s4"><h2>유형 3: 같은 회사·같은 세대·다른 VRAM 혼용</h2><ul>
+<li>3090 + 12GB 3060 조합은 한 장에 들어가던 모델이 34% 느려진다. 5090 + 5070 Ti, 3090 + 3080처럼 메모리 차이가 크면 서버용 VLM에서 바로 멈춘다.</li>
+<li>4070 Ti 슈퍼 + 24GB L4를 묶으면 작은 카드에 맞춰 큰 카드의 8GB가 그대로 증발한다. 빠른 카드가 느린 카드를 기다리고 통신 시간까지 붙는 구조다.</li>
+<li>VLM 균등 병렬과 작은 모델 합산은 절대 비추천이며, 라마 CPP에서 분할 비율을 직접 맞춰 큰 모델을 올리거나 작업 분리만 조건부로 권한다.</li>
+</ul></section><section class="card s6" id="s5"><h2>유형 4: VRAM 체급이 비슷하지만 카드 세대만 다른 혼용</h2><ul>
+<li>24GB 3090 세 장에 4090을 섞으면 VLM에서 4090을 맨 앞에 둘 때 바로 꺼지고, 균등 병렬에선 오답이 쏟아졌다. 4090을 맨 뒤 순차 배치로 옮겨야 겨우 돌아갔다.</li>
+<li>5060 Ti에 4060 Ti를 붙여도 구형 속도로 끌려내려와 초당 13.9토큰까지 떨어진다. VLM 고속 병렬은 불가하며, 큰 모델이나 분할 조건부 추천이다.</li>
+</ul></section><section class="card s6" id="s6"><h2>유형 5: 세대와 VRAM이 모두 다른 혼용</h2><ul>
+<li>5090 + 4070은 28% 느려졌고, 5090 + 4090도 윈도우에서 합치면 오히려 속도가 떨어졌다. GTX 10시리즈처럼 너무 오래된 카드는 드라이버가 9버전에 묶여 최신 기능을 잃는다.</li>
+<li>5060 Ti를 메인으로 두고 3080을 붙이면 큰 모델을 무난히 굴리며, AMD 7900 XTX + 9070 XT도 벌칸으로 정상 동작한다. 4070 + 프로 4000 SFF로 28GB 대형 MOE를 초당 105토큰으로 돌린 사례도 있다.</li>
+<li>5060 Ti 16GB 단독은 초당 43.8토큰이지만 메모리 부족으로 앞선 코드를 다시 읽느라 36분 30초가 걸렸다. 3060을 붙여 28GB로 늘리면 초당 30토큰이어도 긴 코드를 끝까지 기억해 16분 56 만에 완료했다.</li>
+</ul></section><section class="card s6" id="s7"><h2>동일 카드 중복 구성의 기준점 벤치마크</h2><ul>
+<li>같은 카드 두 장은 VLM 균등 병렬에서도 세대 충돌·VRAM 증발·대기 병목이 없고, 분할 비율을 손으로 맞출 필요가 없다.</li>
+<li>라이마이트 공식 문서 기준 같은 카드 두 장 묶으면 이미지·영상 속도가 1.6~1.8배 오른다. 3090 두 장을 NV링크로 이은 사례에선 미니맥스 H3가 1.8배 빨라졌다.</li>
+<li>다만 NV링크가 없는 일반 PC에선 5090 두 장이 오히려 한 장보다 느려진 사례가 있고, 3090 순간 전력 570W와 발열 관리는 똑같이 챙겨야 한다.</li>
+</ul></section><section class="card s6" id="s8"><h2>프로그램별 GPU 합산 지원 현황</h2><ul>
+<li>라마 CPP와 LM 스튜디오만 실용적으로 두 장을 합쳐준다. 올라마는 엔비디아 카드가 있으면 다른 회사 카드를 무시하거나 자주 충돌한다.</li>
+<li>컴피 UI는 합쳐도 일반 PC에서 이득이 거의 없고 합산용 확장 도구도 공식 종료됐다. 서버용 VLM도 세대·용량이 다르면 멈추거나 오류가 난다.</li>
+</ul></section><section class="card s6" id="s9"><h2>독립 분업이 최적 해법이라는 결론</h2><ul>
+<li>1번 카드는 텍스트 AI, 2번 카드는 이미지·음성·시각 작업을 각자 띄우는 독립 분업이 어떤 혼용 유형이든 최고 추천이다.</li>
+<li>라데온 R9700과 RTX 3060 작업을 나누면 간섭률 0%로 둘 다 제속도가 나온다. 5080 + 5060 Ti에 컴피 UI를 따로 띄워 LTX2 영상을 동시에 뽑은 사례에서 메인 카드 속도 저하는 2.5% 이하, 생산량은 1.6배 이상 늘었다.</li>
+<li>5090에서 이미지 읽기 역할만 3090 Ti로 빼면 초당 134토큰이 그대로 유지된다.</li>
+</ul></section><section class="card s6" id="s10"><h2>브랜드 깔맞춤·내장 그래픽 활용의 실체</h2><ul>
+<li>AMD CPU + 라데온 GPU 조합이 빠른 것으로 알려진 것은 모든 PC에 있는 표준 기능 리바에 이름만 붙인 것으로, 인텔 CPU에서도 똑같이 돌아간다. 인텔 딥 링크도 2025년 5월 공식 지원이 끝났다.</li>
+<li>모니터를 내장 그래픽에 넘기면 VRAM을 2.1~2.4GB 아낄 수 있으나, AI가 52MB짜리 내장 그래픽을 잘못 잡아 튕기거나 코드 43 장치 오류가 나는 문제가 있다. 번거롭거나 외장 카드에 꽂아 게임을 같이 하면 바이오스에서 끄는 쪽을 추천한다.</li>
+</ul></section><section class="card s6" id="s11"><h2>두 장 구성 시 체크리스트와 비용 비교</h2><ul>
+<li>바이오스에서 Above 4G Decoding과 리바를 켜고 CSM을 꺼야 인식 오류를 막는다. 윈도우 전원 설정에서 PCI 절전을 꺼야 보조 카드가 잠들어 끊기는 걸 방지한다.</li>
+<li>보조 카드는 4배속 이상 슬롯에 꽂아야 하며, 느린 1배속 슬롯에선 속도가 반토막 가까이 떨어진다. 고전력 두 장은 순간 전력 1000W도 꺼질 수 있어 파워를 1000~1600W로 잡아야 한다.</li>
+<li>두 슬록 간격 보드 + 1200W 이상 파워 교체에 약 87만~137만 원, 여기에 RTX 5060 Ti 16GB를 더하면 총 173만~264만 원이 든다. 기존 RTX 3090을 팔면 중고 3090 24GB가 실부담 172만 원 선, 4080 슈퍼를 팔면 라데온 R9700 32GB가 85만 원대부터 시작해 단일 대용량 카드로 가는 편이 낫다.</li>
+</ul></section><section class="card s12" id="s12"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>VRAM 합산</td><td>두 장 이상의 GPU를 묶어 메모리 용량을 합산하는 방식으로, 모델이 한 장에 안 들어갈 때 사용하지만 모델 분할 방식에 따라 비효율이 생길 수 있다.</td></tr><tr><td>벌칸(Vulkan)</td><td>라마 CPP와 LM 스튜디오에서 다른 제조사 GPU(엔비디아·라데온·인텔)를 함께 묶을 수 있게 해주는 그래픽 API 백엔드.</td></tr><tr><td>VLM 균등 병렬</td><td>서버 환경에서 여러 GPU에 모델을 균등하게 분할하는 방식으로, 세대나 VRAM 용량이 다르면 멈추거나 오류가 나는 경우가 많다.</td></tr><tr><td>독립 분업</td><td>두 장의 GPU를 합치지 않고 각각 다른 역할(텍스트 AI, 이미지 생성 등)을 전담하게 하는 방식으로, 간섭 없이 제속도를 낼 수 있는 가장 효율적인 구성.</td></tr><tr><td>리바(ReBAR)</td><td>CPU가 GPU VRAM에 직접 접근할 수 있게 하는 표준 기능으로, AMD·인텔 PC 모두에서 동일하게 동작하므로 브랜드 깔맞춤 효과는 없다.</td></tr><tr><td>Above 4G Decoding</td><td>바이오스에서 4GB 이상의 BAR 주소를 GPU에 매핑하는 설정으로, 다중 GPU 인식 오류를 방지하기 위해 켜야 한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/SqrecobuYVw" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-23</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
