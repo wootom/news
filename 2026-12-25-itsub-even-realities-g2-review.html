@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="이븐 리얼리티스 G2의 디자인·번역·대화 지원·플러그인 생태계를 실사용 사례로 소개한 AI 글래스 사용기"><title>이븐 리얼리티스 G2의 디자인·번역·대화 지원 기능을 실제 사용 사례와 함께 소개한 AI 글래스 사용기</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="피튀기는 AI 글래스 경쟁에서의 승자? 요즘 핫한 이븐 리얼리티스 G2 사용기"><meta name="youtube-source-channel" content="ITSub잇섭"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;수년 전 메타가 주도하던 AI 글래스 시장에 작년부터 불이 붙으며 올해 초 본격적인 AI 글래스 전쟁이 시작됐고, 안경형 디바이스의 미래 성장 가능성이 높다고 전망했다.&quot;, &quot;린드버그 출신 수석 디자이너가 설계했으며, 카메라가 없어 처음 보는 사람이 AI 글래스인지 거의 모르는 수준이다. 테는 일반 안경과 유사하게 얇고, 코 받침대 교체가 가능해 피팅이 지원된다.&quot;, &quot;이븐 리얼리티스 G2의 핵심 기능으로, 35개 언어 인식·33개 언어 표시를 지원하며 자동 감지 또는 수동 선택이 가능하다. 상대방의 발화를 실시간 전사해 안경 디스플레이에 자막처럼 띄운다.&quot;, &quot;마이크가 내장되어 있어 회의나 대화 내용을 앱에서 전사·기록할 수 있으며, 음성 녹음기 역할을 한다. 종료 후 인사이트·음성 기록·요약을 다시 볼 수 있다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>ITSub잇섭</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-25 · ITSub잇섭</span><span class="chip">🎬 영상</span></div><h1>이븐 리얼리티스 G2의 디자인·번역·대화 지원 기능을 실제 사용 사례와 함께 소개한 AI 글래스 사용기</h1><p class="lead">이븐 리얼리티스 G2의 디자인·번역·대화 지원·플러그인 생태계를 실사용 사례로 소개한 AI 글래스 사용기</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>AI 글래스 시장과 두 가지 제품 체제</h2><ul>
+<li>수년 전 메타가 주도하던 AI 글래스 시장에 작년부터 불이 붙으며 올해 초 본격적인 AI 글래스 전쟁이 시작됐고, 안경형 디바이스의 미래 성장 가능성이 높다고 전망했다.</li>
+<li>현재 AI 글래스는 카메라 없이 디스플레이만 달린 제품(이븐 리얼리티스 G2)과 카메라가 있는 제품으로 크게 나뉜다. 카메라가 있는 제품은 시각적 확장이 가능하지만 테 두께·배터리·무게·착용감에서 아쉬움이 있고, 카메라가 없는 제품은 눈으로 정보를 볼 수 있어 편리하지만 시각적 확장이 불가능하다.</li>
+<li>디스플레이와 카메라를 모두 갖춘 제품도 출시됐으나 풀 스펙만큼 무게·디자인·테 두께로 인해 실사용이 어렵다는 평가다.</li>
+</ul></section><section class="card s6" id="s2"><h2>이븐 리얼리티스 G2 디자인·착용감·하드웨어 사양</h2><ul>
+<li>린드버그 출신 수석 디자이너가 설계했으며, 카메라가 없어 처음 보는 사람이 AI 글래스인지 거의 모르는 수준이다. 테는 일반 안경과 유사하게 얇고, 코 받침대 교체가 가능해 피팅이 지원된다.</li>
+<li>테는 티타늄, 프레임은 마그네슘을 사용해 전체 무게가 36g이며, 도수가 들어간 제품임에도 디스플레이 내장 AI 글래스 중 최경량급이다. IP65 등급 인증과 2m 낙하·극한 온도·습도 테스트를 완료했다.</li>
+<li>100겹 이상의 렌즈 코팅과 하우 2.0 광학 기술(프로젝트 웨이브가이드 렌즈 통합 설계)을 적용해 외부에서 디스플레이가 거의 보이지 않는다. 초록색 단일 컬러 디스플레이로 실내에서는 선명하나 야외 시인성은 제한적이다.</li>
+<li>도수를 맞추려면 무도수 제품 구매 후 교체 시 렌즈 교체비 20만 원이 추가되므로 처음부터 도수 제품으로 구매하는 것을 추천한다.</li>
+</ul></section><section class="card s6" id="s3"><h2>번역 기능</h2><ul>
+<li>이븐 리얼리티스 G2의 핵심 기능으로, 35개 언어 인식·33개 언어 표시를 지원하며 자동 감지 또는 수동 선택이 가능하다. 상대방의 발화를 실시간 전사해 안경 디스플레이에 자막처럼 띄운다.</li>
+<li>해외 TV 시청이나 뮤지컬 관람 시 소리는 원어로 듣고 번역을 눈앞에서 확인할 수 있는 활용 사례를 제시했다. 웬만한 AI 글래스 중 가장 빠른 번역 속도를 보였다.</li>
+</ul></section><section class="card s6" id="s4"><h2>대화 지원(녹음·전사·AI 정보 검색)</h2><ul>
+<li>마이크가 내장되어 있어 회의나 대화 내용을 앱에서 전사·기록할 수 있으며, 음성 녹음기 역할을 한다. 종료 후 인사이트·음성 기록·요약을 다시 볼 수 있다.</li>
+<li>대화 중 AI 정보 검색도 가능하다. 예컨대 &#x27;내일 날씨 어떨까요&#x27;라고 물으면 검색 결과를 파업으로 디스플레이에 띄워 준다.</li>
+<li>다만 마이크가 360도 무지향성이라 주변 잡음이 함께录入되는 점이 아쉬움으로 지적됐다.</li>
+</ul></section><section class="card s6" id="s5"><h2>이븐 허브와 플러그인 생태계</h2><ul>
+<li>이븐 허브는 앱스토어처럼 사용자가 만든 플러그인을 설치·사용하는 플랫폼으로, 체스·사진 가이드·메모 등 다양한 기능이 있다. 사지아(대중교통 안내), 테슬라 연동(잠금·프렁크 열기) 플러그인을 직접 설치해 활용했다.</li>
+<li>공식 깃허브에서 API·SDK·AI 에이전트용 앱 개발 스킬 패키지를 제공하므로, 원하는 기능이 없으면 AI(GPT 등)로 직접 개발해 설치할 수 있다. GPT 기반 통역 기능, CES 부스 안내·지도·음성 인식·IoT 제어·라이브 방송 채팅 등을 제작했다.</li>
+<li>AI 에이전트 연결 시 뮤주·그록봇 등을 지원하며, 커스텀을 통해 GPT도 연결할 수 있다. 다만 ChatGPT는 API 미공개로 바로 연동되지 않는다.</li>
+</ul></section><section class="card s6" id="s6"><h2>배터리·액세서리(R1 링)·실사용 한계</h2><ul>
+<li>192mAh 배터리로 단독 이틀 이상 사용 가능하나, 실제 오전 10시~저녁 8시 집중 사용 시 약 26%가 남았다. 케이스 사용 시 최대 14일까지 가능하다.</li>
+<li>추가로 R1 링(별매)을 구입하면 심박수·심박 변이도 등 건강 트래킹과 안경 터치 컨트롤이 가능하지만, 가격과 두께 때문에 항상 착용하기는 어려워强烈推荐하지는 않았다.</li>
+<li>디스플레이가 시선보다 위에 떠서 사시처럼 보이는 느낌, AR 반사 코팅으로 인한 주변부 반사 등 외관·사용성 측면의 아쉬움이 존재한다. 링 없이 뒤쪽 터치패드로만 조작하는 것은 머리카래긴 사용자에게 불편할 수 있다.</li>
+</ul></section><section class="card s6" id="s7"><h2>추천 대상과 AI 글래스의 실질적 가치</h2><ul>
+<li>스마트폰·이어폰 대비 AI 글래스의 핵심 장점은 손 하나가 더 남는다는 점이다. 메신저 알림, AI 에이전트 체크, 녹음, 번역 등은 핸드폰을 꺼내지 않고도 수행할 수 있다.</li>
+<li>회의가 많은 분, AI 음성 명령을 많이 활용하는 분, 카메라 때문에 눈치 보이는 분에게 특히 추천하며, 통역 기능의 실사용 가치가 가장 높다고 평가했다.</li>
+<li>AI 글래스가 일반 안경과 거의 비슷한 수준으로 발전하면서 스마트폰 다음 레벨의 디바이스로 전환할 가능성이 있다고 전망했다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>이븐 리얼리티스 G2</td><td>카메라 없이 디스플레이만 탑재한 AI 글래스로, 36g의 경량 티타늄·마그네슘 프레임과 하우 2.0 광학 기술을 적용한 제품</td></tr><tr><td>하우 2.0</td><td>프로젝트 웨이브가이드 렌즈를 하나의 광학계로 통합 설계한 광학 기술로, 외부에서 디스플레이가 잘 보이지 않게 한다</td></tr><tr><td>이븐 허브</td><td>이븐 리얼리티스 G2의 플러그인 마켓플레이스로, 사용자가 만든 기능을 설치·사용하거나 AI로 직접 개발할 수 있다</td></tr><tr><td>R1 링</td><td>별매 액세서리로, 심박수·심박 변이도 등 건강 데이터 측정과 안경 터치 컨트롤을 지원하는 링형 기기</td></tr><tr><td>AI 글래스 두 가지 체제</td><td>카메라 탑재형(시각 확장 가능, 무게·두께 부담)과 디스플레이 탑재형(눈으로 정보 확인, 카메라 없음)으로 구분되는 현재 AI 글래스 시장 구조</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/wcbGLnClwdU" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>ITSub잇섭 · 2026-12-25</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
