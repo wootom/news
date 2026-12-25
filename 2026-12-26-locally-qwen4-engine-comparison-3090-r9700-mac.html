@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Qwen4 엔진별 3090·R9700·Mac 실측 비교와 장비별 최적 엔진 및 한글 한자 누수 해결법"><title>동일 Qwen4 모델에서 엔진만 바꿔도 토큰 속도가 3배 차이, 장비별 최적 엔진과 한글 한자 누수 해결법 총정리</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="Qwen4 엔진 비교 3090·R9700·Mac"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;같은 유리 IQ4 XS 파일로 비교한 3090에서 기준선 llama.cpp는 한국어 115.5, 파이썬 122.4 토큰/초로, 전용 엔진 사용 시 속도가 크게 달라짐&quot;, &quot;RX 7900 XTX에서 1위는 Radiance로 로딩 7.1초, 한국어 169.2, 파이썬 248.1, 32K 문서 읽기 9,549 토큰/초로 3090 Sepia와 비슷한 수준&quot;, &quot;순수 한글로만 답하라는 검사와 파이썬 코드 보존 테스트 결과, 기준선 llama.cpp 순정에서 3090은 24자, RX 7900은 12자가 한자로 튀어나옴 엔진 탓이 아니라 Qwen4 가중치 자체의 문제로, 해결책은 두 가지 접근으로 제공됨 Ampere Exceed는 내장 가드만 켜면 영자·코드 100% 유지 가능&quot;, &quot;엔비디아 50 시리즈는 Basalt가 가장 빠르며, 공식 RTX 5090 400W 기준 대화 445~529, 32K 문서 31,173 토큰/초&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-26 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>동일 Qwen4 모델에서 엔진만 바꿔도 토큰 속도가 3배 차이, 장비별 최적 엔진과 한글 한자 누수 해결법 총정리</h1><p class="lead">Qwen4 엔진별 3090·R9700·Mac 실측 비교와 장비별 최적 엔진 및 한글 한자 누수 해결법</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>Qwen4 35B A3B 엔진별 3090 실측 비교</h2><ul>
+<li>같은 유리 IQ4 XS 파일로 비교한 3090에서 기준선 llama.cpp는 한국어 115.5, 파이썬 122.4 토큰/초로, 전용 엔진 사용 시 속도가 크게 달라짐</li>
+<li>종합 1위는 Sepia v0.8.0으로 한국어 217.3, 파이썬 400.1 토큰/초, 32K 긴 문서 읽기 9,612 토큰/초로 llama.cpp 대비 두 배 반 이상 빠름</li>
+<li>Sepia는 BSL 1.1 약관으로 개인이나 연 매출 100만 달러 미만 소규모 팀만 무료 사용 가능</li>
+<li>Qwen4 Fast는 한국어 218.7로 가장 빠르지만 한자 섞임, 긴 로딩, 반복 상한 미적용 주의가 필요하며 무료 Apache 2.0인 TQLLM은 32K 문서에서 속도가 크게 <span class="dn">감소</span></li>
+<li>llama.cpp, TQLLM, Strata, llama.cpp Ampere, Ampere Exceed 등 3090에서 칠종 모두 툴콜 통과; Ampere Exceed v0.5.2는 MTP 한국어 182.2, 32K 문서 7,364 토큰/초, 파이썬 296.3 토큰/초로 유닛 테스트 통과</li>
+</ul></section><section class="card s6" id="s2"><h2>AMD 라데온 RX 7900 XTX 엔진 실측</h2><ul>
+<li>RX 7900 XTX에서 1위는 Radiance로 로딩 7.1초, 한국어 169.2, 파이썬 248.1, 32K 문서 읽기 9,549 토큰/초로 3090 Sepia와 비슷한 수준</li>
+<li>Radiance는 툴콜 전부 통과했고 별도 보정 LoRA 없이도 8회 검사 동안 한자·가나 없이 영자 출력</li>
+<li>최신 ROCm llama.cpp는 순정 64.7~65.7 토큰/초이며 예전 로딩 멈춤 이슈는 12월 14일 패치로 해결</li>
+<li>Linux Strata 0.1.89는 멈춤 문제 해결로 한국어 123.0, 파이썬 178.5, 32K 프리필 9,137 토큰/초를 기록하지만 한자가 일부 섞여 Radiance가 여전히 1위</li>
+</ul></section><section class="card s6" id="s3"><h2>한글 출력 시 한자 누수 문제와 해결책</h2><ul>
+<li>순수 한글로만 답하라는 검사와 파이썬 코드 보존 테스트 결과, 기준선 llama.cpp 순정에서 3090은 24자, RX 7900은 12자가 한자로 튀어나옴 엔진 탓이 아니라 Qwen4 가중치 자체의 문제로, 해결책은 두 가지 접근으로 제공됨 Ampere Exceed는 내장 가드만 켜면 영자·코드 100% 유지 가능</li>
+<li>일반 엔진은 13MB 멀티링구얼 픽스 LoRA로 3090과 RX 7900 모두 영자 처리되며 속도 손실 2% 미만, 최근 품질 <span class="up">개선</span>된 18.5MB V3.2 최신판도 출시</li>
+<li>AMD Avalon은 언어 보정을 내장했고 Rust 기반 Strata는 LoRA 파일을 바로 불러오며, Mac은 병합본이나 0.5MB KO 양자화를 병합해 사용</li>
+</ul></section><section class="card s6" id="s4"><h2>엔비디아 50 시리즈부터 8GB까지 GPU별 추천 엔진</h2><ul>
+<li>엔비디아 50 시리즈는 Basalt가 가장 빠르며, 공식 RTX 5090 400W 기준 대화 445~529, 32K 문서 31,173 토큰/초</li>
+<li>llama.cpp.com 제보에 따르면 5090은 410대, 5080·5070 Ti는 230~260대, 5060 Ti 16GB는 140 안팎</li>
+<li>4090은 Sepia와 Qwen4 Fast, 12GB 3060은 Ampere Exceed 약 100 토큰, 4070은 Qwen4 Fast와 Strata가 추천; 8GB는 메모리 여유가 빠듯해 본격 작업용 권하기 어려움</li>
+<li>AMD RX 9070 XT 16GB에서는 훈 Rust 기반 Strata가 58.5~86.7 토큰/초로 빠르고 LoRA 지원, RX 7900 XTX는 Avalon이나 Vulcan, RX 6800은 Strata와 Avalon이 실용권</li>
+</ul></section><section class="card s6" id="s5"><h2>애플 맥 M3 이상 엔진 비교와 선택 참고사항</h2><ul>
+<li>GUI는 LM Studio Bionic 1.2.6 이상, CLI 속도는 Splash 1.9.0이 1순위; M5 Ultra 348~378, M5 Max 36GB 299 토큰/초</li>
+<li>실제 M4 32GB에서 Splash가 62.8 토큰/초로 MLX 42.3보다 절반 가까이 빠름</li>
+<li>M4 Pro 24GB는 71~98 토큰/초지만 스트리밍이 늘면 느려짐; 16GB는 작은 모델이 안정적이며 M Geekmini 16GB 1비트급 53.8 토큰/초는 품질 저하 감안 필요</li>
+<li>12월 기준 M3·M4에서 Ollama가 오큐이치보다 느리다는 보고가 있어 업데이트 전까지는 기존 버전 사용이 유리하고, OllamaX는 초기 테스트판 다중 요청 보고가 있어 정식판 권장</li>
+<li>12월 초 MLX 커뮤니티 초기 4비트 변환본은 MTP가 빠져 있고 원본과 출력 차이가 크다는 비교 보고가 있어 가능하면 공식 MTP나 UD 양자화 KM 쪽을 고르는 편이 무난</li>
+</ul></section><section class="card s6" id="s6"><h2>장비·용량별 최종 엔진 선택 정리</h2><ul>
+<li>엔비디아: 50 시리즈는 Basalt, 4090·3090 속도는 Sepia, 한글 영자 실무와 12GB 3060은 Ampere Exceed, 무료 오픈소스는 Strata·TQLLM·llama.cpp Ampere의 최신 LoRA 조합</li>
+<li>AMD 라데온: RX 700 계열은 Radiance, 9070 XT는 Rust 기반 Strata, 7900 XTX는 Avalon이나 Vulcan</li>
+<li>애플 맥: GUI는 LM Studio Bionic 1.2.6 이상, 속도 최우는 Splash 1.9.0이 1순위</li>
+<li>Qwen4 35B A3B는 32.04GB 모델이지만 11.5GB 임베딩 테이블을 시스템 메모리에 나눠 올려 24GB 카드에서도 구동 가능; 제 30 시리즈 카드는 전부 텐서 코어 언락 적용 상태</li>
+</ul></section><section class="card s6" id="s7"><h2>실측 조건 및 참고 정보</h2><ul>
+<li>실측은 대화 기록을 재사용하지 않는 조건에서 같은 질문으로 비교 30 시리즈 카드는 전부 텐서 코어 언락이 적용돼 있어 순정 카드에선 긴 문서 읽기 속도가 조금 더 낮을 수 있음</li>
+<li>3090과 RX 7900 XTX에서 직접 실측한 결과를 중심으로 엔비디아·AMD·맥 용량별 추천 엔진을 안내</li>
+</ul></section><section class="card s12" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>Sepia</td><td>3090에서 종합 1위를 기록한 전용 추론 엔진으로 한국어 217.3, 파이썬 400.1 토큰/초를 기록하며 BSL 1.1 약관으로 소규모 팀까지 무료</td></tr><tr><td>Ampere Exceed</td><td>한글 가드 내장 기능으로 한자 누수를 방지하는 전용 엔진으로 FP4 4.2 BPW 포맷을 사용하며 12GB 카드 포함 단독 실측 가능</td></tr><tr><td>Radiance</td><td>AMD 라데온 RX 7900 XTX에서 1위를 기록한 엔진으로 로딩 7.1초, 별도 보정 없이 한자·가나 없는 영자 출력</td></tr><tr><td>Basalt</td><td>엔비디아 50 시리즈에서 가장 빠른 추론 엔진으로 RTX 5090 기준 32K 문서 31,173 토큰/초 기록</td></tr><tr><td>Splash</td><td>애플 맥 CLI에서 속도 1순위 엔진으로 M4 32GB에서 62.8 토큰/초로 MLX 대비 절반 가까이 빠름</td></tr><tr><td>멀티링구얼 픽스 LoRA</td><td>한글 출력 시 한자 누수를 잡는 13MB 보정 파일로 속도 손실 2% 미만이며 V3.2 최신판에서 품질 <span class="up">개선</span></td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ZEqgdNe2bvA" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-26</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

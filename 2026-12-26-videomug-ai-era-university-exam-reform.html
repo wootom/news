@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AI가 정답을 내는 시대에 대학 시험이 부정행위 방지에서 AI 활용 역량 평가로 전환되고 있다"><title>AI가 정답을 내는 시대에 대학 시험이 부정행위 방지에서 AI 활용 역량 평가로 바뀌고 있다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="정답 맞혔는데 커닝 의심? AI 때문에 달라진 요즘 대학 시험 / 머그 인사이트 / 비디오머그"><meta name="youtube-source-channel" content="VIDEOMUG"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;지난 17일 비대면으로 진행된 고려대 한 교양 과목 기말고사에서 전체 956명 중 164명이 AI 사용 의심 대상으로 분류됐고, 담당 교수 면담에서 120명이 AI 사용을 인정했다.&quot;, &quot;미국 대학가에서는 첨단 기술 시대에 오히려 손으로 답을 적는 블루북 답안지 시험이 다시 주목받고 있으며, 버지니아대의 경우 올해 4월까지 1년간 블루북 판매량이 약 27% 증가했다.&quot;, &quot;중국 푸단대 데이터 마이닝 수업에서 교수는 학생 한 명당 열 문제씩 직접 문제를 만들게 했고, 그 문제를 딥씨크·미니맥스·클로드 세 AI 모델에게 풀게 하는 시험 방식을 도입했다.&quot;, &quot;호주 시드니대학은 2025년부터 평가 체계를 두 가지로 구분했는데, 하나는 AI 사용 제한·통제로 학생 본인의 지식과 역량을 확인하는 평가이고 다른 하나는 AI를 활용해 실제 문제를 해결하는 능력을 확인하는 평가다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>VIDEOMUG</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-26 · VIDEOMUG</span><span class="chip">🎬 영상</span></div><h1>AI가 정답을 내는 시대에 대학 시험이 부정행위 방지에서 AI 활용 역량 평가로 바뀌고 있다</h1><p class="lead">AI가 정답을 내는 시대에 대학 시험이 부정행위 방지에서 AI 활용 역량 평가로 전환되고 있다</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>고려대 기말고사, AI 사용 의심으로 면담 진행</h2><ul>
+<li>지난 17일 비대면으로 진행된 고려대 한 교양 과목 기말고사에서 전체 956명 중 164명이 AI 사용 의심 대상으로 분류됐고, 담당 교수 면담에서 120명이 AI 사용을 인정했다.</li>
+<li>담당 교수는 시험 범위에 없던 어려운 문제를 내서 AI를 사용한 학생을 가려내려 했는데, 특정 문제를 풀었다는 이유만으로 부정행위 의심이 타당하냐는 논란이 벌어졌다.</li>
+<li>나머지 학생들에 대한 소명 절차와 추가 구술 시험도 진행됐으며, AI 작성 여부를 판별하는 프로그램도 등장했지만 미국 메릴랜드대 교수가 자신이 직접 쓴 글을 넣었을 때 59%로 AI 판정받는 등 완벽하지 않다는 한계가 드러났다.</li>
+</ul></section><section class="card s6" id="s2"><h2>아날로그 시험 부활: 블루북 답안지와 구술 시험</h2><ul>
+<li>미국 대학가에서는 첨단 기술 시대에 오히려 손으로 답을 적는 블루북 답안지 시험이 다시 주목받고 있으며, 버지니아대의 경우 올해 4월까지 1년간 블루북 판매량이 약 27% 증가했다.</li>
+<li>미국 코넬대 한 공학 수업에서는 학생이 과제를 서면 제출한 뒤 20분 동안 교수에게 직접 말로 설명하는 구술 시험을 진행하는데, AI가 작성한 완벽한 답안지라도 내용을 설명하지 못하면 제대로 배운 것으로 보기 어렵다는 판단에서다.</li>
+</ul></section><section class="card s6" id="s3"><h2>푸단대 실험: 학생이 문제 출제, AI가 풀고 AI가 틀릴수록 고득점</h2><ul>
+<li>중국 푸단대 데이터 마이닝 수업에서 교수는 학생 한 명당 열 문제씩 직접 문제를 만들게 했고, 그 문제를 딥씨크·미니맥스·클로드 세 AI 모델에게 풀게 하는 시험 방식을 도입했다.</li>
+<li>AI가 문제를 틀릴수록 학생 점수가 올라가는 방식으로, 학생 51명 중 50명이 적어도 하나의 AI 모델에서 오답을 끌어냈고 4명은 AI 모델 하나 이상이 열 문제를 모두 틀리게 하는 데 성공했다.</li>
+<li>클로드의 경우 열 문제 모두 틀리게 하는 데 성공한 학생이 없었는데, 이는 정답을 구하는 것을 넘어 어떤 문제를 만들어야 AI가 틀릴지 판단하는 능력까지 평가하는 방식이다.</li>
+</ul></section><section class="card s6" id="s4"><h2>시드니대의 이원화 평가 체계와 대학생 AI 활용 현황</h2><ul>
+<li>호주 시드니대학은 2025년부터 평가 체계를 두 가지로 구분했는데, 하나는 AI 사용 제한·통제로 학생 본인의 지식과 역량을 확인하는 평가이고 다른 하나는 AI를 활용해 실제 문제를 해결하는 능력을 확인하는 평가다.</li>
+<li>영국 조사에서 대학생 응답자의 94%는 평가 대상 과제에서 생성형 AI의 도움을 받는다고 답했고, AI 때문에 평가 방식이 크게 달라졌다는 응답도 65%에 달했다.</li>
+</ul></section><section class="card s6" id="s5"><h2>새 시험 방식의 과제와 AI 시대 평가의 방향</h2><ul>
+<li>학생 수백 명을 일일이 면접하는 데 많은 시간과 비용이 필요하고, AI 사용 허용 시험에서는 학생마다 이용할 수 있는 AI의 성능과 비용에 차이가 있다는 문제가 남는다.</li>
+<li>AI가 답을 내놓는 시대에도 그 답이 맞는지 판단하려면 기본 지식이 필요하며, AI 없이 스스로 생각할 수 있는 능력과 AI를 활용해 더 어려운 문제를 해결하는 능력 이 두 가지를 어떻게 평가할지가 새로운 과제로 떠오르고 있다.</li>
+</ul></section><section class="card s6" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>블루북</td><td>손으로 답을 적는 시험용 답안지로, AI 활용이 보편화되면서 미국 대학가에서 아날로그 시험 방식으로 재조명되고 있다.</td></tr><tr><td>구술 시험</td><td>교수 앞에서 말로 답하는 시험 방식으로, 코넬대 공학 수업에서는 서면 제출 후 20분간 직접 설명하는 형태로 진행된다.</td></tr><tr><td>딥씨크·미니맥스·클로드</td><td>푸단대 시험에서 학생이 출제한 문제를 풀도록 한 세 개의 AI 모델로, AI가 틀릴수록 학생 점수가 올라가는 방식에 활용됐다.</td></tr><tr><td>이원화 평가 체계</td><td>시드니대학이 2025년부터 도입한 방식으로, AI 사용 제한 평가와 AI 활용 능력 평가의 두 축을 병행하는 체계다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/16wTTbHF2Io" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>VIDEOMUG · 2026-12-26</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
