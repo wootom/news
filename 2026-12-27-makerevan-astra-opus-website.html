@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Astra는 이미지·영상, Opus는 기획·개발·게시에서 앞서 최종 3대 2를 기록했다."><title>같은 3D 스크롤 웹사이트 제작 비교에서 Claude Opus 5.6이 3대 2로 앞섰다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="ChatGPT vs Claude, 2027년에 하나만 결제한다면? 똑같은 일을 시켜 봤습니다"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;비교 대상은 ChatGPT의 Astra 6.3과 Claude의 Opus 5.6이며, 스쿼드 홍보용 3D 스크롤 웹사이트를 함께 만들도록 했다. 스쿼드는 AI 직원에게 카드뉴스·인스타툰·릴스 제작을 맡기는 앱이다.&quot;, &quot;Astra는 ‘내 첫 번째 AI 직원이 출근했다’를 콘셉트로 삼고, ‘사장님, 저 고용하세요’와 ‘오늘부터 같이 일할까요’ 같은 문구를 제안했다.&quot;, &quot;두 모델은 Higgsfield의 Nano Banana 3로 첫 화면 이미지 1장과 섹션 이미지 5장을 만들도록 했고, 둘 다 제작 전 6장에 4.5크레딧이 든다고 답했다.&quot;, &quot;마스코트의 30초 회전 영상은 카메라가 움직이지 않고 장면이 끊기지 않으며 정확히 한 바퀴 돌아야 했다. 두 모델 모두 Seedance 2.6을 사용했고, 회전 영상 480크레딧과 5초 반복 영상 5개 400크레딧을 합쳐 880크레딧으로 견적을 냈다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-27 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>같은 3D 스크롤 웹사이트 제작 비교에서 Claude Opus 5.6이 3대 2로 앞섰다</h1><p class="lead">Astra는 이미지·영상, Opus는 기획·개발·게시에서 앞서 최종 3대 2를 기록했다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>스쿼드 홍보 사이트로 두 AI의 작업 과정을 비교했다</h2><ul>
+<li>비교 대상은 ChatGPT의 Astra 6.3과 Claude의 Opus 5.6이며, 스쿼드 홍보용 3D 스크롤 웹사이트를 함께 만들도록 했다. 스쿼드는 AI 직원에게 카드뉴스·인스타툰·릴스 제작을 맡기는 앱이다.</li>
+<li>두 모델에 같은 자료와 프롬프트를 주고 생각하는 강도도 중간으로 맞췄다. 작업은 디자인 기획, 이미지, 영상, 웹사이트 개발, 게시의 5단계로 나눴다.</li>
+<li>두 AI가 직접 영상을 만들 수 없어 Higgsfield를 연결했다. 영상에서는 ChatGPT 플러그인이나 Claude 커넥터에서 Higgsfield를 추가하고 로그인하는 방법을 소개했다.</li>
+<li>영상에서 소개한 Higgsfield 크리스마스 플랜은 최대 70% 할인과 2만 크레딧을 제공한다고 설명했다. 처음 이용하는 사람에게는 월 30달러 Plus 또는 월 45달러 Ultra부터 권했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>기획은 마스코트의 하루를 이야기로 만든 Opus가 앞섰다</h2><ul>
+<li>Astra는 ‘내 첫 번째 AI 직원이 출근했다’를 콘셉트로 삼고, ‘사장님, 저 고용하세요’와 ‘오늘부터 같이 일할까요’ 같은 문구를 제안했다.</li>
+<li>Opus는 스쿼드 사이트를 먼저 읽고 마스코트 이미지에서 색을 추출했다. 마스코트가 한 바퀴 도는 것을 사장님의 하루로 해석해 아침에 지시를 받고 밤새 일한 뒤 결과물을 보여 주는 흐름을 기획했다.</li>
+<li>두 모델 모두 마스코트의 뒷모습 자료가 없다는 점을 짚었다. Opus는 시계가 작업에 하루 걸린다는 오해를 부를 수 있다며 숫자를 빼자고 제안했고, 이 라운드 승자는 Opus였다.</li>
+</ul></section><section class="card s6" id="s3"><h2>이미지 생성은 자동으로 이미지를 전달한 Astra가 앞섰다</h2><ul>
+<li>두 모델은 Higgsfield의 Nano Banana 3로 첫 화면 이미지 1장과 섹션 이미지 5장을 만들도록 했고, 둘 다 제작 전 6장에 4.5크레딧이 든다고 답했다.</li>
+<li>Astra는 채팅에 첨부된 마스코트 이미지를 Higgsfield로 옮겨 사용해 승인만 받았다. 섹션 이미지 5장도 오렌지 음료 광고처럼 하나의 이야기로 이어지게 했다.</li>
+<li>Opus는 첨부 이미지를 직접 옮기지 못해 사용자가 따로 업로드해야 했지만, 이미지 색과 기획서 색의 차이를 표로 보여 주고 어긋난 부분 3가지를 먼저 알렸다. 손이 덜 가고 이미지가 한 광고처럼 이어진 Astra가 승리했다.</li>
+</ul></section><section class="card s6" id="s4"><h2>회전 영상은 결과가 한 번에 나온 Astra가 앞섰다</h2><ul>
+<li>마스코트의 30초 회전 영상은 카메라가 움직이지 않고 장면이 끊기지 않으며 정확히 한 바퀴 돌아야 했다. 두 모델 모두 Seedance 2.6을 사용했고, 회전 영상 480크레딧과 5초 반복 영상 5개 400크레딧을 합쳐 880크레딧으로 견적을 냈다.</li>
+<li>두 모델 모두 앞·옆·뒷모습을 거쳐 다시 정면으로 돌아오는 영상을 만들었다. Astra는 9분 54초 만에 끝냈고, 반복 영상이 한 프레임 길게 나온 부분도 찾아 잘랐다.</li>
+<li>Opus의 첫 결과는 기획서와 달리 배경이 어두운 회색이었지만, 이를 먼저 발견해 마스코트만 분리하고 밝은 배경으로 바꿨다. 추가 크레딧은 들지 않았지만 시간이 두 배쯤 걸렸고, 회전 속도가 일정하지 않으며 고글 둘레에 옅은 테두리가 남는 점도 보고했다.</li>
+<li>한 번에 깨끗하게 완성되고 더 빨랐다는 이유로 이 라운드는 Astra가 이겼다.</li>
+</ul></section><section class="card s6" id="s5"><h2>개발은 느려도 스스로 점검한 Opus가 승리했다</h2><ul>
+<li>개발에는 Astra의 Codex와 Opus의 Claude Code를 사용했다. 회전 영상을 이미지 수백 장으로 나눠 스크롤에 맞춰 움직이게 하고, 브라우저에서 직접 테스트해 문제를 고치도록 했다.</li>
+<li>Astra는 10분 41초, Opus는 22분 28초가 걸렸다. Opus는 7가지 화면 크기에서 확인하고 문제를 스스로 찾아 수정했다.</li>
+<li>Astra는 처음에는 글자와 색이 더 눈에 띄었지만, 스크롤 도중 고글이 사라져 얼굴에 구멍이 생겼다. Opus 사이트에서는 고글이 유지됐고, 카드가 날아와 붙은 뒤 마스코트가 정면을 보면 검수 완료 도장이 찍혔다.</li>
+<li>글자 크기와 회전을 수정한 뒤에도 Astra의 구멍은 남았다. 사용자가 문제를 지적하자 Astra는 배경 제거 과정에서 하얀 고글 테두리까지 지운 것이 원인임을 찾아 2분 28초 만에 고쳤다.</li>
+<li>수정까지 더한 개발 시간은 Astra 약 16분, Opus 약 33분이었다. 그래도 사용자가 결과를 다시 검사하지 않아도 됐다는 점에서 개발 라운드는 Opus가 이겼다.</li>
+</ul></section><section class="card s6" id="s6"><h2>모바일 게시 결과는 Lighthouse 점수와 첫 화면 속도로 비교했다</h2><ul>
+<li>Higgsfield 웹사이트 빌더로 두 사이트를 같은 방식으로 게시하자 각각 접속 주소가 나왔다. Google Lighthouse로 모바일 속도를 다섯 번씩 측정하고 가운데 값을 비교했다.</li>
+<li>Astra는 93점, Opus는 97점이었고 첫 화면이 뜨기까지 각각 2초와 1.1초가 걸렸다. 처음 받는 용량은 Astra가 Opus의 절반에도 못 미쳤으며, 영상에서는 두 사이트 모두 충분히 빠르다고 평가했다.</li>
+</ul></section><section class="card s6" id="s7"><h2>전체 결과는 Opus 3승, Astra 2승으로 집계됐다</h2><ul>
+<li>이미지와 회전 영상은 Astra가, 기획·개발·게시는 Opus가 이겨 최종 점수는 Opus가 3대 2로 앞섰다. Higgsfield 크레딧은 모델마다 884.5씩, 합계 1,769크레딧을 썼고 대부분은 영상 제작에 사용됐다.</li>
+<li>영상에서는 크리스마스 플랜의 2만 크레딧으로 이와 같은 웹사이트에 들어갈 이미지와 영상을 20번 넘게 만들 수 있다고 설명했다. 다만 한 가지 작업을 각 모델에 한 번씩 시킨 결과라 다시 하거나 다른 종류의 작업을 맡기면 순서가 달라질 수 있다고 덧붙였다.</li>
+</ul></section><section class="card s6" id="s8"><h2>직접 만들 때는 중간 회전 화면을 확인하도록 요청하라고 조언했다</h2><ul>
+<li>제작 순서는 마스코트나 제품 이미지로 기획서를 만든 뒤 섹션 이미지, 회전 영상, 개발을 맡기는 방식이다. 가능하면 마스코트의 옆모습과 뒷모습도 함께 제공하라고 했다.</li>
+<li>영상 제작은 비용이 큰 단계이므로 시작 전에 견적을 받으라고 권했다. 개발 프롬프트에는 회전 중간 화면을 직접 캡처해 확인하라는 문장을 넣으라고 했으며, 이 요청 뒤 Astra도 데스크톱과 모바일의 중간 화면을 확인했다.</li>
+</ul></section><section class="card s6" id="s9"><h2>사용자 개입 여부에 따라 추천 모델을 나눴다</h2><ul>
+<li>옆에서 결과를 확인하며 빠르게 여러 번 고칠 계획이라면 빠르고 지적을 받은 뒤 신속하게 수정하는 ChatGPT의 Astra 6.3을 추천했다.</li>
+<li>작업을 맡기고 결과만 받으려면 스스로 측정하고 부족한 점도 먼저 알리는 Claude의 Opus 5.6을 추천했다. 영상 제작자는 검사 시간의 부담을 이유로 하나만 고른다면 Opus 5.6을 선택했다.</li>
+</ul></section><section class="card s6" id="s10"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>MCP</td><td>영상에서 ChatGPT나 Claude가 Higgsfield 같은 외부 서비스를 채팅 안에서 직접 쓰도록 연결하는 방식이다.</td></tr><tr><td>Higgsfield</td><td>Nano Banana 3와 Seedance 2.6 같은 이미지·영상 모델을 한곳에서 사용하고 웹사이트 게시에도 활용한 서비스다.</td></tr><tr><td>Nano Banana 3</td><td>비교 작업에서 첫 화면 이미지와 섹션 이미지 제작에 사용한 Higgsfield의 이미지 모델이다.</td></tr><tr><td>Seedance 2.6</td><td>두 모델이 마스코트 회전 영상과 반복 영상을 만들 때 사용한 영상 모델이다.</td></tr><tr><td>Google Lighthouse</td><td>게시한 두 사이트의 모바일 속도를 다섯 번씩 측정하고 점수를 비교할 때 사용한 도구다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/tVqgBCIworQ" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-27</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

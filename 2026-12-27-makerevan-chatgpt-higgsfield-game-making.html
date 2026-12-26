@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GPT-6.3 Astra와 Higgsfield MCP로 61분 만에 애니메이션 게임 &#x27;칼퇴&#x27;를 완성한 전체 과정"><title>ChatGPT(GPT-6.3 Astra)와 Higgsfield MCP로 61분 만에 플레이 가능한 애니메이션 게임 &#x27;칼퇴&#x27;를 완성한 과정</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="ChatGPT로 애니메이션 게임을 만들면 어디까지 될까?"><meta name="youtube-source-channel" content="메이커 에반 | Maker Evan"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;메이커 에반은 ChatGPT 대화창 하나에서 그림과 코드를 직접 작성하지 않고, GPT-6.3 Astra가 기획·코드 작성·결과 검사를 맡고 Higgsfield가 이미지와 영상을 생성하는 방식으로 게임 &#x27;칼퇴&#x27;를 완성했다. 야근 괴물이 닿기 직전에 베고 6시에 집에 가면 이기는 9웨이브 게임이다.&quot;, &quot;첫 요청에서 아무것도 만들지 말라고 하고 기획을 먼저 확정했다. 정장 입은 직장인이 가운데 서 있고 야근 괴물이 양쪽에서 오는 구조로, 괴물 세 마리의 속도(서류뭉치 2.4초, 긴급메일 0.9초, 수정요청 용수철)와 보스 부장의 공격 이름(결재 반려, 잠깐 회의, 이것만 하고 가)을 Astra가 정리했다.&quot;, &quot;대기·베기·회전 베기·쓰러지기 등 14개 동작을 총 56장으로 그렸다. 초록 배경 위에 한 줄로 그리게 한 뒤 Astra가 코드로 배경을 지우고 1장씩 잘라 냈으며, 장마다 발 위치가 달라 캐릭터가 떨리는 문제를 방지하기 위해 발 위치를 통일했다.&quot;, &quot;예고편은 Kling 4.5로 제작하되, 1080p(37.5 크레딧) 대신 480p 초안(15 크레딧)으로 먼저 확인하는 전략을 썼다. 첫 초안은 Higgsfield 안전 필터에 걸려 생성이 멈췄고, 어느 장면 때문인지 알려주지 않아 크레딧만 15개 돌려받았다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>메이커 에반 | Maker Evan</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-27 · 메이커 에반 | Maker Evan</span><span class="chip">🎬 영상</span></div><h1>ChatGPT(GPT-6.3 Astra)와 Higgsfield MCP로 61분 만에 플레이 가능한 애니메이션 게임 &#x27;칼퇴&#x27;를 완성한 과정</h1><p class="lead">GPT-6.3 Astra와 Higgsfield MCP로 61분 만에 애니메이션 게임 &#x27;칼퇴&#x27;를 완성한 전체 과정</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>GPT-6.3 Astra와 Higgsfield MCP 연결로 만든 게임 &#x27;칼퇴&#x27;</h2><ul>
+<li>메이커 에반은 ChatGPT 대화창 하나에서 그림과 코드를 직접 작성하지 않고, GPT-6.3 Astra가 기획·코드 작성·결과 검사를 맡고 Higgsfield가 이미지와 영상을 생성하는 방식으로 게임 &#x27;칼퇴&#x27;를 완성했다. 야근 괴물이 닿기 직전에 베고 6시에 집에 가면 이기는 9웨이브 게임이다.</li>
+<li>GPT-6.3 Astra는 12월 11일 OpenAI가 공개한 모델로, 글쓰기뿐 아니라 기획·코드 작성·생성된 그림과 영상을 직접 검사하는 멀티태스크 능력을 갖추고 ChatGPT에서 선택할 수 있다. Higgsfield와의 연동은 MCP로 이루어지며, 연결하면 Astra가 Higgsfield의 도구들을 직접 실행한다.</li>
+<li>Higgsfield는 여러 회사의 이미지·영상 모델을 한곳에서 쓰는 서비스로, 이번 작업에서 Anime Studio(캐릭터·배경·그림체 프로젝트 관리), Kling 4.5(참고 이미지 10장까지 넣고 3~45초 영상 생성), Nano Banana 3(동작 그림 생성) 세 가지를 사용했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>게임 기획과 캐릭터·배경 시트 생성 과정</h2><ul>
+<li>첫 요청에서 아무것도 만들지 말라고 하고 기획을 먼저 확정했다. 정장 입은 직장인이 가운데 서 있고 야근 괴물이 양쪽에서 오는 구조로, 괴물 세 마리의 속도(서류뭉치 2.4초, 긴급메일 0.9초, 수정요청 용수철)와 보스 부장의 공격 이름(결재 반려, 잠깐 회의, 이것만 하고 가)을 Astra가 정리했다.</li>
+<li>스타일은 후보 네 개 중 굵은 외곽선에 색을 평평하게 칠한 2D 액션으로 선택했다. 게임 화면에서 캐릭터가 작게 나오기 때문에 멀리서도 구분되는 그림이 필요했기 때문이다.</li>
+<li>캐릭터 다섯과 배경 셋의 시트를 Nano Banana 3로 그렸고, 1장에 1.75 크레딧 총 14 크레딧이 들었다. 시트에는 앞모습·뒷모습·얼굴이 함께 들어간다. Astra가 게임 크기로 줄여 검은 윤곽만 남긴 채 다섯 캐릭터의 구분 여부를 검사했고, 노란 수정요청이 이모티콘처럼 보이는 문제를 발견해 머리를 메모지가 겹겹이 붙은 공으로 수정했다.</li>
+</ul></section><section class="card s6" id="s3"><h2>동작 스프라이트 56장 생성과 품질 검증</h2><ul>
+<li>대기·베기·회전 베기·쓰러지기 등 14개 동작을 총 56장으로 그렸다. 초록 배경 위에 한 줄로 그리게 한 뒤 Astra가 코드로 배경을 지우고 1장씩 잘라 냈으며, 장마다 발 위치가 달라 캐릭터가 떨리는 문제를 방지하기 위해 발 위치를 통일했다.</li>
+<li>부장의 달리기 동작은 첫 자세와 마지막 자세가 동일하게 나오는 문제, 주인공이 베는 도중 정면을 보는 문제, 손목에 없던 빨간 끈이 추가된 문제 등이 발견되어 다시 그렸다. 초기 14.75 크레딧에 재작업 7 크레딧이 추가 들었다.</li>
+<li>모든 동작을 한 화면에 틀어 놓고 방향과 발 위치를 최종 확인하는 검수 과정을 거쳤다.</li>
+</ul></section><section class="card s6" id="s4"><h2>Kling 4.5로 15초 예고편 제작과 안전 필터 대응</h2><ul>
+<li>예고편은 Kling 4.5로 제작하되, 1080p(37.5 크레딧) 대신 480p 초안(15 크레딧)으로 먼저 확인하는 전략을 썼다. 첫 초안은 Higgsfield 안전 필터에 걸려 생성이 멈췄고, 어느 장면 때문인지 알려주지 않아 크레딧만 15개 돌려받았다.</li>
+<li>주인공이 칼을 휘둘러 부장을 쓰러뜨리는 장면이 원인일 것으로 짐작하고, Astra의 제안대로 부장을 베지 않고 주인공이 돌면서 일으킨 바람에 엉덩방아를 찧는 코믹한 액션으로 바꿔 통과시켰다.</li>
+<li>초안에서 구간별 별점을 매기게 한 결과 11~13초(별 3개)가 가장 낮았다. 최종본 단계에서 한 장면만 바꿀 수 없어 Astra가 코드로 2초를 직접 움직여 끼워 넣었지만 관절 인형처럼 어색하게 나와 버렸고, Kling 4.5로 5초짜리 장면을 새로 만들어 필요한 2초만 사용했다. 바닥 색·조명·넘어지는 순서까지 명시했다.</li>
+</ul></section><section class="card s6" id="s5"><h2>게임 코드 작성·배포와 버그 수정</h2><ul>
+<li>예고편을 만드는 동안 Astra가 게임 코드를 짰다. 배경 배치, 스프라이트 얹기, 규칙 붙이기를 처리했으며, 괴물이 닿기 0.1초 전 베면 정시 판정과 1.5배 점수, 맞는 순간 0.08초 화면 정지·흔들림, 퇴근 게이지 만충 시 회전 베기(흑백 번쩍임과 붓글씨 &#x27;칼퇴&#x27; 표시) 같은 판정 로직을 구현했다.</li>
+<li>배경 음악은 Higgsfield에서 새로 생성하고, 효과음 6개는 Higgsfield 내 Epidemic Sound에서 골랐다. 배포도 같은 대화창에서 Astra가 Higgsfield에 게임을 올려 바로 열리는 주소를 제공했다.</li>
+<li>배포 전 봇에게 9웨이브 전체를 플레이시켜 206,464점을 기록하며 버그를 발견했다. 부장 느낌표 시간과 반격 시간의 불일치, 휴대폰 세로 화면에서 캐릭터가 너무 작은 문제를 수정했다. 다만 봇은 첫 화면을 보지 못해 배지가 건너뛰기 버튼을 가리는 문제와 초보자가 타이밍을 모르는 문제를 놓쳤고, 이를 사람이 직접 접속해 확인한 뒤 수정했다.</li>
+</ul></section><section class="card s6" id="s6"><h2>크레딧 사용 내역과 한계점</h2><ul>
+<li>전체 크레딧 사용량은 캐릭터·배경 14, 동작 그림 21.75, 예고편(초안·최종본·재제작 포함) 70, 음악·표지 4.5로 총 110.25 크레딧이다. Astra가 작업한 시간은 약 1시간이며, 한 달 270 크레딧을 주는 Starter 요금제로도 제작이 가능하다.</li>
+<li>한계점으로 캐릭터 시트를 넣어도 칼에 달린 끈 모양이 장마다 달라지는 일관성 문제, 안전 필터에 걸려도 이유를 알 수 없어 직접 짐작해야 하는 점, 전체 플레이 5분 미만으로 큰 게임이 아닌 점이 꼽혔다. 그럴듯한 장면은 빨리 나오지만 이상한 부분을 찾아내는 데 시간이 더 걸리며, 이 검수는 아직 사람이 해야 한다고 밝혔다.</li>
+</ul></section><section class="card s12" id="s7"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>GPT-6.3 Astra</td><td>2024년 12월 11일 OpenAI가 공개한 모델로, 글쓰기뿐 아니라 기획·코드 작성·생성된 그림과 영상을 직접 검사하는 멀티태스크 능력을 ChatGPT에서 제공하는 모델</td></tr><tr><td>Higgsfield</td><td>여러 회사의 이미지 모델과 영상 모델을 한곳에서 쓸 수 있는 서비스로, Anime Studio·Kling 4.5·Nano Banana 3 등을 포함하며 MCP로 ChatGPT와 연동 가능</td></tr><tr><td>MCP</td><td>ChatGPT와 Higgsfield를 잇는 연결 방식으로, 연결하면 Astra가 Higgsfield의 도구들을 직접 실행함</td></tr><tr><td>Kling 4.5</td><td>Higgsfield에서 제공하는 영상 모델로, 참고 이미지를 최대 10장 넣고 한 번에 3초에서 45초까지 영상을 생성할 수 있음</td></tr><tr><td>Anime Studio</td><td>Higgsfield의 도구로, 캐릭터·배경·그림체를 프로젝트 하나에 모아 두고 그걸로 장면을 만드는 기능</td></tr><tr><td>칼퇴</td><td>야근 괴물이 닿기 직전에 베고 6시에 집에 가면 이기는 9웨이브 애니메이션 게임으로, ChatGPT와 Higgsfield로 61분 만에 제작됨</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5iUht4jdEuE" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>메이커 에반 | Maker Evan · 2026-12-27</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
