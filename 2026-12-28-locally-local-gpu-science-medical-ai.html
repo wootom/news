@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="개인 GPU 한 장으로 의료 분할·신약 예측·동물 추적·신소재 계산·물리 시뮬레이션·기상 예보 등 과학·의료 AI 6대 분야 실행 총정리"><title>개인 GPU 한 장으로 의료 분할·신약 예측·동물 추적·신소재 계산·물리 시뮬레이션·기상 예보 등 과학·의료 AI 6대 분야를 실행하는 방법 정리</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="내 PC로 돌리는 과학·의료 AI 6대 분야 총정리"><meta name="youtube-source-channel" content="로컬리 - locally"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;8GB~12GB 보급형 GPU로 CT 3D 장기 분할, 세포·동물 추적, 풍동 시뮬레이션, 열흘치 기상 예보까지 가능하며, 24GB 카드면 신약 결합 예측·중형 의료 AI·신소재 원자 계산까지 한 장에서 실행 가능.&quot;, &quot;바젤 대학 병원의 토탈 세그멘테이터는 CT에서 117개, MRI에서 50개 장기·뼈·근육·혈관을 3D로 자동 분할하고, CT만으로 키·몸무게·나이·성별 같은 신체 정보를 추정하며 빠른 모드는 34초 만에 처리되고 8GB~12GB 보급형 GPU로 충분.&quot;, &quot;오픈신약 모델 볼츠 2는 24GB 카드 한 장에 올라가며, 단백질 서열과 약물 후보만 넣으면 단일 단백질 기준 평균 6초 만에 3D 접힘을 그리고 결합 친화도까지 뽑아 수천 개 후보를 빠르게 걸러내는 데 쓰임.&quot;, &quot;딥랩컷 3(DeepLabCut 3)과 슈퍼 애니멀은 일반 MP4 영상에 함수 한 줄만 넣으면 수동 라벨링 없이 치타·개·말·실험쥐 등 45종 넘는 동물의 관절을 자동 추적하여 보행과 행동 수치를 뽑아냄.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>로컬리 - locally</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-28 · 로컬리 - locally</span><span class="chip">🎬 영상</span></div><h1>개인 GPU 한 장으로 의료 분할·신약 예측·동물 추적·신소재 계산·물리 시뮬레이션·기상 예보 등 과학·의료 AI 6대 분야를 실행하는 방법 정리</h1><p class="lead">개인 GPU 한 장으로 의료 분할·신약 예측·동물 추적·신소재 계산·물리 시뮬레이션·기상 예보 등 과학·의료 AI 6대 분야 실행 총정리</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>GPU 사양별 가능 범위와 개인 연구 환경 개요</h2><ul>
+<li>8GB~12GB 보급형 GPU로 CT 3D 장기 분할, 세포·동물 추적, 풍동 시뮬레이션, 열흘치 기상 예보까지 가능하며, 24GB 카드면 신약 결합 예측·중형 의료 AI·신소재 원자 계산까지 한 장에서 실행 가능.</li>
+<li>대학 연구실이나 병원에 가지 않아도 GPU와 공개된 연구 AI만 있으면 집에서도 개인 소규모 연구와 실험을 충분히 해볼 수 있으며, 환자 개인정보와 신약 기밀 보호를 위해 병원·연구소가 인터넷이 꺼진 로컬 GPU를 사용하는 추세.</li>
+</ul></section><section class="card s6" id="s2"><h2>의료 실무: CT·MRI 장기 분할과 임상 AI 판독</h2><ul>
+<li>바젤 대학 병원의 토탈 세그멘테이터는 CT에서 117개, MRI에서 50개 장기·뼈·근육·혈관을 3D로 자동 분할하고, CT만으로 키·몸무게·나이·성별 같은 신체 정보를 추정하며 빠른 모드는 34초 만에 처리되고 8GB~12GB 보급형 GPU로 충분.</li>
+<li>독일 암 연구센터의 NN Interactive V2.0은 3D CT나 MRI 위에 점이나 선만 찍으면 특정 종양·병변을 입체 모양으로 실시간 분리하며, 기존 3D Slicer 같은 의료 뷰어에 바로 붙어 10GB GPU에서 가볍게 실행 가능.</li>
+<li>구글 MedSAM 2는 인터넷이 끊긴 병원 내부망에서 수만 자 의무 기록과 엑스레이·CT·피부·안과 사진을 함께 판독하고 병원 지침에서 근거 출처까지 달아 요약하며, 경량 모델은 일반 PC에서, 26B 모델도 24GB 카드 한 장이면 실행 가능.</li>
+<li>루닛 러닝 유닛 2.0은 한국 의학 시험 약 90%를 기록했고 응급실 중증도 1~5단계 분류와 약물 부작용 인과성, 건강보험 급여 기준까지 학습했으며, 서울대병원 할인(할리)은 한국 의사국시 76.78%를 기록하고 8GB~12GB 보급형에서 임상 문답과 문서 보조가 가능.</li>
+<li>LG X41 패스 2.0은 암 조직 슬라이드 사진만으로 유전자 변이와 바이오마커를 예측하는 모델로 공개되었다.</li>
+</ul></section><section class="card s6" id="s3"><h2>신약·바이오 연구: 단백질 접힘과 세포 추적</h2><ul>
+<li>오픈신약 모델 볼츠 2는 24GB 카드 한 장에 올라가며, 단백질 서열과 약물 후보만 넣으면 단일 단백질 기준 평균 6초 만에 3D 접힘을 그리고 결합 친화도까지 뽑아 수천 개 후보를 빠르게 걸러내는 데 쓰임.</li>
+<li>셀포즈(Cellpose) Sem은 월 25만 건 이상 받는 현미경 분석 대세 모델로, 초점이 흐릿하거나 겹친 현미경 사진에서 세포 수천 개를 색깔별로 자동 분리하고 개수를 세며 8GB~12GB 보급형 카드로 충분.</li>
+<li>볼트젠은 표적에 딱 달라붙는 새 단백질을 설계하고, 에보2(Evo2)는 DNA 서열을 분석·생성하는 신모델로 개인 GPU에서 영역을 넓히는 중.</li>
+</ul></section><section class="card s6" id="s4"><h2>카메라 영상 기반 동물 행동 분석</h2><ul>
+<li>딥랩컷 3(DeepLabCut 3)과 슈퍼 애니멀은 일반 MP4 영상에 함수 한 줄만 넣으면 수동 라벨링 없이 치타·개·말·실험쥐 등 45종 넘는 동물의 관절을 자동 추적하여 보행과 행동 수치를 뽑아냄.</li>
+<li>젖소 418마리의 다리 움직임을 93.8% 정확도로 포착했고 반력견 보행 분석과 인간 재활 연구에도 활용되며, 8GB 보급형과 맥 메탈로 충분하고 여러 발이 동시 추적되는 SLIP 1.6도 함께 사용.</li>
+</ul></section><section class="card s6" id="s5"><h2>신소재·화학: AI 원자 계산과 신소재 생성</h2><ul>
+<li>메이스 오브 V3(MACE-OFF V3)·서울대 세븐넷(SevenNet) 같은 AI 원자 모델을 쓰면 온도별 원자 진동과 물질 안정성을 분자 동역학으로 계산하며, 2026년 10월 512원자 벤치마크에서 24GB 카드가 H100의 60~90% 속도를 달성했고 서울대 세븐넷 나노는 초당 23.4스텝으로 가장 빨랐음.</li>
+<li>마이크로소프트 메터젠(MatterGen)은 원하는 자성·전기 특성을 조건으로 주면 흩어진 원자들이 새 결정 구조로 맞춰지며 후보 물질을 직접 만드는데, 카이스트 물리학과 팀이 이 모델로 차세대 자성체 후보 여덟 종을 찾아냄.</li>
+</ul></section><section class="card s6" id="s6"><h2>물리 유체·로봇 시뮬레이션</h2><ul>
+<li>제네시스 월드(JeWorld)는 로봇팔 조작·튀기는 액체·출렁이는 연체 물리를 한 공간에서 초고속으로 돌려 로봇 학습 환경을 만들며 NVIDIA뿐 아니라 AMD와 맥탈까지 지원.</li>
+<li>무료 공개된 플루이드 X3D(FluidX3D)는 전 제조사 단일 GPU에서 1GB당 약 1900만 셀을 계산하여 자동차·비행기 주변 공기 흐름과 소용돌이를 실시간 3D 풍동 실험으로 보여줌.</li>
+<li>폴리매식 AI의 월러스(Wallace)는 5GB급 모델 크기로 유체 난류부터 거대한 별의 대기 대류까지 19가지 물리 현상을 다음 장면으로 예측.</li>
+</ul></section><section class="card s6" id="s7"><h2>기상 예보와 위성 분석</h2><ul>
+<li>2026년 12월 기준 16기ガ바이트 실책에서 포캐스트에 쓴 포캐스트 웨더(ForeCast Weather)는 4초 만에 열흘치 전지구 기온·바람 예보를 끝냄.</li>
+<li>마이크로소프트 오로라 1.5(Aurora 1.5)는 태풍 경로·이산화질소 같은 대기 오염·바다 파도까지 예측하며 61초 만에 실행되고 오차는 1.4% 이내.</li>
+<li>프리트비 2.0(PreTibi 2.0)은 위성 사진에서 작물 종류·산태·산불피해 지역을 자동으로 지도에 표시해주며 16GB 카드에서 가능.</li>
+</ul></section><section class="card s6" id="s8"><h2>대형 모델·서버급 GPU의 한계와 사양 비교</h2><ul>
+<li>의료에서 MedSAM 2 원본은 80GB 이상 권장, 루닛 에러는 GPU 내장 환경, 정리 모델 프로브 기가패스는 80GB 서버 카드 필요. 바이오에서 알파폴드 3·오픈폴드 3은 40~80GB 장비 기준, 에보2 40B는 H100 여러 장 필요.</li>
+<li>신소재에서 세븐넷 옴니 1만 원자 계산은 H100 94GB를 쓰고 메이스 32,000원자 시뮬레이션에는 GPU 64장이 동원됨. 물리에서 플루이드 X3D 정밀 F1 풍동 100억 셀 계산은 64GB GPU 여덟 장(총 512GB 메모리)이 필요.</li>
+<li>기상 앙상블 모델 젠캐스트(GenCast)는 GPU 메모리 60GB에 시스템 램 300GB가 필요하고, 웨더넥스트 2·코어디프는 H100 80GB 기준. 직접 모델 학습은 메터젠 A100 8장, 월러스 H100 96장이 필요.</li>
+<li>8~12GB 보급형은 CT 3D 분할·세포·동물 추적·풍동 유체·기상 예보가 가능하고, 16~24GB면 MedSAM 2 양자화·볼츠 2·오로라 1.5·위성 분석까지 한 대로 처리. 대규모 단백질 복합체·초고해상도 풍동·직접 모델 학습은 서버급 40~80GB 이상 장비의 영역.</li>
+</ul></section><section class="card s12" id="s9"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>토탈 세그멘테이터</td><td>바젤 대학 병원이 만든 TotalSegmentator로, CT·MRI에서 117~50개 장기·뼈·근육·혈관을 3D로 자동 분할하는 의료 AI 모델</td></tr><tr><td>볼츠 2</td><td>오픈신약 모델 Boltz2로, 단백질 서열과 약물 후보를 넣어 평균 6초 만에 3D 접힘 구조와 결합 친화도를 예측하는 24GB GPU 호환 모델</td></tr><tr><td>메이스 오브 V3</td><td>MACE-OFF V3으로, AI 원자 간 상호작용을 분자 동역학 기반으로 계산하여 물질 안정성과 원자 진동을 분석하는 신소재 모델</td></tr><tr><td>메터젠</td><td>마이크로소프트 MatterGen으로, 원하는 자성·전기 특성 조건을 주면 새 결정 구조의 후보 물질을 직접 생성하는 모델</td></tr><tr><td>플루이드 X3D</td><td>FluidX3D로, 단일 GPU에서 1GB당 약 1900만 셀을 계산하여 실시간 3D 풍동 시뮬레이션을 수행하는 물리 유체 솔버</td></tr><tr><td>오로라 1.5</td><td>마이크로소프트 Aurora 1.5로, 태풍 경로·대기 오염·바다 파도까지 61초 만에 예측하는 기상 AI 모델</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/-FVzHWH8T5Y" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>로컬리 - locally · 2026-12-28</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
