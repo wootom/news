@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="트리나 AX로 팀 스킬 공유·권한 관리·크롬 확장을 구현한 남대현 대표 사례"><title>트리나 대표 남대현이 팀 단위 AI 활용을 위한 스킬 공유·권한 관리·브라우저 확장 구조를 소개했다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="팀장이 만든 클로드 코드 스킬, 이제 신입도 첫날부터 같이 씁니다 (트리나 남대현 대표님)"><meta name="youtube-source-channel" content="빌더 조쉬 Builder Josh"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;팀장이 미리 만들어 둔 스킬(제한서 스킬, 카드 뉴스 등)을 플랫폼에 등록하면 신입이 첫날부터 팀 분위기에 맞춰 바로 사용할 수 있다.&quot;, &quot;클로드 코드에 원래 주어지는 툴들을 차단하고, 트리나가 AI가 대신 사용할 수 있는 툴을 제공하여 하나의 레이어를 더하는 방식을 취한다.&quot;, &quot;AI를 팀 내부에서 쓸 때 가장 중요한 것은 권한 구조이며, 거버넌스를 위해 온톨로지의 노드에 권한을 거는 방식을 많이 사용한다고 한다.&quot;, &quot;광고 대행 업체에서 60~70장 수준의 작업물이 7일 걸리던 것이 트리나 AX 도입 후 하루 정도로 줄어든 것으로 파악된다.&quot;]"></head><body class="cat-tech"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>빌더 조쉬 Builder Josh</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-29 · 빌더 조쉬 Builder Josh</span><span class="chip">🎬 영상</span></div><h1>트리나 대표 남대현이 팀 단위 AI 활용을 위한 스킬 공유·권한 관리·브라우저 확장 구조를 소개했다</h1><p class="lead">트리나 AX로 팀 스킬 공유·권한 관리·크롬 확장을 구현한 남대현 대표 사례</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">분석 범위: 원문 전체 23,505자 · 4개 구간. 원문 대조한 핵심 인용 24개를 바탕으로 요약했습니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>트리나 AX의 팀 스킬 공유와 신규 입사자 즉시 활용</h2><ul>
+<li>팀장이 미리 만들어 둔 스킬(제한서 스킬, 카드 뉴스 등)을 플랫폼에 등록하면 신입이 첫날부터 팀 분<span class="dn">위기</span>에 맞춰 바로 사용할 수 있다.</li>
+<li>잘 쓰는 사람의 스킬이나 파일들을 모든 팀원에게 간단히 공유할 수 있는 플랫폼을 구축 중이며, 하나의 컴퓨터에 회사 파일과 스킬을 모아 두고 동일한 프롬프트로 동일한 결과물을 낼 수 있는 구조를 지향한다.</li>
+<li>기존에는 팀 전체가 스킬을 공유해도 업데이트가 다른 사람에게 전파되지 않아 레거시가 되는 문제가 있었으나, 트리나 AX에서 이를 해결하고자 했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>클로드 코드 툴 차단과 트리나 자체 툴 레이어 제공</h2><ul>
+<li>클로드 코드에 원래 주어지는 툴들을 차단하고, 트리나가 AI가 대신 사용할 수 있는 툴을 제공하여 하나의 레이어를 더하는 방식을 취한다.</li>
+<li>이 구조를 통해 권한 제한된 폴더(경영 폴더 등)에 따라 팀장·관리자만 열람 가능한 파일과 일반 직원이 열람 가능한 파일이 구분되며, 권한 없는 파일은 &#x27;권한이 없다&#x27;는 메시지로 처리된다.</li>
+</ul></section><section class="card s6" id="s3"><h2>권한 구조와 거버넌스, 스킬 버전 관리</h2><ul>
+<li>AI를 팀 내부에서 쓸 때 가장 중요한 것은 권한 구조이며, 거버넌스를 위해 온톨로지의 노드에 권한을 거는 방식을 많이 사용한다고 한다.</li>
+<li>트리나에서는 구글 드라이브 연동 등을 통해 권한을 관리하며, 팀 스킬의 MD 파일에 카드 뉴스 만드는 법 등이 기록되어 있다.</li>
+<li>스킬 수정은 관리자가 제안서를 보고 승인한 후 버전으로 관리하여 되돌리기도 가능하며, 아무나 수정할 수 없는 제한적 수정 체계를 운영한다.</li>
+</ul></section><section class="card s6" id="s4"><h2>광고 대행 업체 사례와 공유 세션의 학습 효과</h2><ul>
+<li>광고 대행 업체에서 60~70장 수준의 작업물이 7일 걸리던 것이 트리나 AX 도입 후 하루 정도로 줄어든 것으로 파악된다.</li>
+<li>공유 세션功能이 큰 도움이 되었는데, 다른 사람들이 실제로 어떻게 AI를 쓰는지 볼 수 있어 팀 내 AI 잘 쓰는 사람들의 방식을 관찰하며 배우는 효과가 있었다.</li>
+<li>회사 소개서를 버전 1로 만든 뒤 특정 포트폴리오를 추가해 달라고 요청하고 PDF로 뽑는 과정이 간편하며, 세션을 여러 사람이 공유하면서 유지할 수 있다.</li>
+</ul></section><section class="card s6" id="s5"><h2>트리나 AX 크롬 확장 프로그램과 서버-브라우저 분리 구조</h2><ul>
+<li>트리나 AX 인 크롬을 만들어 웹 스토어에 이미 올려 두었으며, 비개발자도 별도 브라우저를 설치하지 않고 크롬 확장 프로그램으로 바로 추가할 수 있다.</li>
+<li>각자의 컴퓨터에서 브라우저가 돌고, 서버에 있는 클로드가 해당 브라우저를 조정하는 구조이므로 권한 걱정 없이 서버 쪽에서 더 라이트하게 동작한다.</li>
+</ul></section><section class="card s6" id="s6"><h2>여행사 ERP 연동 사례와 트리나 AI 도입 공통점</h2><ul>
+<li>올해 초 AX를 시작하여 여행사 ERP에 AI를 도입했고, 견적서 자동 생성 및 견적서 기반 동영상 제작 등을 진행했다.</li>
+<li>Q&amp;A를 문서 형태로 정리해 두면 트리나가 해당 문서를 찾아 결정을 내리는 방식으로, 가이드에서 오는 문의의 약 80%를 처리하고 있다.</li>
+<li>다른 회사에 트리나 AI를 적용할 때 공통적으로 ERP를 트리나가 업데이트할 수 있도록 연결하는 것과 커넥터 세팅이 초반에 중요하며, 파일·스킬을 미리 넣어 두면 직원들이 인볼빙 코딩 시 효용감을 느낄 수 있다고 조언했다.</li>
+<li>회사 파일 올리는 것을 불안해하는 고객을 위해 오픈 소스로 공개하여 투명성과 신뢰성을 확보했다.</li>
+</ul></section><section class="card s6" id="s7"><h2>사람이 병목이라는 인식과 디자인 시스템 스킬 활용</h2><ul>
+<li>AI끼리 결정을 내리고 알려주는 것은 매우 빠르지만, 사람이 병목이 되는 경우가 많다는 인식을 갖고 있다.</li>
+<li>디자인 시스템 스킬을 가장 많이 사용하는데, 클로드 코드나 코덱스에 UI 디자인을 맡기면 AI 슬롭 같은 느낌이 많이 나오기 때문에 자체 디자인 스킬로 보완하고 있다.</li>
+</ul></section><section class="card s6" id="s8"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>트리나 AX</td><td>팀 단위 AI 활용을 위해 스킬 공유, 권한 관리, 파일 관리 등을 제공하는 플랫폼으로, 크롬 확장 프로그램 형태로도 제공된다.</td></tr><tr><td>클로드 코드 스킬</td><td>팀장이 미리 만들어 둔 작업 템플릿으로, 카드 뉴스·제한서 작성 등이 포함되며 MD 파일에 기능 설명이 기록된다.</td></tr><tr><td>공유 세션</td><td>여러 팀원이 같은 AI 세션을 공유하면서 작업 내용을 관찰하고 유지보수할 수 있는 트리나 AX의 기능이다.</td></tr><tr><td>온톨로지</td><td>팀 AI 거버넌스를 위해 노드 단위로 권한을 설정하는 데 사용되는 구조 개념이다.</td></tr><tr><td>디자인 시스템 스킬</td><td>AI가 UI 디자인을 맡을 때 발생하는 AI 슬롭 문제를 보완하기 위해 트리나에서 자체 제작하여 가장 많이 사용하는 스킬 유형이다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/k1jc3gSzudM" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>빌더 조쉬 Builder Josh · 2026-12-29</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>

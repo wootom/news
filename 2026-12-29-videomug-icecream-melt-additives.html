@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="유화제·안정제·유지방·오버런에 따라 아이스크림의 녹는 속도와 식감이 달라지는 이유"><title>유화제·안정제·유지방 함량·오버런에 따라 아이스크림의 녹는 속도와 식감이 달라지는 이유를 실험으로 짚었다</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* AI Daily · daylight neutral */
+  --canvas:#EEF2F6;--canvas-top:#EAF1F8;--bg:#FFFFFF;--surface:#F7F9FB;--box-bg:#F7F9FB;
+  --text:#16202B;--ink-700:#3F4A56;--muted:#76818E;--border:#E7ECF1;
+  /* 카테고리 식별색(기본=공학·테크). body.cat-*에서 재정의 */
+  --accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54;
+  /* 시맨틱(카테고리 무관 고정) */
+  --up:#12A150;--dn:#E5484D;--fill:#3F4A56;
+}
+body.cat-tech{--accent:#0E9E7E;--accent-d:#0B7A60;--accent-light:#E3F6F0;--accent-ink:#0B6B54}
+body.cat-econ{--accent:#2E6BF0;--accent-d:#1F50C4;--accent-light:#E7EFFE;--accent-ink:#1B47AE}
+body.cat-hub{--accent:#6A4BE0;--accent-d:#5236C2;--accent-light:#EEEAFD;--accent-ink:#4A30B0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  color:var(--text);background:linear-gradient(180deg,var(--canvas-top),var(--canvas) 280px);
+  background-color:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+@media (max-width:768px){.page{padding:14px 10px 40px}}
+
+/* ─ Header (카테고리 accent 그라데이션 = 그 글의 주제색) ─ */
+.hdr{
+  background:linear-gradient(135deg,var(--accent-d),var(--accent));color:#fff;
+  border-radius:16px;padding:32px 36px 26px;margin-bottom:16px;
+}
+.hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
+.hdr-meta .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 11px;border-radius:999px;color:#fff}
+.hdr-meta .chip.brand{background:#fff;color:var(--accent-ink);border-color:#fff}
+.hdr-meta .chip.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hdr-meta .ey{color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.hdr h1{font-size:32px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hdr .lead{font-size:16px;line-height:1.6;color:rgba(255,255,255,.94);max-width:920px;word-break:keep-all}
+@media (max-width:640px){
+  .hdr{padding:22px 20px 18px}
+  .hdr h1{font-size:24px;margin:12px 0 8px}
+  .hdr .lead{font-size:14.5px}
+}
+
+/* ─ Video (영상 재생) ─ */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cta{margin-bottom:16px}
+.play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+.play-btn:hover{background:var(--accent-d)}
+
+/* ─ Grid ─ */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 1px 4px rgba(16,32,43,.05);
+}
+.card.s4{grid-column:span 4}
+.card.s6{grid-column:span 6}
+.card.s12{grid-column:span 12}
+@media (max-width:900px){
+  .card.s4,.card.s6{grid-column:span 12}
+}
+
+/* ─ Card header ─ */
+.card>h2{
+  font-size:16px;font-weight:800;color:var(--accent-ink);
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid var(--border);
+  word-break:keep-all
+}
+.card>h2::before{
+  content:"";width:5px;height:18px;background:var(--accent);border-radius:2px;flex:none
+}
+.card>h2 .seq{
+  font-size:11px;font-weight:800;color:#fff;background:var(--accent);
+  padding:3px 8px;border-radius:6px;letter-spacing:.04em
+}
+
+/* ─ Typography in card ─ */
+.card h3{font-size:14px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+.card p{font-size:14px;line-height:1.65;margin:5px 0;word-break:keep-all}
+.card ul,.card ol{margin:4px 0 4px 19px}
+.card li{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.card blockquote{
+  border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--box-bg);
+  border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;
+  color:var(--text);margin:7px 0
+}
+.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.card a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;word-break:break-all;overflow-wrap:anywhere}
+.card a:hover{color:var(--accent-d)}
+.card strong{color:var(--text)}
+
+/* ─ Tables (Deep 헤더 + 제브라) ─ */
+.tbl-wrap{
+  overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:6px 0
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{
+  background:var(--accent-d);color:#fff;padding:8px 11px;text-align:left;
+  font-weight:700;font-size:12.5px;letter-spacing:.02em;word-break:keep-all
+}
+td{
+  padding:7px 11px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.55;word-break:keep-all
+}
+td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--surface)}
+
+/* ─ Step flow (infographic) ─ */
+.steps{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.step{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px
+}
+.step .snum{
+  flex:none;width:32px;height:32px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center
+}
+.step .sbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.step .sbody b{font-size:14px;color:var(--text);line-height:1.4;word-break:keep-all}
+.step .sbody span{font-size:13px;color:var(--text);line-height:1.55;word-break:keep-all}
+
+/* ─ Colors / states ─ */
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--dn);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+
+/* ─ Infographic blocks (bars/kpi/donut/timeline) ─ */
+.ig-bars{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ig-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.igb-l{font-weight:700;color:var(--text);word-break:keep-all}
+.igb-track{height:15px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.igb-fill{display:block;height:100%;background:var(--accent)}
+.igb-v{font-weight:700;color:var(--text);white-space:nowrap}
+.ig-kpis{display:flex;flex-wrap:wrap;gap:11px;margin:8px 0}
+.ig-kpi{flex:1;min-width:124px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.igk-v{font-size:27px;font-weight:900;color:var(--accent-ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.igk-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.ig-donuts{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.ig-donut{display:flex;flex-direction:column;align-items:center;gap:6px}
+.igd-ring{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.igd-ring::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--bg)}
+.igd-num{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.igd-l{font-size:13px;color:var(--text);font-weight:600;text-align:center;max-width:108px;word-break:keep-all}
+.ig-timeline{display:flex;flex-direction:column;margin:8px 0 8px 5px;border-left:2px solid var(--border);padding-left:15px}
+.ig-tl{position:relative;padding:6px 0}
+.igt-dot{position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.igt-t{font-weight:800;color:var(--text);font-size:13.5px;margin-right:8px}
+.igt-x{font-size:13.5px;color:var(--text);line-height:1.55}
+.ig-raw{font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.6}
+
+/* ─ Footer ─ */
+.foot{
+  margin-top:22px;padding:14px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;background:#fff
+}
+.foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:middle}
+
+@media (max-width:640px){
+  .grid{gap:11px}
+  .card{padding:14px 15px;border-radius:12px}
+  .card>h2{font-size:15px}
+  .card p,.card li,.card h3{font-size:14.5px}
+  table{font-size:13px}
+  th{padding:7px 9px;font-size:12px}
+  td{padding:6px 9px}
+  td:first-child{white-space:normal}
+  .hdr-meta{font-size:11.5px;gap:7px}
+}
+@media print{
+  body{background:#fff}.page{padding:14px}
+  .card,.foot,.tbl-wrap,.video-wrap{break-inside:avoid}
+  .hdr{break-after:avoid}
+}
+</style><meta name="youtube-source-title" content="아이스크림 하나 먹을 때도 성분표 뜯어보는 이유 / 비디오머그"><meta name="youtube-source-channel" content="VIDEOMUG"><meta name="youtube-report-schema" content="story_topics_v2"><meta name="youtube-heading-numbering" content="none"><meta name="youtube-summary-bullets" content="[&quot;2024년 여름 미국 틱톡 계정에 올라온 &#x27;뜨거운 물을 계속 부어도 1분간 형태를 유지하는 아이스크림&#x27; 영상이 100만 조회수를 넘기며 화제가 됐고, 가짜 아이스크림 아니냐는 의문까지 나왔다. 2017년 호주에서는 26도 날씨에 나흘간 아이스크림 샌드가 형태 그대로 녹지 않아 뉴스에 소개된 바 있다.&quot;, &quot;아이스크림은 우유·크림·당류에 공기를 넣어 얼린 음식인데, 안의 물과 지방은 원래 잘 섞이지 않는다. 이 둘을 붙잡아 두는 물질이 유화제이며, 물을 붙잡아 걸쭉하게 만드는 안정제도 함께 들어간다.&quot;, &quot;벤슨의 퓨어 메이플 바닐라는 인공 유화제를 넣지 않고 첨가물을 최소화했으며, 안정제가 필요한 제품에는 식물 등에서 추출한 천연 원료를 사용한다. 퓨어 메이플 바닐라에는 안정제도 넣지 않았다.&quot;, &quot;퓨어 메이플 바닐라는 국산 원유와 유크림을 사용하며 유지방 함량이 17%로, 식품 공전상 아이스크림 유지방 최저 기준인 6%에 세 배 가까이 된다.&quot;]"></head><body class="cat-hub"><div class="page"><header class="hdr"><div class="hdr-meta"><span class="chip brand"><span class="dot"></span>VIDEOMUG</span><span class="ey">YOUTUBE SUMMARIES · 2026-12-29 · VIDEOMUG</span><span class="chip">🎬 영상</span></div><h1>유화제·안정제·유지방 함량·오버런에 따라 아이스크림의 녹는 속도와 식감이 달라지는 이유를 실험으로 짚었다</h1><p class="lead">유화제·안정제·유지방·오버런에 따라 아이스크림의 녹는 속도와 식감이 달라지는 이유</p><p class="report-scope" style="font-size:12px;line-height:1.7;opacity:.75">영상 발화자의 견해·경험을 원문에 근거해 정리한 요약입니다.</p></header><main class="grid"><section class="card s6" id="s1"><h2>틱톡 화제와 바닐라 아이스크림 녹는 속도 비교 실험</h2><ul>
+<li>2024년 여름 미국 틱톡 계정에 올라온 &#x27;뜨거운 물을 계속 부어도 1분간 형태를 유지하는 아이스크림&#x27; 영상이 100만 조회수를 넘기며 화제가 됐고, 가짜 아이스크림 아니냐는 의문까지 나왔다. 2017년 호주에서는 26도 날씨에 나흘간 아이스크림 샌드가 형태 그대로 녹지 않아 뉴스에 소개된 바 있다.</li>
+<li>브랜드가 다른 바닐라 아이스크림 A와 B를 나란히 두고 약 3시간 관찰한 결과, B는 20분이 지나면 아랫부분부터 녹아 흘러내리기 시작했고 1시간 15분이 넘으면 꼭대기까지 완전히 주저앉았다. A는 2시간이 넘어가도 가장자리만 녹고 중심부는 동그란 형태를 유지했다.</li>
+</ul></section><section class="card s6" id="s2"><h2>아이스크림의 유화제와 안정제 역할</h2><ul>
+<li>아이스크림은 우유·크림·당류에 공기를 넣어 얼린 음식인데, 안의 물과 지방은 원래 잘 섞이지 않는다. 이 둘을 붙잡아 두는 물질이 유화제이며, 물을 붙잡아 걸쭉하게 만드는 안정제도 함께 들어간다.</li>
+<li>안정제는 수분을 잡아 구조를 유지하므로 그 비율에 따라 아이스크림이 빨리 녹는지, 천천히 녹는지가 결정된다. 유화제와 안정제는 식약처가 정한 식품 첨가물 기준에 따라 허용된 것만 쓰도록 돼 있어 기준 안에서 섭취하면 크게 걱정할 필요가 없다고 소개됐다.</li>
+</ul></section><section class="card s6" id="s3"><h2>벤슨 퓨어 메이플 바닐라의 첨가물 최소화 전략</h2><ul>
+<li>벤슨의 퓨어 메이플 바닐라는 인공 유화제를 넣지 않고 첨가물을 최소화했으며, 안정제가 필요한 제품에는 식물 등에서 추출한 천연 원료를 사용한다. 퓨어 메이플 바닐라에는 안정제도 넣지 않았다.</li>
+<li>인공 유화제 대신 계란 노른자에 든 레시틴이 유화제 역할을 하는데, 레시틴은 한 분자 안에 물과 친한 부분과 기름과 친한 부분이 함께 있어 물과 지방을 고르게 섞어 준다. 벤슨은 일반 유화제의 용이함 대신 더 어려운 공정을 택했다고 밝혔다.</li>
+</ul></section><section class="card s6" id="s4"><h2>유지방 함량과 오버런이 식감에 미치는 영향</h2><ul>
+<li>퓨어 메이플 바닐라는 국산 원유와 유크림을 사용하며 유지방 함량이 17%로, 식품 공전상 아이스크림 유지방 최저 기준인 6%에 세 배 가까이 된다.</li>
+<li>아이스크림을 얼리면서 공기를 섞어 부피를 늘린 비율을 오버런이라 하는데, 벤슨은 원가 유리성을 위해 100%를 주지 않고 45% 수준으로 생산한다. 공기가 빠진 자리를 원료가 채우면서 아이스크림이 묵직하고 쫀득하게 느껴진다.</li>
+<li>급속 냉동을 마친 아이스크림은 로봇이 상자에 담아 냉동 창고로 옮기며, 원료 배합부터 포장까지 모두 공장 안에서 이루어진다. 소비자들은 진하고 꾸덕하며 고소한 풍미가 살아있는 맛을 공통으로 꼽았고, 다이어트 중에도 착한 성분이라서 먹어본다는 손님이 있었다.</li>
+</ul></section><section class="card s6" id="s5"><h2>건강 지능을 바탕으로 한 소비 패턴 변화</h2><ul>
+<li>성분표를 따져보고 아이스크림을 고르는 소비자의 바탕에는 건강 지능이 깔려 있으며, 건강이 특별한 관리의 대상에서 일상적 소비 기준으로 자리 잡고 있다. 커피 한 잔, 아이스크림 하나, 간식 하나를 고르는 순간에도 건강에 대한 사항을 고려한다는 흐름이다.</li>
+<li>무엇으로 붙잡고 어떤 비율로 섞고 공기를 얼마나 넣느냐에 따라 아이스크림의 녹는 모습과 식감이 달라질 수 있으며, 아이스크림 컵 뒷면 원재료를 확인하면 그 맛을 선택할 수 있다.</li>
+</ul></section><section class="card s12" id="s6"><h2>용어 사전</h2><div class="tbl-wrap"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>유화제</td><td>아이스크림에서 물과 지방이 잘 섞이도록 붙잡아 주는 식품 첨가물로, 없으면 유지방과 물이 분리된다.</td></tr><tr><td>안정제</td><td>아이스크림의 수분을 잡아 구조를 유지하게 하는 첨가물로, 사용 비율에 따라 녹는 속도가 결정된다.</td></tr><tr><td>레시틴</td><td>계란 노른자에 든 성분으로, 한 분자 안에 물과 친한 부분과 기름과 친한 부분이 있어 유화제 역할을 한다.</td></tr><tr><td>오버런</td><td>아이스크림을 얼리면서 공기를 섞어 부피가 늘어난 비율로, 공기가 많을수록 한 숟가락에 담긴 실제 아이스크림은 줄어든다.</td></tr><tr><td>유지방 함량</td><td>아이스크림에 들어간 우유 지방의 비율로, 식품 공전상 최저 기준은 6%이며 벤슨 퓨어 메이플 바닐라는 17%다.</td></tr><tr><td>건강 지능</td><td>건강에 대한 지식을 바탕으로 일상 소비에서 성분을 따져 선택하는 성향으로, 아이스크림·커피·간식 고를 때 건강을 고려하게 한다.</td></tr></tbody></table></div></section></main><div class="video-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9O7Bu5K2Ujw" title="영상 재생" loading="lazy" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div><div class="foot"><span class="dot"></span>VIDEOMUG · 2026-12-29</div><div id="to-list" style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:10px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px;opacity:.72">← 목록으로</a></div></div></body></html>
